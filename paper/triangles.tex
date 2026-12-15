@@ -1,0 +1,809 @@
+\documentclass[11pt]{article}
+\input{common}
+
+\title{Arbitrary finite fluctuations in rational triangles\\
+       and three-variable denumerants}
+\hypersetup{pdftitle={Arbitrary finite fluctuations in rational triangles and three-variable denumerants}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lat}[1]{\left|#1\cap\Z^2\right|}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\E}{\mathrm E}
+
+\author{\small\sffamily\href{https://github.com/LucBefpon/lattice-counting}{LucBefpon / lattice-counting}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite list of integers occurs, up to addition of one common
+integer, at consecutive arguments of the Ehrhart function of a rational
+triangle. The same counts occur under equally spaced horizontal
+translations of a single dilate of that triangle. Both realizations
+are constructive. We also realize the list on consecutive arguments
+of a denumerant with three pairwise coprime, irredundant weights.
+The associated triangle has an Ehrhart quasipolynomial whose
+only varying coefficient is its constant term.
+For a list of length $s$ with entries of absolute
+value at most $V$, the description uses $O(s\log(2s(V+1)))$ bits
+and can be computed in polynomial time. Dimension two is optimal.
+This improves the dimension bound of Nguyen and Pak for finite
+Ehrhart sequences and disproves their conjecture that logarithmic
+dimension is necessary. The proof prescribes successive differences
+of a floor sum by a sequence of integer shears. The two sloping edges
+of the triangle cancel a linear term, leaving the prescribed values.
+\end{abstract}
+
+\section{Introduction}
+
+For a rational polytope $P\subset\R^d$, write
+\[
+                 \E_P(t)=|tP\cap\Z^d|,\qquad t=0,1,2,\ldots .
+\]
+Ehrhart's theorem makes this a quasipolynomial in $t$
+\cite[Ch.~3]{BRbook}. Its leading coefficient for a full-dimensional
+polytope equals the volume, independently of the residue class.
+The question here is how much freedom remains on a finite interval
+of consecutive integers.
+
+Nguyen and Pak \cite[Corollary~1.6]{NP} proved that any list of $s$
+nonnegative integers occurs on such an interval after adding the same
+integer to all entries. Their construction uses dimension $O(\log s)$
+and $O(s)$ vertices. They asked for a direct proof and conjectured that
+the dimension bound is sharp \cite[\S6.3]{NP}. We give a construction
+with three vertices in the plane.
+
+\begin{theorem}\label{thm:main}
+Let $v_0,\ldots,v_{s-1}$ be a nonempty list of integers and put
+$V=\max_{0\le j<s}|v_j|$. There are a nondegenerate rational triangle
+$\T\subset\R^2$ and positive integers $M,K,Q$, with $Q>s$, such that
+\begin{equation}\label{eq:main}
+ \E_{\T}(M+z)
+       =\lat{\big(M\T+(z/Q,0)\big)}
+       = K+v_z \qquad (0\le z<s).
+\end{equation}
+The vertices of $\T$ and the integers $M,K,Q$ have total binary length
+$O(s\log(2s(V+1)))$. They can be computed in time polynomial in the
+binary length of the explicit list.
+\end{theorem}
+
+In particular there is no scaling of the prescribed values. One may
+also prescribe an arbitrary finite list of consecutive first
+differences, by applying the theorem to its partial sums. The translation
+statement uses one fixed direction, a step with numerator one, and
+the same triangle as the dilation statement.
+
+We obtain a second realization with an arithmetic restriction.
+For positive integers $a_1,\ldots,a_d$ define the \emph{denumerant}
+\[
+   D_{a_1,\ldots,a_d}(t)=
+       \#\{x\in\Z_{\ge0}^d:a_1x_1+\cdots+a_dx_d=t\}.
+\]
+The weights are \emph{irredundant} if none is a nonnegative integer
+combination of the others.
+
+\begin{theorem}\label{thm:coins}
+For the list of Theorem~\ref{thm:main} there exist three pairwise
+coprime, irredundant positive weights $Q,A,B$ and positive integers
+$N,K$ such that
+\[
+                       D_{Q,A,B}(N+z)=K+v_z\qquad(0\le z<s).
+\]
+The weights and offsets have the same asymptotic bit bound and
+construction time as in Theorem~\ref{thm:main}. Three weights are
+necessary for arbitrary lists.
+\end{theorem}
+
+\begin{proposition}\label{prop:optimal}
+The ambient dimension and number of vertices in
+Theorem~\ref{thm:main} are least possible among full-dimensional
+polytopes. The dimension bound holds for either equality with $K+v_z$
+separately.
+\end{proposition}
+\begin{proof}
+For any closed interval $I=[a,b]$ the count is
+$\fl{tb}-\ce{ta}+1$. On increasing $t$ by one the count changes by
+at least $\lfloor b\rfloor-\lceil a\rceil\ge-1$. Also, translates
+of an interval of fixed length have counts differing by at most one.
+The list $(2,0)$ violates both restrictions. Every full-dimensional
+polytope in the plane has at least three vertices.
+\end{proof}
+
+\paragraph{Related constructions.}
+The ability to prescribe a list is stronger than the existence of
+arbitrarily large decreases. For example the triangle with vertices
+$(0,1/2)$, $(A,1/2)$ and $(0,2/3)$, for a positive integer $A$, has
+counts $2A+1$ and $1$ at scales two and three. The issue is arranging
+successive changes in a specified order.
+
+The use of Euclidean arithmetic for planar lattice counts is classical.
+Rademacher \cite{Rad} and Knuth \cite{Knuth} studied shifted Dedekind
+sums and their reciprocity. Beck and Robins \cite[Theorem~3.7]{BR}
+used these sums in explicit formulas for rational triangles.
+Nguyen and Pak \cite[\S4]{NPpa} used continued fractions to encode
+arithmetic progressions in short Presburger formulas. The construction
+below chooses a sequence of partial quotients to control consecutive
+blocks of a single floor sum. We give a direct proof by counting integer
+rectangles.
+
+Nguyen and Pak also proved a more general representation theorem for
+quasipolynomials supplied as expressions in floor functions
+\cite[Theorem~1.5]{NP}. Our input consists of the individual entries
+of the list. The polynomial cost in Theorem~\ref{thm:main} therefore
+addresses the explicit-list corollary. It gives no complexity
+classification for optimizing the count over translations or over
+a range of dilations given by binary endpoints.
+
+For a fixed triple of pairwise coprime weights, the denumerant is
+eventually strictly increasing by Woods \cite[Theorem~8(4)]{Woods}.
+This also follows from \eqref{eq:period} below. The weights in
+Theorem~\ref{thm:coins} depend on the prescribed list, so its
+fluctuations can lie before the onset of this monotonicity.
+Liu and Xin \cite{LX} give an efficient algorithm for evaluating a
+given three-variable denumerant. In a different direction, the proof
+of Corollary~8.8 in the recent preprint \cite{VN} encodes a counting
+table in the Hilbert function of a weighted polynomial ring. The
+number of weights there grows with the verifier. Our construction
+keeps the number of weights at three and allows an additive constant.
+
+\section{Prescribing a floor sum}\label{sec:floor}
+
+The central construction takes a finite list $v$ and produces integers
+$b,c,T,R,L,E$ for which
+\begin{equation}\label{eq:goal}
+              \sum_{i=0}^{R-1}\fl{\frac{c(i+T+Rz+1)}b}
+                          =v_z+Lz+E.
+\end{equation}
+The increment from $z$ to $z+1$ moves the left endpoint of the sum
+by exactly its length. A further relation between $R,L$ and the
+slope $c/b$ will allow one triangle to realize these successive blocks.
+
+\subsection{A rectangle partition}
+
+For integers $p>0$, $r\ge0$ and $X\ge0$, let
+\[
+                    S(r,p;X)=\sum_{i=1}^{X}\fl{\frac{ri}{p}}.
+\]
+The following lemma gives compatible side lengths when the slope is
+replaced by its reciprocal.
+
+\begin{lemma}\label{lem:rectangle}
+Suppose $p,r,d,e,m,z$ are integers with $p>0$, $r>1$, $m\ge2$
+and $pe-rd=1$. Define
+\[
+          X=\fl{\frac{pz+d}{m}},\qquad
+          Y=\fl{\frac{rz+e}{m}} .
+\]
+If $0\le X<p$ and $0\le Y<r$, then
+\begin{equation}\label{eq:rectangle}
+                       S(r,p;X)+S(p,r;Y)=XY .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u,v$ be the remainders defining the two floors, each between
+zero and $m-1$. We have
+\[
+           m(rX-pY)=-1-ru+pv,\qquad -r<rX-pY<p .
+\]
+For the strict lower inequality use $r>1$. Hence
+$\lfloor rX/p\rfloor\le Y$ and $\lfloor pY/r\rfloor\le X$.
+The first floor sum counts all integer pairs in
+$[1,X]\times[1,Y]$ with $pj\le ri$, and the second counts all
+those with $ri\le pj$. Equality is impossible since $\gcd(p,r)=1$
+and $1\le i\le X<p$. The identity also holds for an empty rectangle.
+\end{proof}
+
+\subsection{The integer shears}\label{sec:shears}
+
+Take $m=\max(5,s+3)$. Extend the list to length $m$ by putting
+$v_s=-1$ and all later entries zero. Subscripts on $v$ are taken
+modulo $m$. Put
+\begin{equation}\label{eq:weights}
+ q=1+2\max_{0\le h<m}|v_h|,\qquad
+          w_j=m\big(q+v_{-j-1}-v_{-j}\big)\quad(0\le j<m).
+\end{equation}
+The numbers $w_j$ are positive multiples of $m$ and
+$\sum_j w_j=m^2q$. The reversal of the indices will account for
+a carry at step $m-1-z$.
+
+Start with $(p_0,d_0)=(1,0)$ and $(r_0,e_0)=(0,1)$. For
+$j=0,\ldots,m-1$ first add $w_j$ times the first row to the second
+and then add the new second row to the first. In coordinates this gives
+\begin{equation}\label{eq:chain}
+ \begin{aligned}
+ r_{j+1}&=r_j+w_jp_j, &\qquad e_{j+1}&=e_j+w_jd_j,\\
+ p_{j+1}&=p_j+r_{j+1}, & d_{j+1}&=d_j+e_{j+1}.
+ \end{aligned}
+\end{equation}
+Each addition preserves the determinant, so
+\begin{equation}\label{eq:det}
+                 p_je_j-r_jd_j=p_je_{j+1}-r_{j+1}d_j=1.
+\end{equation}
+The first equality with one also holds at the terminal index $m$.
+Reduction of \eqref{eq:chain} modulo $m$ gives
+\begin{equation}\label{eq:mod}
+        p_j\equiv e_j\equiv1,\qquad d_j\equiv j,\qquad
+        r_j\equiv0\pmod m.
+\end{equation}
+We have $p_j\ge m d_j+1$ at every stage and
+$r_j\ge m e_j\ge m$ for $j\ge1$. Indeed the first update gives
+$r_1=w_0\ge m$ and $e_1=1$, after which the two inequalities propagate
+by addition.
+
+Use the terminal parameters
+\begin{equation}\label{eq:params}
+ b=p_m,\quad a=d_m,\quad c=r_m,\quad
+ T=\frac am,\quad R=\frac{b-1}{m},\quad
+ L=\frac{c(b-2)}{m^2}.
+\end{equation}
+They are all integers. For the last one, \eqref{eq:mod} and the
+divisibility of the $w_j$ give
+\[
+                    c=\sum_j w_jp_j
+                         \equiv\sum_j w_j= m^2q \pmod{m^2}.
+\]
+In particular $a\ge m$ since $d_j$ increases by at least one each time,
+$b\ge m a+1>a+m$, $0<c<b$, $R>1$ and $L>0$.
+
+\subsection{Following the carries}
+
+For $0\le z\le m-1$ define
+\[
+ X_j(z)=\fl{\frac{p_jz+d_j}{m}},\qquad
+ Y_j(z)=\fl{\frac{r_jz+e_j}{m}},\qquad
+ S_j(z)=S(r_j,p_j;X_j(z)).
+\]
+We suppress $z$ in intermediate identities. The initial value is
+$S_0=0$. By \eqref{eq:params},
+\begin{equation}\label{eq:endpoint}
+                          X_m=T+Rz .
+\end{equation}
+For all indices $X_j<p_j$, since $d_j<p_j$. Similarly $Y_j<r_j$
+for every $j\ge1$.
+
+\begin{lemma}\label{lem:carry}
+For each $0\le j<m$ the change across the two shears is
+\begin{equation}\label{eq:carry}
+ S_{j+1}-S_j=w_j\binom{X_j+1}{2}+\binom{Y_{j+1}}2
+                          +Y_{j+1}\ind{z+j=m-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:rectangle} to the two pairs of rows immediately
+before and after the second addition in \eqref{eq:chain}. By
+\eqref{eq:det}, this gives
+\begin{align*}
+ S(r_{j+1},p_j;X_j)+S(p_j,r_{j+1};Y_{j+1})&=X_jY_{j+1},\\
+ S_{j+1}+S(p_{j+1},r_{j+1};Y_{j+1})&=X_{j+1}Y_{j+1}.
+\end{align*}
+The first sum on the left of the first line is
+$S_j+w_j\binom{X_j+1}{2}$. The two transposed sums differ by
+$\binom{Y_{j+1}+1}{2}$. Subtracting the identities therefore yields
+\[
+ S_{j+1}-S_j=w_j\binom{X_j+1}{2}
+       +(X_{j+1}-X_j)Y_{j+1}-\binom{Y_{j+1}+1}{2}.
+\]
+By \eqref{eq:mod}, the remainders defining $X_j$ and $Y_{j+1}$
+are $(z+j)\bmod m$ and $1$. Their sum reaches $m$ precisely when
+$z+j=m-1$, since $0\le z+j\le2m-2$. Hence
+\[
+            X_{j+1}-X_j=Y_{j+1}+\ind{z+j=m-1}.
+\]
+Substitution proves \eqref{eq:carry}.
+\end{proof}
+
+The next step separates the polynomial part of the recurrence from
+the terms that depend on where the carry occurs. Write
+\[
+       A_j(z)=\frac{(p_j-1)z+d_j-j}{m},\qquad
+       Y_j(z)=\frac{r_jz+e_j-1}{m}.
+\]
+Both are affine functions with integer coefficients by \eqref{eq:mod}.
+For $j<m$ we have
+\[
+                       X_j=A_j+\ind{z+j\ge m}.
+\]
+Define
+\begin{equation}\label{eq:polynomial}
+ P(z)=Y_m(z)+\sum_{j=0}^{m-1}
+       \left(w_j\binom{A_j(z)+1}{2}+\binom{Y_{j+1}(z)}{2}\right),
+\end{equation}
+where $\binom{x}{2}=x(x-1)/2$.
+
+\begin{lemma}\label{lem:tail}
+For $0\le z\le m-1$,
+\begin{equation}\label{eq:tail}
+                  S_m(z)=P(z)-\sum_{h=1}^z(z-h)\frac{w_{m-h}}m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the sum of \eqref{eq:carry} the single carry contributes $Y_{m-z}$.
+The change from $A_j$ to $X_j$ adds $w_j(A_j+1)$ for every
+$j\ge m-z$. Subtract $P(z)$ and telescope $Y_{m-z}-Y_m$ over precisely
+these indices to obtain
+\[
+ S_m(z)-P(z)=\sum_{j=m-z}^{m-1}
+        \big(w_j(A_j+1)-(Y_{j+1}-Y_j)\big).
+\]
+Since $Y_{j+1}-Y_j=w_j(p_jz+d_j)/m$, the summand is
+$w_j(m-z-j)/m$. Taking $h=m-j$ proves \eqref{eq:tail}.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+The parameters in \eqref{eq:params} satisfy \eqref{eq:goal} for
+$0\le z\le m-2$, with $E=P(1)-P(0)-v_0$.
+\end{proposition}
+\begin{proof}
+The second forward difference of \eqref{eq:polynomial} is
+\begin{align*}
+ P(z+2)-2P(z+1)+P(z)
+    &=\frac1{m^2}\sum_{j=0}^{m-1}
+          \left(w_j(p_j-1)^2+r_{j+1}^2\right)\\
+    &=\frac{bc-2c+m^2q}{m^2}=L+q.
+\end{align*}
+For the second equality use the identity
+\[
+          p_{j+1}r_{j+1}-p_jr_j=w_jp_j^2+r_{j+1}^2
+\]
+and the sums $\sum w_jp_j=c$ and $\sum w_j=m^2q$.
+
+On passing from $z$ to $z+1$, the contribution of the final term in
+\eqref{eq:tail}, including its sign, changes by
+\[
+         -\sum_{h=1}^z\frac{w_{m-h}}m
+                =-qz-\sum_{h=1}^z(v_{h-1}-v_h)=-qz+v_z-v_0.
+\]
+Here the new endpoint of the sum has coefficient zero. It follows that
+$S_m(z+1)-S_m(z)=Lz+v_z+E$. By \eqref{eq:endpoint}, the left side is
+the sum of the next $R$ floors, exactly as in \eqref{eq:goal}.
+\end{proof}
+
+\section{A rational triangle}\label{sec:triangle}
+
+We will use one more floor identity. For every integer $u$,
+\begin{equation}\label{eq:ceiling}
+                   \sum_{i=0}^{R-1}\ce{\frac{u-i}{R}}=u.
+\end{equation}
+Indeed, if $u=hR+r$ with $0\le r<R$, the first $r$ terms are
+$h+1$ and the rest are $h$. This will cancel the term $Lz$ from
+Proposition~\ref{prop:block}.
+
+Set
+\begin{equation}\label{eq:scale}
+ M=3b-a-m,\qquad \Delta=\frac{cR}b-\frac L R
+                              =\frac{c}{m b(b-1)}>0 .
+\end{equation}
+We have $2b<M<3b$. Moreover $RM\equiv T+1\pmod b$.
+To check the latter congruence multiply both sides by $m$ and use
+$mR=b-1$, $mT=a$ and $\gcd(m,b)=1$. Write
+\[
+                              \lambda=(RM-T-1)/b .
+\]
+
+\begin{proposition}\label{prop:dilation}
+Let $\T_0\subset\R^2$ be given in coordinates $(i,y)$ by the three
+inequalities
+\begin{equation}\label{eq:triangle}
+        2M i\le 2R-1,\qquad R y\ge L-i,\qquad b y\le c(i+R).
+\end{equation}
+This is a nondegenerate rational triangle and
+\begin{equation}\label{eq:key}
+        \E_{\T_0}(M+z)=K+v_z,\qquad
+        K=R-LM+Rc\lambda+E,\qquad 0\le z\le m-2 .
+\end{equation}
+In particular $K\ge1$.
+\end{proposition}
+\begin{proof}
+At scale $t>0$ the length between the upper and lower lines at
+abscissa $i$, measured with sign, is
+\[
+                         \Delta t+(1/R+c/b)i.
+\]
+The lines meet at a negative abscissa, and the vertical side lies at
+a positive one. This proves the assertion about the shape. The
+projection of $t\T_0$ onto the first axis is
+\begin{equation}\label{eq:projection}
+       \left[-\frac{\Delta t}{1/R+c/b},
+                         \ \left(R-\tfrac12\right)\frac{t}{M}\right].
+\end{equation}
+For $t=M+z$ in the stated range,
+$t<3b+m<m(b-1)$ since $m\ge5$ and $b\ge m^2+1$.
+Thus $\Delta t<c/b$, placing the left endpoint strictly between
+$-1$ and zero. The right endpoint lies in $[R-1/2,R)$ because
+$2Rz<2b<M$. Exactly the columns $0,\ldots,R-1$ occur.
+
+Each real vertical section in these columns is nonempty. Its integer
+count is the upper floor minus the lower ceiling plus one, a formula
+valid even for sections containing no integer point. Using
+\eqref{eq:ceiling} and $\lambda\in\Z$ gives
+\begin{align*}
+ \E_{\T_0}(M+z)
+   &=R-Lt+\sum_{i=0}^{R-1}\fl{\frac{c(i+Rt)}{b}}\\
+   &=R-L(M+z)+Rc\lambda+
+                \sum_{i=0}^{R-1}\fl{\frac{c(i+T+Rz+1)}b}\\
+   &=K+v_z,
+\end{align*}
+by Proposition~\ref{prop:block}. At $z=s$ this gives $K-1\ge0$
+because of the extra entry $v_s=-1$.
+\end{proof}
+
+\begin{example}\label{ex:drop}
+For the list $(1,-1)$ we have $m=5$ and the padded list is
+$(1,-1,-1,0,0)$. The five shears in \eqref{eq:chain} give
+\[
+\begin{array}{@{}rrrrrr@{}}
+ \toprule
+ j&w_j&p_{j+1}&d_{j+1}&r_{j+1}&e_{j+1}\\
+ \midrule
+ 0&10&11&1&10&1\\
+ 1&15&186&17&175&16\\
+ 2&10&2221&203&2035&186\\
+ 3&15&37571&3434&35350&3231\\
+ 4&25&1012196&92515&974625&89081\\
+ \bottomrule
+\end{array}
+\]
+In particular $R=202439$, $T=18503$, $L=39460383090$ and
+$M=2944068$. The four counts beginning at $M$ are
+\[
+           19730308695,\quad 19730308693,\quad
+           19730308693,\quad 19730308694.
+\]
+Subtracting the last value recovers the entire padded list except
+its final entry. The example illustrates the size of the offsets
+that can arise even for short input.
+\end{example}
+
+\section{Translations and bit lengths}\label{sec:translation}
+
+The sloping sides in \eqref{eq:triangle} can be made to move by exactly
+the same amounts under translation as they do under dilation. The
+vertical side then moves in the opposite direction but stays between
+the same two integer columns.
+
+\begin{lemma}\label{lem:translation}
+Put
+\[
+             \alpha=-\frac{\Delta}{1/R+c/b},\qquad
+             \beta=\frac{L-\alpha}{R}.
+\]
+For $0\le z\le m-2$ the two sets
+$M\T_0+z(\alpha,\beta)$ and $(M+z)\T_0$ contain precisely the same
+lattice points.
+\end{lemma}
+\begin{proof}
+The identities
+\[
+                \beta+\alpha/R=L/R,\qquad
+                \beta-c\alpha/b=cR/b
+\]
+give the same lower and upper lines in the two sets. The vertical side
+of the translate has abscissa $R-1/2+\alpha z$. We have
+$|\alpha|<1/(m(b-1))$, so this abscissa belongs to $(R-1,R)$.
+The other vertical side is in this same open interval by
+\eqref{eq:projection}. The feasible integer abscissae and the sections
+above them therefore coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:dilation} and Lemma~\ref{lem:translation}
+it suffices to put the translation step into the claimed form and
+check the bit lengths. Define
+\[
+        d=\frac{c}{m^2},\qquad Q=cR+b,\qquad
+        g=(b-2)c+m(b-1).
+\]
+By substitution,
+\[
+                   \alpha=-d/Q,\qquad \beta=-g\alpha .
+\]
+We have $Q>s$ and $\gcd(d,Q)=1$ because $be_m-ca=1$.
+The integral shear $(i,y)\mapsto(i,y+gi)$ takes the step to
+$(-d/Q,0)$. We can replace it by $(-d/Q,1)$, since adding an integer
+vector at an integer step leaves the lattice count unchanged.
+Choose integers $u,v$ with $-ud+vQ=1$ and apply the matrix
+\[
+                         \begin{pmatrix}
+                            u&v\\ -Q&-d
+                          \end{pmatrix}.
+\]
+It has determinant one and sends the new step to $(1/Q,0)$.
+Let $\T$ be the image of $\T_0$ under the two linear maps in this
+order. Both maps preserve the integer lattice and commute with dilation.
+This proves \eqref{eq:main} for a single triangle.
+
+For the cost bound, the padded entries have absolute value at most
+$V+1$ and $w_j\le5m(V+1)$. One update in \eqref{eq:chain} increases the
+largest entry by a factor at most $5m(V+1)+2$. Thus all the entries
+have $O(m\log(2m(V+1)))$ bits. Evaluating $P(0)$ and $P(1)$ in
+\eqref{eq:polynomial} involves sums of $O(m)$ products of bounded
+degree in these quantities. This gives the same asymptotic bit bound
+for $E$ and then for $K$. All remaining parameters and the coordinates
+obtained by intersecting pairs of lines in \eqref{eq:triangle} use
+only a bounded number of rational operations. The extended Euclidean
+algorithm gives $u,v$ of bit length $O(\log(2Q))$ in polynomial
+time. Since $m=O(s)$, the transformed triangle and all output
+integers satisfy the asserted bound. These computations do not
+enumerate any of the $R$ columns.
+\end{proof}
+
+\begin{remark}[Description length]
+For fixed $s\ge2$ and $V\ge1$, restrict to lists starting at zero
+with all later entries in $\{-V,\ldots,V\}$. A triangle and a starting
+scale determine at most one such list. Counting binary descriptions
+therefore gives a worst-case lower bound of
+$(s-1)\log_2(2V+1)-1$ bits. In particular the upper bound in
+Theorem~\ref{thm:main} has optimal order when $V\ge s$.
+\end{remark}
+
+\section{Three pairwise coprime weights}\label{sec:coins}
+
+The three sides of \eqref{eq:triangle} suggest recording their slacks.
+On our interval of scales the largest allowed integer abscissa is
+always $R-1$. This permits an integral slack for the vertical side
+and gives a denumerant on an arithmetic progression. A separate step
+makes the arguments consecutive.
+
+\subsection{From the triangle to an arithmetic progression}
+
+Retain $Q=b+cR$ and $d=c/m^2$ from the preceding section. Write
+\[
+             D_z=Q(R-1)+d(M+z),\qquad 0\le z\le m-2 .
+\]
+The weights $Q,b,R$ are pairwise coprime. Indeed $\gcd(b,R)=1$
+because $b=mR+1$, and $\gcd(b,c)=1$ by \eqref{eq:det}.
+
+\begin{lemma}\label{lem:progression}
+We have $D_{Q,b,R}(D_z)=K+v_z$ on the indicated range.
+\end{lemma}
+\begin{proof}
+Put $t=M+z$. For an integer point $(i,y)$ of $t\T_0$ set
+\begin{equation}\label{eq:slacks}
+         x=R-1-i,\qquad u=Ry-Lt+i,\qquad w=c(i+Rt)-by .
+\end{equation}
+All three quantities are nonnegative integers. The identity
+$cR^2-bL=c/m^2=d$ gives
+\[
+                         Qx+bu+Rw=D_z .
+\]
+Conversely, a nonnegative integer solution satisfies $x\le R-1$.
+Indeed $dt<Q$ by the left endpoint estimate in
+\eqref{eq:projection}, since $\Delta/(1/R+c/b)=d/Q$.
+Put $i=R-1-x$. The equation gives
+\[
+                   b(u+Lt-i)=R\big(c(i+Rt)-w\big).
+\]
+As $\gcd(b,R)=1$, the number $y=(u+Lt-i)/R$ is integral and the
+third formula of \eqref{eq:slacks} follows as well. The sloping rows
+hold by nonnegativity, and $0\le i\le R-1$ satisfies the vertical
+bound at this scale. This proves a bijection, so
+Proposition~\ref{prop:dilation} applies.
+\end{proof}
+
+\subsection{Making the arguments consecutive}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coins}]
+Since $\gcd(d,Q)=1$, choose $P_0$ with $1\le P_0<Q$ and
+$P_0d\equiv1\pmod Q$. Define
+\[
+    P=P_0+4(m+1)D_{m-2}Q,\qquad
+    h=\frac{Pd-1}{Q},\qquad
+    \rho_z=P-1-hz.
+\]
+The relation $4dm<Q$ follows from $m\ge5$, $d=c/m^2$ and $Q>c$.
+Hence $hz<P/4$ and $P/2<\rho_z<P$ on the whole range. In particular,
+for any solution of $Qx+bu+Rw=D_z$,
+\begin{equation}\label{eq:room}
+                    mu+w\le(m+1)D_{m-2}<P/4<\rho_z.
+\end{equation}
+
+Set
+\begin{equation}\label{eq:coinweights}
+ A=Pb+mQ,\qquad B=PR+Q,\qquad N=PD_0+Q(P-1).
+\end{equation}
+Then $PD_z+Q\rho_z=N+z$. We claim that
+\begin{equation}\label{eq:coinmap}
+           (x,u,w)\longmapsto(x',u,w),\qquad
+                   x'=Px+\rho_z-mu-w
+\end{equation}
+is a bijection from the solutions in Lemma~\ref{lem:progression}
+to those of $Qx'+Au+Bw=N+z$. The forward map follows from
+\eqref{eq:room} and substitution. For the inverse, rewrite the new
+equation as
+\[
+       Q(x'+mu+w-\rho_z)=P(D_z-bu-Rw).
+\]
+The expression in parentheses on the left is divisible by $P$
+since $\gcd(P,Q)=1$. It exceeds $-P$, so its quotient by $P$
+is a nonnegative integer. This quotient is the desired $x$.
+
+Both $A$ and $B$ are coprime to $Q$, and
+$RA-bB=(mR-b)Q=-Q$ proves $\gcd(A,B)=1$. Further,
+$1<Q<B<A$, and $A=mB+P$ with $0<P<B$. If $A$ were a nonnegative
+integer combination of $Q$ and $B$, its coefficient $j$ at $B$
+would satisfy $0\le j\le m$. Reducing modulo $Q$ would give
+$P(b-Rj)\equiv0\pmod Q$, impossible since $1\le b-Rj\le b<Q$.
+Neither of the smaller weights is redundant by size and coprimality.
+The new constants require one modular inverse and a bounded number of
+arithmetic operations on the earlier data, preserving the bit bound.
+
+Finally, two coprime weights $a,b$ have counts within one of $t/(ab)$.
+To see this, the first coordinate must be in a single residue class
+modulo $b$ inside $[0,t/a]$. The count is strictly greater than
+$t/(ab)-1$ and at most $t/(ab)+1$. Thus an increase of the argument
+cannot decrease the count by two. If two weights share a common
+factor greater than one, at least one of two consecutive counts is
+zero. Both cases preclude the list $(2,0)$ with a positive common
+offset. A single weight gives at most one representation.
+\end{proof}
+
+\begin{corollary}\label{cor:period}
+There is a rational triangle $\mathcal S$ with
+$\E_{\mathcal S}(N+z)=K+v_z$ on the prescribed interval such that
+the three vertex denominators are pairwise coprime and each edge lies
+on a line containing a lattice point. Moreover,
+\begin{equation}\label{eq:period}
+   \E_{\mathcal S}(t)=\frac{t^2}{2QAB}
+               +\frac{(Q+A+B)t}{2QAB}+C(t),
+\end{equation}
+where $C$ is periodic of least positive period $QAB$.
+\end{corollary}
+\begin{proof}
+By the Euclidean algorithm choose an integral unimodular matrix $U$
+with $(Q,A,B)U=(1,0,0)$. Let
+\[
+              \mathcal S=\{(y_1,y_2): U(1,y_1,y_2)^{\mathsf T}\ge0\}.
+\]
+The map $(y_1,y_2)\mapsto U(t,y_1,y_2)^{\mathsf T}$ identifies
+$t\mathcal S$ with the nonnegative section of
+$Qx_1+Ax_2+Bx_3=t$ and preserves lattice points in both directions.
+At $t=1$ this section is a triangle with vertex denominators $Q,A,B$.
+The inverse is unimodular, and deleting the constant first coordinate
+does not change these denominators. On the line containing any edge
+one coordinate vanishes. The remaining two weights are coprime, so
+their integer combinations include one. This gives a lattice point
+on the line, possibly outside the edge.
+
+The generating function is
+\[
+                \frac1{(1-x^Q)(1-x^A)(1-x^B)} .
+\]
+Every pole other than one is simple by pairwise coprimality. Near
+one, the expansion of each factor is
+\[
+                  \frac1{1-x^w}
+              =\frac1{w(1-x)}+\frac{w-1}{2w}+O(1-x).
+\]
+Multiplying and extracting the contributions of the poles of orders
+three and two gives the two nonconstant terms of \eqref{eq:period}.
+The remaining terms have period dividing $QAB$ by partial fractions.
+Conversely, primitive roots of orders $Q,A,B$ are all poles. A
+periodic sequence of period $p$ has generating function with denominator
+dividing $1-x^p$. The polynomial terms have a pole only at one, so
+any period of $C$ must be a multiple of all three orders.
+\end{proof}
+
+\section{Arithmetic consequence and verification}\label{sec:checks}
+
+The construction also gives a way to use an entry of the list when
+its index is an integer variable. We include the short argument since
+it explains why it is useful for the additive offset to be explicit.
+
+\begin{corollary}\label{cor:lookup}
+For a list as in Theorem~\ref{thm:main} and an integer $W\ge2$,
+four weak linear inequalities in $i,y,z$ with integer coefficients
+can be constructed in polynomial time such that, at each
+$z\in\{0,\ldots,s-1\}$, the number of integer pairs $(i,y)$ satisfying
+them is positive and congruent to $v_z$ modulo $W$.
+\end{corollary}
+\begin{proof}
+Choose $1\le J\le W$ with $J\equiv-K\pmod W$. Write $t=M+z$ and
+use the four inequalities
+\[
+        0\le i\le R-1,\qquad R y\ge Lt-i-J,\qquad
+                              b y\le c(i+Rt).
+\]
+The lower endpoints have moved down. By \eqref{eq:ceiling} their
+ceiling sum decreases by exactly $J$. The number of pairs is now
+$K+J+v_z$, which is positive since $K+v_z\ge0$. The extra parameter
+uses $O(\log(2W))$ bits.
+\end{proof}
+
+\paragraph{Numerical checks.}
+The program \texttt{triangle\_lookup.py} in \texttt{research/checks}
+computes the integer abscissa range from the three input inequalities.
+It sums both signed floor functions by a Euclidean recursion and also
+enumerates every column in small instances. It checks
+\eqref{eq:goal}, the offset calculated from $P(0)$ and $P(1)$, and the
+translation parameters. The tests include every list over
+$\{-1,0,1\}$ of lengths one through six, plus 48 longer or larger-valued
+examples. For \eqref{eq:chain} they cover 9,874 entries including
+padding, with 10,481,192 columns enumerated directly. The program also
+checks a version with a modified last quotient and a separate triangle
+construction. These are finite tests of the formulas.
+
+The separate program \texttt{three\_coins.py} evaluates the two
+denumerants in Section~\ref{sec:coins} using Popoviciu's formula
+for two weights \cite[Ch.~1]{BRbook}, summed over the third
+coordinate. It checks 8,902 entries including padding in 1,117 lists
+and verifies the two bijections on selected points. This computation
+does not use the triangle's floor sums to count the representations.
+
+\paragraph{Formal scope.}
+The accompanying file \texttt{lean/Triangle.lean} checks four integer
+identities in Lean. They cover the determinant under the two shears,
+the telescoping calculation, the slack equation and the forward
+change of coin weights. The main theorems rely on the written proofs.
+A full formalization remains open.
+
+\paragraph{Provenance.}
+This investigation grew out of a separate counting project initiated
+by the repository maintainer. OpenAI Codex and its subagents contributed
+to the mathematical arguments, software, tests and writing. The
+\href{https://github.com/LucBefpon/lattice-counting/tree/triangles-v1}{versioned source and checks}
+accompany this preprint. Independent review is welcome.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{BR}
+M.~Beck and S.~Robins.
+\href{https://doi.org/10.1007/s00454-001-0082-3}{Explicit and efficient
+formulas for the lattice point count in rational polygons using
+Dedekind--Rademacher sums}.
+\emph{Discrete \& Computational Geometry} \textbf{27} (2002), 443--459.
+See \href{https://arxiv.org/pdf/math/0111329\#page=10}{Theorem~3.7
+in the preprint}.
+
+\bibitem{BRbook}
+M.~Beck and S.~Robins.
+\href{https://doi.org/10.1007/978-1-4939-2969-6}{\emph{Computing
+the Continuous Discretely}}. Second edition, Springer, 2015.
+
+\bibitem{Knuth}
+D.~E.~Knuth.
+\href{https://doi.org/10.4064/aa-33-4-297-325}{Notes on generalized
+Dedekind sums}. \emph{Acta Arithmetica} \textbf{33} (1977), 297--325.
+
+\bibitem{LX}
+F.~Liu and G.~Xin.
+\href{https://doi.org/10.1016/j.jsc.2024.102414}{A fast algorithm for
+denumerants with three variables}.
+\emph{Journal of Symbolic Computation} \textbf{129} (2025), 102414.
+
+\bibitem{NP}
+D.~Nguyen and I.~Pak.
+\href{https://doi.org/10.1007/s00454-020-00178-z}{On the number of
+integer points in translated and expanded polyhedra}.
+\emph{Discrete \& Computational Geometry} \textbf{65} (2021), 405--424.
+See \href{https://www.math.ucla.edu/~pak/papers/parametric8.pdf\#page=4}{Corollary~1.6}
+and \href{https://www.math.ucla.edu/~pak/papers/parametric8.pdf\#page=15}{Section~6.3}
+in the authors' manuscript.
+
+\bibitem{NPpa}
+D.~Nguyen and I.~Pak.
+\href{https://arxiv.org/abs/1708.08179}{Short Presburger arithmetic is hard}.
+See \href{https://arxiv.org/pdf/1708.08179\#page=7}{Section~4 of the
+preprint}, arXiv:1708.08179.
+
+\bibitem{VN}
+V.~Nwabuisi.
+\href{https://hexagonmath.org/pdf/2611.01341v3\#page=35}{All Kronecker
+coefficients are cubic plethysm coefficients}.
+Preprint, Hexagon 2611.01341v3, 2 December 2026.
+
+\bibitem{Rad}
+H.~Rademacher.
+\href{https://doi.org/10.4064/aa-9-1-97-105}{Some remarks on certain
+generalized Dedekind sums}. \emph{Acta Arithmetica} \textbf{9} (1964),
+97--105.
+
+\bibitem{Woods}
+K.~Woods.
+\href{https://doi.org/10.37236/11161}{The generalized Frobenius problem
+via restricted partition functions}.
+\emph{Electronic Journal of Combinatorics} \textbf{30} (2023), P3.27.
+See \href{https://arxiv.org/pdf/2011.00600\#page=3}{Theorem~8}.
+\end{thebibliography}
+\end{document}

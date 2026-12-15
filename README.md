@@ -1,0 +1,68 @@
+# Lattice counting
+
+**Arbitrary finite fluctuations in rational triangles and three-variable denumerants**
+Preprint for review · Version 1 · 15 December 2026
+
+[Read the paper](paper/triangles.pdf) · [LaTeX source](paper/triangles.tex) · [Try an example](example.py) · [Verification scope](#verification-scope) · [Versioned release](https://github.com/LucBefpon/lattice-counting/releases/tag/triangles-v1)
+
+Choose any finite list of integers. Can the number of lattice points in a triangle follow that list as the triangle grows, allowing the same constant to be added to every entry?
+
+We give a construction in the plane. For a list $v_0,\ldots,v_{s-1}$ it produces a rational triangle $T$ and positive integers $M,K$ such that
+
+$$
+\left|(M+j)T\cap\mathbb{Z}^2\right| = K+v_j
+\qquad (0\le j<s).
+$$
+
+Nguyen and Pak gave a construction in dimension $O(\log s)$ in [Corollary 1.6](https://www.math.ucla.edu/~pak/papers/parametric8.pdf#page=4). They conjectured in [Section 6.3](https://www.math.ucla.edu/~pak/papers/parametric8.pdf#page=15) that this dimension bound is sharp. Our proposed disproof uses three vertices in dimension two for every list. Dimension one cannot realize a drop of two at consecutive scales. The coordinates, starting scale and offset can be large. The construction takes polynomial time in the binary length of the explicit list.
+
+The paper also gives a translation construction and a way to realize the same fluctuations by counting representations of consecutive amounts using three pairwise coprime coin denominations.
+
+## Example
+
+With Python 3.11 or later, run from the repository root.
+
+```sh
+python3 -I -B example.py 1 -1
+```
+
+For this list, the construction in Example 3.2 gives the following counts.
+
+| Scale | Lattice points | After subtracting 19,730,308,694 |
+| ---: | ---: | ---: |
+| 2,944,068 | 19,730,308,695 | 1 |
+| 2,944,069 | 19,730,308,693 | −1 |
+
+The program prints the three inequalities and the coin weights, computes both counts and checks that subtracting the common offset recovers every entry. Replace `1 -1` with any nonempty list of integers. Even short inputs can produce very large parameters.
+
+## Verification scope
+
+The main theorems are **written mathematical proofs offered for independent review**. The full statements have not been checked in Lean. Corrections and independent reproductions are welcome in [Issues](https://github.com/LucBefpon/lattice-counting/issues).
+
+| Check | Scope |
+| --- | --- |
+| [Triangle calculations](research/checks/triangle_lookup.py) | 9,874 entries including padding, with 10,481,192 columns enumerated directly in the smaller cases. [Output](research/evidence/triangle_lookup.log) |
+| [Three-weight calculations](research/checks/three_coins.py) | 8,902 entries including padding in 1,117 lists, using a separate coin-counting formula. [Output](research/evidence/three_coins.log) |
+| [Lean 4.36.0](lean/Triangle.lean) | Four integer identities for the determinant, telescoping sum, slack equation and forward change of weights. These passed fresh kernel replay using only the standard Lean axioms. |
+
+The numerical tests are finite. To reproduce them, use Python with assertions enabled. Both programs use only the standard library.
+
+```sh
+python3 -I -B research/checks/triangle_lookup.py
+python3 -I -B research/checks/three_coins.py
+```
+
+With Lean 4.36.0 and a local TeX Live installation, the following commands check the four lemmas and build the paper. The Lean file uses the standard library. The paper uses pdfLaTeX and the packages listed in [common.tex](paper/common.tex).
+
+```sh
+sh lean/check.sh
+sh paper/build.sh
+```
+
+To verify the files in an unmodified release checkout, run `shasum -a 256 -c SHA256SUMS` before rebuilding. A local TeX installation may render different PDF bytes.
+
+## Provenance
+
+The repository maintainer initiated this investigation as part of a broader research project. OpenAI Codex and specialized subagents contributed to the mathematics, implementation, testing and writing. This is an AI-assisted preprint. It has not undergone independent human peer review.
+
+Earlier SHA-256 commitments covered a working note in [checkpoint 5](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-5) and a manuscript draft in [checkpoint 6](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-6). Those digests identify the original private archives. This release makes the paper and accompanying checks publicly readable and has its own [checksums](SHA256SUMS). We make no claim of priority based on the earlier digests.

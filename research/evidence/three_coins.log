@@ -1,0 +1,5 @@
+Direct Popoviciu checks: 913
+Ternary lists, entries with padding: 1092 8202
+All lists, entries with padding, maximum first argument bits: 1117 8902 16165
+Example (1,-1), Q,A,B,N,K: 197303122571 191441928958666785228912887891327475 38288347964686232048887662184033276 7554432319417981261453031922199627367622323084 19730308694
+PASS exact finite checks only

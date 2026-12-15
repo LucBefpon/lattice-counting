@@ -1,0 +1,7 @@
+Signed floor-sum enumeration: 3000
+All ternary sequences of lengths 1–6: 1092 6015 two triangle models 290690 literal columns
+All sequences and entries: 1140 7591 largest b in bits: 3711
+Uniform forward recurrence, entries including padding: 9874 literal columns: 10481192 largest b in bits: 2831
+Graph inputs, graph-size cases, label tuples per model: 88 252 32650
+Forward example [2,0,1] m,a,b,c,R,T,L,M,K = 6 41719512 791365423 773364096 131894237 6953252 17000377872703456 2332376751 8500189001166332 values = [8500189001166334, 8500189001166332, 8500189001166333]
+PASS exact finite checks only
