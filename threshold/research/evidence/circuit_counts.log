@@ -1,0 +1,13 @@
+Single-wave example [[-5, -6, -8, -9, -10], [3, 1, 0, -1, -2], [10, 9, 8, 6, 6]]
+Wires, N, full block, samples, sizes, largest coin bits 1 39 True 39 [0] 253
+Wires, N, full block, samples, sizes, largest coin bits 1 39 True 39 [1] 256
+Wires, N, full block, samples, sizes, largest coin bits 2 915 True 915 [1, 0] 1564
+Wires, N, full block, samples, sizes, largest coin bits 2 915 True 915 [2] 788
+Wires, N, full block, samples, sizes, largest coin bits 2 915 True 915 [1, 1] 802
+Wires, N, full block, samples, sizes, largest coin bits 2 915 True 915 [0, 0, 1, 1] 817
+Wires, N, full block, samples, sizes, largest coin bits 3 44205 False 35 [1, 2] 3831
+Wires, N, full block, samples, sizes, largest coin bits 3 44205 False 35 [1, 1, 1, 0] 4510
+Wires, N, full block, samples, sizes, largest coin bits 2 915 True 915 [0, 0] 1456
+Wires, N, full block, samples, sizes, largest coin bits 5 901815915 False 59 [2, 2] 13935
+Wires, N, full block, samples, sizes, largest coin bits 5 901815915 False 59 [1, 2, 1, 2] 14080
+Actual coin counts across three blocks 14523

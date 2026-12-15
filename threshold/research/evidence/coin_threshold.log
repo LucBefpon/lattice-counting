@@ -1,0 +1,10 @@
+Direct three-coin counts checked against dynamic programming 152400
+CRT ordering and rank decoding 8190
+N, deficient in central block, bit length of b 39 1 333
+N, deficient in central block, bit length of b 39 3 86
+N, deficient in central block, bit length of b 39 0 85
+N, deficient in central block, bit length of b 105 2 654
+N, deficient in central block, bit length of b 915 4 925
+N, deficient in central block, bit length of b 915 4 938
+Preceding, central and following blocks checked at 6156 amounts
+Successful residues 14 maximum b bits 938

@@ -1,0 +1,49 @@
+% Shared layout for manuscripts. Uses only standard LaTeX packages.
+\def\DoNotLoadEpstopdf{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=158mm,textheight=237mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor}
+\usepackage[hyphens]{url}
+\definecolor{inklink}{HTML}{155568}
+\definecolor{muted}{HTML}{4E5F66}
+\usepackage[unicode,pdfencoding=auto,psdextra,colorlinks=true,linkcolor=inklink,
+ citecolor=inklink,urlcolor=inklink,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.55em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .75pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=8000
+\raggedbottom
+\author{}
+\date{15 December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip -.7em
+  \noindent{\small\sffamily\color{muted}Preprint for review\hfill\@date\par}%
+  \vskip .3em\hrule height .45pt\vskip 1.75em
+  \begingroup\centering\LARGE\bfseries\@title\par\endgroup
+  \vskip .75em
+  \ifx\@author\@empty\else\begingroup\centering\@author\par\endgroup\vskip .65em\fi
+}
+\renewenvironment{abstract}{%
+   \begin{list}{}{\leftmargin=1em\rightmargin=1em\topsep=0pt}%
+   \item\relax\small\noindent\textbf{Abstract.}\enspace\ignorespaces
+}{\end{list}\vskip .85em}
+\makeatother

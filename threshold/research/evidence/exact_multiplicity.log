@@ -1,0 +1,9 @@
+Three-coin counts checked by dynamic programming 132880
+Signed wave instances 96 amounts 5952 shifts [-1, 0, 1]
+Modulus 39 exact multiplicity hits 1 shift -1 b bits 234
+Modulus 39 exact multiplicity hits 3 shift -1 b bits 66
+Modulus 105 exact multiplicity hits 2 shift -1 b bits 308
+Modulus 915 exact multiplicity hits 4 shift -1 b bits 793
+Modulus 915 exact multiplicity hits 3 shift -1 b bits 1575
+Modulus 915 exact multiplicity hits 0 shift -1 b bits 513
+Total adjacent or central coin amounts 14736 maximum b bit length 1575

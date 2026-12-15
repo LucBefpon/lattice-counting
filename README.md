@@ -1,5 +1,17 @@
 # Lattice counting
 
+## Three coins and a triangle
+
+**The complexity of generalized Frobenius thresholds** · Preprint for review · Version 1 · 15 December 2026
+
+[Read the paper](threshold/paper/threshold.pdf) · [Proofs and tests](threshold/) · [Lean verification scope](threshold/lean/VERIFICATION_SCOPE.md) · [Versioned release](https://github.com/LucBefpon/lattice-counting/releases/tag/threshold-v1)
+
+With three coin denominations, what is the largest amount you can make in **fewer than** $k$ ways? When $k$ is part of the input in binary, the paper proves that deciding whether this amount reaches a given bound is NP-complete. This holds even for pairwise coprime denominations where all three coins are necessary. The paper also studies how translating a rational triangle changes its lattice-point count.
+
+The Lean proof shows that every Boolean circuit of fan-in at most two has a three-coin encoding matching its accepting witness counts. Each output integer needs $O(v^2 \log(v+2))$ bits for $v$ wires. The running time and complexity classifications rely on written proofs. The package includes the [kernel verification receipt](threshold/lean/verification_receipt.json) and four computational checks.
+
+The [checkpoint 14 commitment](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-14) covers a private archive containing this release ZIP. Its digest applies to that enclosing archive. For the public PDF and ZIP, use the [release checksums](https://github.com/LucBefpon/lattice-counting/releases/download/threshold-v1/SHA256SUMS).
+
 ## The first reversal of exact Frobenius levels
 
 Preprint for review · Version 1 · 15 December 2026

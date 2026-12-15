@@ -1,0 +1,56 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "binaries": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+  },
+  "verification": {
+    "leanchecker_command": "leanchecker --fresh Followup.Audit",
+    "leanchecker_status": "PASS",
+    "transitive_module_counts": {
+      "public_mathlib_deps": 1139,
+      "baseline_local_modules": 53,
+      "followup_modules": 7,
+      "total_checked": 1199
+    },
+    "followup_warning_bytes": {
+      "BitLength": 0,
+      "CircuitBounds": 0,
+      "OddPrimes": 0,
+      "SparseBound": 0,
+      "Theorem11": 0,
+      "WavesBounds": 0
+    },
+    "sorry_or_axiom_matches_in_followup": 0,
+    "axioms_printed_by_Followup_Audit": [
+      "'Followup.waves_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.waves_recovers_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.circuit_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.circuit_recovers_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.verifier_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.verifier_recovers_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.unbounded_scope_exponential_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.exists_factors_poly' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.theorem11_with_factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.theorem11_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.sparse_theorem11_with_factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.sparse_designated_term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Followup.sparse_theorem11_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "followup_sources_sha256": {
+    "Followup/Audit.lean": "12cf17214da869b829aef4e4ce07dd4a78112300e7b0a275fdc43c8c4adf17d8",
+    "Followup/BitLength.lean": "8b167a27726a3fb3f3975d3cf9b972fb9b22cc9f2b9b5302e846ad8018e9ddc7",
+    "Followup/CircuitBounds.lean": "317726126472db5a13cdafd912e541ed027ab35d7bf0f5d8deb4dcd534560bd4",
+    "Followup/OddPrimes.lean": "a6eefc21cd88825cc557299168c4bc493703a519e077a8828371fe12aa6cc7c3",
+    "Followup/SparseBound.lean": "14df0c493745335be483c8fd084595da6206f725b85aa0fb9fd5f45981aaa8b6",
+    "Followup/Theorem11.lean": "88a7849aa9eeffc5785e85c8ada67651535cfbe84806c6c8c828a0799608555e",
+    "Followup/WavesBounds.lean": "99d4996f2ec22ab2ddedcf4e01b27cee58cb11cd49ecae18ce8b510e826f1b36"
+  },
+  "baseline_lean_sources_count": 53,
+  "manuscript": {
+    "threshold_tex_sha256": "4bfc47927c57350443004b0db9977f4e168e52aadead9267110905d18b58ff90",
+    "common_tex_sha256": "59ff5eafdbce214908241c3976e293bb6dcba2f993f2985352f3a53fdff69faa",
+    "threshold_pdf_sha256": "f769433c9a31f4ee427eed54a782411256059449aedd5efb74c18ef97914c8b1"
+  }
+}
