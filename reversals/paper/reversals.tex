@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\input{common}
+\title{The first reversal of exact Frobenius levels\\[2pt]
+ \large Three generators and a reflection in a rectangle}
+\author{\small\sffamily\href{https://github.com/LucBefpon/lattice-counting/tree/reversals-v1/reversals}{LucBefpon / lattice-counting}}
+\hypersetup{pdfauthor={LucBefpon / lattice-counting},pdftitle={The first reversal of exact Frobenius levels}}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a triple of positive integers let $g_j$ be the largest amount
+having exactly $j$ nonnegative representations, when that level occurs.
+We prove Shallit and Stankewicz's conjecture that the least $j$ with
+$g_j>g_{j+1}$ for an irredundant primitive triple is $14$. All triples
+giving this first reversal reduce to $(3,5,8)$. Their positive gaps
+$g_{14}-g_{15}$ under irredundancy are exactly the positive integers which are
+not powers of two. If the three generators must also be pairwise
+coprime, the first reversal is at $29$ and occurs for exactly three
+unordered triples. The key bound is that at a reversal the largest
+normalized generator is at most $2j+1$. It follows by reflecting lattice
+points in a rectangle and makes the remaining checks small. A Lean
+proof includes the bound, the first index $14$, and the uniqueness of
+the normalized triple at that index.
+\end{abstract}
+
+\section{The question}
+
+For a list $A=(A_1,A_2,A_3)$ of positive integers with greatest common
+divisor one, write
+\[
+ p_A(t)=\#\{x\in\NN^3:A_1x_1+A_2x_2+A_3x_3=t\},\qquad
+ g_j(A)=\max\{t\in\ZZ:p_A(t)=j\}.
+\]
+We call such a list \emph{primitive}. We leave $g_j$ undefined if its
+level is empty. Allowing all integers gives the usual $g_0=-1$ when the
+list contains $1$. This convention is useful under normalization.
+Every nonempty level has a largest element, as is also clear from the
+normalization and the two-coin count below.
+
+A \emph{reversal at $j$} means that both levels occur and
+$g_j(A)>g_{j+1}(A)$. The requirement that both levels occur matters.
+For example, the first levels attained by $(1,1,1)$ have multiplicities
+$1,3,6,\ldots$. Assigning a default value of zero to a missing level
+would give a different problem. The largest amount with \emph{at most}
+$j$ representations is increasing in the weak sense, since the
+corresponding sets are nested. For the distinction between these two
+statistics and their eventual behavior see Woods \cite[Definitions~1
+and~11, Theorem~12]{Woods}.
+
+Brown et al.\ \cite[Remark~6]{Brown} reported the reversal at $14$
+for $(3,5,8)$ as well as $g_{35}(4,7,19)>g_{36}(4,7,19)$.
+Shallit and Stankewicz
+\cite[\S3]{SS} asked for the first possible reversal among
+\emph{reasonable} tuples, meaning that no entry is a nonnegative
+integer combination of the others. We use the equivalent word
+\emph{irredundant}. They proved that four or more generators permit
+a reversal already at $0$. For two coprime generators $a,b$ the
+formula $g_j=(j+1)ab-a-b$ precludes a reversal. For three, they found
+\begin{equation}\label{eq:witness}
+    g_{14}(8,9,15)=172,\qquad g_{15}(8,9,15)=169,
+\end{equation}
+and reported a search up to largest entry $200$. Their Conjecture~5
+asks for optimality of $14$.
+
+\begin{theorem}\label{thm:first}
+The least index of a reversal for an irredundant primitive triple is
+$14$. In the notation of Shallit and Stankewicz, $f(3)=14$. The lower
+bound holds even if redundant generators are allowed.
+\end{theorem}
+
+The example in \eqref{eq:witness} has two entries with a common
+factor. Imposing pairwise coprimality changes the answer under
+irredundancy.
+
+\begin{theorem}\label{thm:pairwise}
+Among pairwise coprime irredundant triples the least index is $29$.
+Up to permutation, the complete list at this index is
+\[
+\begin{array}{crr}
+\toprule
+ A & g_{29}(A)&g_{30}(A)\\
+\midrule
+ (3,7,11)&107&105\\
+ (4,9,11)&142&141\\
+ (5,9,16)&193&192\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Section~\ref{sec:classification} classifies all triples in
+Theorem~\ref{thm:first} at the first index and determines their
+possible gaps. We begin with the passage to pairwise coprime
+generators. It is essential to allow redundant entries after this
+passage.
+
+\section{Normalization}\label{sec:normal}
+
+Let $d_i=\gcd(A_j,A_k)$ where $\{i,j,k\}=\{1,2,3\}$. Write
+\[
+ D=d_1d_2d_3,\qquad a_i=A_i d_i/D,\qquad a=(a_1,a_2,a_3).
+\]
+The $d_i$ are pairwise coprime by primitivity. Each $A_i$ is divisible
+by both $d_j$ and $d_k$, so $a_i$ is a positive integer. The $a_i$
+are pairwise coprime, since a common factor of $a_j,a_k$ would increase
+the gcd $d_i$ of $A_j,A_k$. Also $\gcd(A_i,d_i)=1$. We call $a$
+the normalized triple.
+
+The following is a simultaneous form of the gcd reduction for exact
+Frobenius numbers of Brown et al.\ \cite[Theorem~1]{Brown}. For the
+corresponding count identity for arbitrary $n$ see Woods
+\cite[Theorem~8]{Woods}. We include the short proof for $n=3$ to keep
+the empty-level and $g_0=-1$ conventions explicit.
+
+\begin{lemma}\label{lem:norm}
+For every integer $t$ choose $0\le r_i<d_i$ by $A_i r_i\equiv t
+\pmod {d_i}$. Then
+\[
+   p_A(t)=p_a\left(\frac{t-\sum_i A_i r_i}{D}\right).
+\]
+For every $j$, the level $j$ occurs for both systems or for neither.
+When it occurs,
+\begin{equation}\label{eq:lift}
+   g_j(A)=Dg_j(a)+\sum_i (d_i-1)A_i .
+\end{equation}
+In particular normalization preserves all reversal indices and divides
+all corresponding positive gaps by $D$.
+\end{lemma}
+\begin{proof}
+In every representation we have $x_i\equiv r_i\bmod d_i$, since
+$d_i$ divides the other two entries. Substituting $x_i=r_i+d_i y_i$
+is a bijection with the representations on the right. The argument
+there is integral by pairwise coprimality of the $d_i$. Conversely,
+every integer $m$ and every allowed list of residues produce the
+amount $Dm+\sum_i A_i r_i$, with exactly $p_a(m)$ representations.
+For a fixed level take the largest $m$ at that level and choose each
+$r_i=d_i-1$.
+\end{proof}
+
+If a normalized entry is $1$, adding a coin of that value makes
+$p_a(t)$ weakly increasing in $t$, so a reversal is impossible. Since
+equal entries in a pairwise coprime triple must both be $1$, we may
+write the normalized triple in strictly increasing order
+\[
+                         1<a<b<c .
+\]
+For two coprime values $b,c$, the number of representations of $y\ge0$
+is $1+\floor{(y-cv_0)/(bc)}$ with $0\le v_0<b$ and
+$cv_0\equiv y\bmod b$. Indeed the possible second coordinates are
+$v_0+ib$ for nonnegative $i$ with $c(v_0+ib)\le y$. This formula
+also shows that the three-coin counts tend to infinity, first in the
+normalized system and then, by Lemma~\ref{lem:norm}, in the original
+one.
+
+\section{The reflection bound}\label{sec:bound}
+
+Write $p=p_{(a,b,c)}$. At an amount with a last occurrence, an increase
+by one coin may force several new representations. For a reversal it
+forces at least two.
+
+\begin{lemma}\label{lem:forced}
+Suppose $1<a<b<c$ are pairwise coprime, $g_j>g_{j+1}$ and $t=g_j$.
+Then there are $u,v\in\NN$ with
+\[
+       t=bc-a+bu+cv .
+\]
+Consequently $p(bc-a)\le j$.
+\end{lemma}
+\begin{proof}
+The increment $p(t+a)-p(t)$ is the number of solutions of
+$by+cz=t+a$ in $\NN^2$. Remove one coin of value $a$ from the
+representations with positive first coordinate to see this. A zero
+increment contradicts the maximality of $t$, and an increment of one
+would put level $j+1$ after $t$. Take two distinct solutions of the
+two-coin equation. Their first coordinates differ by a nonzero
+multiple of $c$, so the larger is at least $c$. Subtracting $c$
+from it gives $t+a-bc=bu+cv$ with $u,v\ge0$. Adding the latter coins
+injects the representations of $bc-a$ into those of $t$.
+\end{proof}
+
+\begin{lemma}\label{lem:reflect}
+For pairwise coprime positive integers $a\le b\le c$,
+\[
+ 2p(bc-a)+2
+    =\#\{(y,z)\in [0,c]\times[0,b]\cap\ZZ^2:
+                   by+cz\equiv bc\pmod a\}\ge c+1 .
+\]
+\end{lemma}
+\begin{proof}
+For each of the $c+1$ integer choices of $y$, take the least
+nonnegative solution for $z$ modulo $a$. It exists because $c$ is
+invertible modulo $a$, and since $a\le b$ it lies in
+$[0,a-1]\subseteq[0,b]$. The involution
+\[
+              (y,z)\longmapsto(c-y,b-z)
+\]
+preserves the congruence and interchanges the two open sides of
+$by+cz=bc$. The only solutions on the line in the rectangle are
+$(c,0)$ and $(0,b)$, by coprimality of $b,c$. A solution strictly
+below the line gives the representation
+\[
+       \left(\frac{bc-by-cz}{a}-1,\ y,\ z\right)
+\]
+of $bc-a$. This is a bijection, since any such representation has
+$by+cz<bc$ and therefore lies within the indicated rectangle.
+\end{proof}
+
+\begin{corollary}\label{cor:box}
+If a primitive triple has a reversal at $j$, its normalized entries in
+increasing order satisfy
+\[
+                      1<a<b<c\le 2j+1 .
+\]
+\end{corollary}
+\begin{proof}
+Apply Lemmas~\ref{lem:norm}, \ref{lem:forced} and \ref{lem:reflect}.
+\end{proof}
+
+For a fixed $j$ this turns the search over all primitive triples into
+a finite computation. The cutoff is independent of the original
+common factors, which may be arbitrarily large.
+
+\section{Two finite checks}\label{sec:finite}
+
+Here is a complete algorithm for the small searches used below.
+For $K=14$ keep all pairwise coprime triples in
+$2\le a<b<c\le2K+1$. For $K=29$ additionally discard those with
+$c\in b\NN+a\NN$. In the latter search this test suffices for
+irredundancy since $a$ and $b$ are coprime and $1<a<b<c$.
+For each triple use the following pseudocode. The word \texttt{bottom}
+marks an absent level.
+\begin{verbatim}
+    H = b*c
+    repeat
+        p[0..H] = (1,0,...,0)
+        for d in (a,b,c)
+            for t = d,...,H in increasing order
+                p[t] = p[t] + p[t-d]
+        if min(p[H-a+1..H]) > K+1 then break
+        H = 2*H
+    g[0..K+1] = (bottom,...,bottom)
+    for t = 0,...,H
+        if p[t] <= K+1 then g[p[t]] = t
+    for j = 0,...,K
+        if g[j], g[j+1] both exist and g[j] > g[j+1]
+            report (a,b,c,j,g[j],g[j+1])
+\end{verbatim}
+The in-place update implements the partition recurrence separating zero
+uses of the new coin from positive uses. At termination the last $a$
+entries cover all residue classes modulo $a$. Every later amount has
+at least the corresponding count in that block, by adding copies of
+$a$. Since $a\ge2$ we have $p(1)=0$, so $g_0\ge1$ and scanning
+$t\in\{0,\ldots,H\}$ captures every attained level through $K+1$.
+This certifies every reported maximum and every missing level
+through $K+1$. The stopping test eventually passes by the two-coin
+formula.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$K$ & triples & final table entries & largest $H$ & reversals\\
+\midrule
+14 & 1,016 & 447,249 & 1,404 & 1\\
+29 & 7,189 & 13,804,857 & 6,384 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $K=14$ the sole report is the example of Brown et al.,
+\begin{equation}\label{eq:base}
+               g_{14}(3,5,8)=52>51=g_{15}(3,5,8).
+\end{equation}
+For $K=29$ the three reports are exactly those in Theorem~\ref{thm:pairwise}.
+The accompanying program \texttt{reversals.py} performs this calculation,
+checks the reflection identity, and records a checksum of the final
+blocks and maxima.
+
+\begin{proof}[Proof of Theorems~\ref{thm:first} and \ref{thm:pairwise}]
+Corollary~\ref{cor:box} makes the two searches exhaustive in the stated
+classes. The triple $(3,5,8)$ itself has $8=3+5$. Taking
+$(d_1,d_2,d_3)=(1,1,3)$ in the normalization gives $(9,15,8)$, which
+is irredundant. Equation~\eqref{eq:lift} transforms \eqref{eq:base}
+into \eqref{eq:witness}. The other three reports already concern
+pairwise coprime irredundant triples.
+\end{proof}
+
+An independent calculation in \texttt{level\_orders.py} avoids the
+partition recurrence. For each residue $r\bmod a$, list in increasing
+order, with repetitions, the numbers $s=by+cz$ with $y,z\ge0$ and
+$s\equiv r\bmod a$. For $t\equiv r$ the count $p(t)$ is the number of
+listed values at most $t$. Hence the last amount at level $j$ in that
+class is the $(j+1)$-st value minus $a$, provided it is nonnegative
+and, for $j>0$, the $j$-th value is strictly smaller than the
+$(j+1)$-st. Merging the progressions $cz+b\NN$ gives all required
+initial values in each class. The two algorithms agree on the full
+lists of reversals.
+
+\clearpage
+Shallit \cite[slide~54]{Talk} also phrased the question as a chain
+of strict inequalities for triples of distinct generators. Here the
+empty-level convention is especially useful. Even an irredundant
+triple may miss a low level. For example, $(6,10,15)$ normalizes to
+$(1,1,1)$ and misses level $2$. The chain holds in the following
+sense.
+
+\begin{corollary}\label{cor:attained}
+For a primitive triple the defined values among $g_0,\ldots,g_{14}$
+are strictly increasing. For a pairwise coprime irredundant triple the
+same conclusion holds through $g_{29}$. If the normalized entries
+exceed $1$, the only missing levels in these ranges are
+\[
+\begin{array}{clc}
+\toprule
+\text{range}&\text{normalized triple}&\text{absent index}\\
+\midrule
+0,\ldots,14 &(2,3,5)&10\\
+            &(3,4,7)&14\\
+0,\ldots,29\ \text{(pairwise irredundant)} &(3,4,5)&24\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+If a normalized entry equals $1$, then $p_a(t)$ is weakly increasing
+in $t\in\ZZ$, so the attained values $g_k(a)$ (and hence $g_k(A)$ by
+Lemma~\ref{lem:norm}) are strictly increasing. Assume therefore that
+$1<a<b<c$. If order fails, take two successive \emph{attained} levels
+$i<j$ in the stated range with $g_i>g_j$. For the normalized triple,
+the increment at $g_i$ on adding $a$ still cannot be zero or one. For
+$j=i+1$ this follows as before, and for $j>i+1$ the level $i+1$ is
+missing. Thus the same bound $c\le2i+1$ applies. For missing levels,
+note that level $0$ always occurs ($p(t)=0$ for $t<0$), so any triple
+missing a level in $\{0,\ldots,K\}$ has a least missing level
+$i+1\ge1$ with $i$ attained. The identical argument at $g_i$ gives
+$c\le2i+1\le2K-1<2K+1$, placing the triple (and all its missing levels
+in $\{0,\ldots,K\}$) inside the search box. The computation in
+\texttt{reversals.py} verifies strict order on all attained levels in
+$\{0,\ldots,K\}$ and gives the displayed list of absent levels.
+\end{proof}
+
+\section{All triples at the first index}\label{sec:classification}
+
+\begin{theorem}\label{thm:all}
+A primitive triple has a reversal at $14$ if and only if, up to
+permutation, it is
+\begin{equation}\label{eq:all}
+        (3d_2d_3,\ 5d_1d_3,\ 8d_1d_2)
+\end{equation}
+for pairwise coprime positive integers $d_1,d_2,d_3$ with
+\[
+         \gcd(3,d_1)=\gcd(5,d_2)=\gcd(8,d_3)=1 .
+\]
+The triple is irredundant exactly when $d_3>1$. Writing $D=d_1d_2d_3$
+and $S$ for the sum of its three entries, one has
+\[
+                 g_{14}=68D-S,\qquad g_{15}=67D-S .
+\]
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the unique normalized report \eqref{eq:base}.
+Conversely, in \eqref{eq:all} the gcd of the two entries other than
+the $i$-th is exactly $d_i$, and the $i$-th entry is coprime to $d_i$.
+This follows by the displayed coprimalities and those between the
+$d_i$. Thus the triple is primitive, its normalization is $(3,5,8)$,
+and \eqref{eq:lift} gives both stated maxima.
+
+In general, an entry $A_i$ with $d_i>1$ cannot be generated by the
+other two, since they are divisible by $d_i$. If $d_i=1$, a
+representation $A_i=\sum_{j\ne i}x_j A_j$ forces $d_j\mid x_j$ for
+each $j\ne i$ by reduction modulo $d_j$. Dividing by $D$ gives a
+representation of $a_i$ by the other normalized entries. Conversely
+any such representation can be lifted when $d_i=1$. Among $(3,5,8)$
+only the entry $8$ is redundant. This proves the criterion.
+\end{proof}
+
+\begin{corollary}
+For primitive irredundant triples with a reversal at $14$, the possible
+values of $g_{14}-g_{15}$ are exactly the positive integers having an
+odd divisor greater than one.
+\end{corollary}
+\begin{proof}
+The difference is $D$. Irredundancy requires the odd factor $d_3>1$.
+Conversely, write any proposed value as $2^e m$ with $m>1$ odd.
+Choose $d_1=2^e,d_2=1,d_3=m$ in Theorem~\ref{thm:all}.
+\end{proof}
+
+More generally, whenever a reversal occurs at a fixed index for a
+primitive triple, its gap is unbounded among irredundant triples at the
+same index. Indeed take its normalized triple $1<a<b<c$ and use
+$(da,db,c)$ for arbitrarily large $d\equiv1\bmod c$. The smaller
+normalized entries are irredundant already, and $d>1$ protects the third
+entry by divisibility. Lemma~\ref{lem:norm} multiplies the gap by $d$.
+
+The same description counts the triples with any prescribed gap $D$.
+Write $(a_1,a_2,a_3)=(3,5,8)$. Up to permutation their number under
+irredundancy is
+\[
+ \prod_{p\mid D}\#\{i\in\{1,2,3\}:p\nmid a_i\}
+ -
+ \prod_{p\mid D}\#\{i\in\{1,2\}:p\nmid a_i\},
+\]
+where both products run over primes. Each prime power dividing $D$
+exactly is assigned in full to one admissible $d_i$, and the second
+product removes assignments with $d_3=1$. There is no overcounting.
+The normalized entries are distinct, so they determine the order of
+the original triple and its three pairwise gcds.
+
+\section{Formal scope and reproducibility}\label{sec:scope}
+
+The Lean theorem \texttt{Reversal.solution} proves
+\texttt{Reversal.statement} as defined in
+\path{lean/Reversal/Statement.lean}. It includes the lower bound for
+arbitrary primitive triples, the explicit irredundant witness
+\eqref{eq:witness}, the bound $c\le2j+1$ for pairwise coprime sorted
+triples, and uniqueness of $(3,5,8)$ for a normalized reversal with
+$j\le14$. The formal descent applies the two-entry gcd reduction
+successively. It need only preserve existence of a reversal at the
+given index. The proof of the bound maps the $c-1$ inner integer
+columns of the rectangle to two copies of the representations of
+$bc-a$, according to which side of the line contains a chosen point.
+
+The formal finite check uses a third method. Given $be\equiv1\bmod a$,
+count the pairs of weight $s\ge0$ for $a,b$ by
+\[
+    \floor{\frac{ab+s-b((es)\bmod a)}{ab}} .
+\]
+Sum over $s=t-cv$ for $0\le v\le\floor{t/c}$ to compute $p(t)$.
+For each triple let $J=14$, except that $J=13$ for $(3,5,8)$, and
+put $t_0=bc-a$. If $p(t_0)>J$, Lemma~\ref{lem:forced} excludes all
+indices through $J$. For the other triples the check verifies
+$p(t_0+110+i)>J$ for $0\le i<a$, which excludes every later candidate.
+Of the preceding $110$ offsets, only those representable by $b,c$
+need examination, again by Lemma~\ref{lem:forced}. At a remaining
+candidate $t$ with $j=p(t)\le J$ the check finds a later amount within
+$13$ steps having count $j$ or $j+1$, or verifies that no earlier
+amount had count $j+1$. Each of these alternatives contradicts the
+definition of a reversal with $t=g_j$. The finite bounds $110$ and
+$13$ enter as checked search limits. The kernel reduces the closed
+Boolean checks directly.
+
+The classification of all lifts and gaps, the order across missing
+levels and the larger search at $29$ are separate mathematical and
+computational arguments. The third program below independently checks
+the formulas and tests all 39,762 sorted primitive triples with entries
+at most $65$. Run the following commands in the \texttt{reversals}
+directory with Python~3.11 or later.
+\begin{verbatim}
+python3 -I -B research/checks/reversals.py
+python3 -I -B research/checks/level_orders.py
+python3 -I -B research/checks/test_reversals.py
+\end{verbatim}
+The \href{https://github.com/LucBefpon/lattice-counting/tree/reversals-v1/reversals}{versioned repository} contains the sources, test logs and Lean verification details.
+
+\paragraph{Contributions.}
+The repository maintainer initiated and directed the research and
+commissioned a separate review. OpenAI Codex and other AI assistants
+contributed to the mathematics, formalization, tests, review and writing.
+This preprint has not undergone independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Brown}
+A.~Brown, E.~Dannenberg, J.~Fox, J.~Hanna, K.~Keck, A.~Moore,
+Z.~Robbins, B.~Samples and J.~Stankewicz.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL13/Stankewicz/stankewicz3.pdf}{On a generalization of the Frobenius number}.
+\emph{J. Integer Seq.} 13 (2010), Article 10.1.4.
+\bibitem{Talk}
+J.~Shallit.
+\href{https://cs.uwaterloo.ca/~shallit/Talks/frob14.pdf\#page=54}{The Frobenius problem and its generalizations}.
+Lecture slides, University of Waterloo, slide 54.
+\bibitem{SS}
+J.~Shallit and J.~Stankewicz.
+\href{https://math.colgate.edu/~integers/l2/l2.pdf}{Unbounded discrepancy in Frobenius numbers}.
+\emph{Integers} 11 (2011), A2, 8 pp.
+\bibitem{Woods}
+K.~Woods.
+\href{https://doi.org/10.37236/11161}{The generalized Frobenius problem via restricted partition functions}.
+\emph{Electron. J. Combin.} 30(3) (2023), P3.27.
+\end{thebibliography}
+\end{document}

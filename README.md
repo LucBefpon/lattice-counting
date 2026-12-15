@@ -1,6 +1,17 @@
 # Lattice counting
 
-**Arbitrary finite fluctuations in rational triangles and three-variable denumerants**
+## The first reversal of exact Frobenius levels
+
+Preprint for review · Version 1 · 15 December 2026
+
+[Read the paper](reversals/paper/reversals.pdf) · [Proofs and tests](reversals/) · [Lean verification scope](reversals/lean/VERIFICATION_SCOPE.md) · [Versioned release](https://github.com/LucBefpon/lattice-counting/releases/tag/reversals-v1)
+
+With coins worth 8, 9 and 15, the largest amount you can make in exactly 14 ways is 172. For exactly 15 ways, the maximum drops to 169. Shallit and Stankewicz gave this example and asked how early such a drop can occur.
+
+We prove that **14 is the earliest possible index** for three positive denominations with greatest common divisor one. The Lean proof covers the lower bound, the example, a reflection bound and uniqueness after normalization. Under the additional requirements of pairwise coprimality and irredundancy, the first index is 29. The paper gives a written proof with separate computational checks for this second result.
+
+## Arbitrary finite fluctuations in rational triangles and three-variable denumerants
+
 Preprint for review · Version 1 · 15 December 2026
 
 [Read the paper](paper/triangles.pdf) · [LaTeX source](paper/triangles.tex) · [Try an example](example.py) · [Verification scope](#verification-scope) · [Versioned release](https://github.com/LucBefpon/lattice-counting/releases/tag/triangles-v1)
@@ -18,7 +29,7 @@ Nguyen and Pak gave a construction in dimension $O(\log s)$ in [Corollary 1.6](h
 
 The paper also gives a translation construction and a way to realize the same fluctuations by counting representations of consecutive amounts using three pairwise coprime coin denominations.
 
-## Example
+### Example
 
 With Python 3.11 or later, run from the repository root.
 
@@ -35,7 +46,7 @@ For this list, the construction in Example 3.2 gives the following counts.
 
 The program prints the three inequalities and the coin weights, computes both counts and checks that subtracting the common offset recovers every entry. Replace `1 -1` with any nonempty list of integers. Even short inputs can produce very large parameters.
 
-## Verification scope
+### Verification scope
 
 The main theorems are **written mathematical proofs offered for independent review**. The full statements have not been checked in Lean. Corrections and independent reproductions are welcome in [Issues](https://github.com/LucBefpon/lattice-counting/issues).
 
@@ -61,8 +72,8 @@ sh paper/build.sh
 
 To verify the files in an unmodified release checkout, run `shasum -a 256 -c SHA256SUMS` before rebuilding. A local TeX installation may render different PDF bytes.
 
-## Provenance
+### Provenance
 
 The repository maintainer initiated this investigation as part of a broader research project. OpenAI Codex and specialized subagents contributed to the mathematics, implementation, testing and writing. This is an AI-assisted preprint. It has not undergone independent human peer review.
 
-Earlier SHA-256 commitments covered a working note in [checkpoint 5](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-5) and a manuscript draft in [checkpoint 6](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-6). Those digests identify the original private archives. This release makes the paper and accompanying checks publicly readable and has its own [checksums](SHA256SUMS). We make no claim of priority based on the earlier digests.
+Earlier SHA-256 commitments covered a working note in [checkpoint 5](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-5) and a manuscript draft in [checkpoint 6](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-6). Those digests identify the original private archives. This release makes the paper and accompanying checks publicly readable and has its own [checksums](https://github.com/LucBefpon/lattice-counting/blob/triangles-v1/SHA256SUMS). We make no claim of priority based on the earlier digests.

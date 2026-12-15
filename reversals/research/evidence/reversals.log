@@ -1,0 +1,15 @@
+Shallit–Stankewicz witness maxima [37, 52, 67, 82, 91, 100, 109, 118, 127, 133, 142, 148, 157, 163, 172, 169]
+Level bound 14 irredundancy required False
+Triples 1016 amounts 447249 largest endpoint 1404
+Final blocks and exact maxima SHA-256 6d23da96465eef65f4d5467c876dfc9b85b51d5b287336504c3daf3d5649609e
+Missing levels through bound [((2, 3, 5), 10), ((3, 4, 7), 14)]
+Strict order on attained levels through bound verified
+Reversal (3, 5, 8) 14 52 51
+Level bound 29 irredundancy required True
+Triples 7189 amounts 13804857 largest endpoint 6384
+Final blocks and exact maxima SHA-256 ca5da890d1a91e4e840f0d2ad0e5b1a8691a2d4848940d9d000ff856e07d9936
+Missing levels through bound [((3, 4, 5), 24)]
+Strict order on attained levels through bound verified
+Reversal (3, 7, 11) 29 107 105
+Reversal (4, 9, 11) 29 142 141
+Reversal (5, 9, 16) 29 193 192

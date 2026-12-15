@@ -1,0 +1,9 @@
+[PASS] Reflection identity (including a=1 edge cases): 10347 triples checked
+[PASS] K=14, irred=False: 1016 triples, reversals=[((3, 5, 8), 14, 52, 51)], missing=[((2, 3, 5), 10), ((3, 4, 7), 14)]
+[PASS] K=29, irred=True: 7189 triples, reversals=[((3, 7, 11), 29, 107, 105), ((4, 9, 11), 29, 142, 141), ((5, 9, 16), 29, 193, 192)], missing=[((3, 4, 5), 24)]
+[PASS] Missing-level examples (2,3,5), (3,4,7), (3,4,5), (6,10,15) verified
+[PASS] Brute-force over 39762 primitive triples (max <= 65): all 32 reversals at j<=14 occur at j=14 and match Theorem 5.1 exactly
+[PASS] Gap counting formula (1 <= D <= 500), lifts, and unbounded-gap lifts verified
+[PASS] All 7 cited Brown et al. / Shallit-Stankewicz examples verified
+[PASS] Lean finite check mirror passed: max_offset_needed=76 (<=110), max_lookahead_needed=13 (<=13)
+ALL INDEPENDENT REVERSAL TESTS PASSED.

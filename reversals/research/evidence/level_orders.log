@@ -1,0 +1,6 @@
+Pairwise coprime, minimal required, triples, k bound False 1016 14
+Strict reversal ((3, 5, 8), 14, 52, 51)
+Pairwise coprime, minimal required, triples, k bound True 7189 29
+Strict reversal ((3, 7, 11), 29, 107, 105)
+Strict reversal ((4, 9, 11), 29, 142, 141)
+Strict reversal ((5, 9, 16), 29, 193, 192)
