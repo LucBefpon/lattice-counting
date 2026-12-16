@@ -1,5 +1,15 @@
 # Lattice counting
 
+## Integer quadratic programming with few constraints
+
+Preprint for review · Version 1 · 16 December 2026
+
+[Read the paper](quadratic/paper/quadratic.pdf) · [Proofs and tests](quadratic/) · [Verification scope](quadratic/VERIFICATION_SCOPE.md) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/quadratic-v1)
+
+How hard is it to minimize $x_1 y_1 + \cdots + x_k y_k$ over positive integers satisfying one positive linear equation? The paper reduces the clique problem to this optimization problem and a related problem on an integer box. It proves W[1]-hardness when the parameter counts both variables and linear constraints. The number of solutions below or at the constructed threshold equals the number of cliques of size $k$.
+
+Twenty-four Lean modules verify the correspondence with cliques and the gap in objective values under explicit arithmetic hypotheses. The construction of the required certificates, bit bounds and complexity consequences rely on written proofs. The [standalone Lean replay](quadratic/evidence/standalone-lean.log) passed.
+
 ## A single positive quadratic equation on a path
 
 Preprint for review · Version 1 · 16 December 2026

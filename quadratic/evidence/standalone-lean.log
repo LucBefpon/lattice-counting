@@ -1,0 +1,33 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Conic.Rule
+Checking Conic.Network
+Checking Conic.Prefix
+Checking Conic.Sync
+Checking Conic.CRT
+Checking Conic.Certificate
+Checking Conic.Labels
+Checking Conic.Base
+Checking Conic.Block
+Checking Conic.Quadratic
+Checking Conic.Away
+Checking Conic.Bilinear
+Checking Conic.Linear
+Checking Conic.Shape
+Checking Conic.Decode
+Checking Conic.Gap
+Checking Conic.Encode
+Checking Conic.Transfer
+Checking Conic.Slack
+Checking Conic.Bound
+Checking Conic.Equal
+Checking Conic.Box
+Checking Conic.Hubs
+Checking Conic.Products
+Checking Audit
+'Conic.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.synchronize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.label_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conic.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel replay passed.

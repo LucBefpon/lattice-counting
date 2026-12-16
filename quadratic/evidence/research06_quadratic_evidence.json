@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "package": "lattice-quadratic-iqp",
+  "upstream_verification_run": "research06",
+  "audit_date": "2026-12-16",
+  "provenance_note": "Sanitized extract from the upstream integrated 315-module Lean 4.36.0 verification run (research06, root Study.Release), which includes all 24 Conic modules bundled in lean/Conic/. Every bundled lean/Conic/*.lean file matches its research06 SHA-256 digest byte-for-byte. Because research06 verified the full integrated upstream build rather than a detached 24-module package build alone, this file is recorded as verified upstream provenance alongside the exact file digests.",
+  "toolchain": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "compiler_banner": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "export_format": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    }
+  },
+  "integrated_hashes": {
+    "manifest_sha256": "b1f6ed6e29120c842c401198b90ceb439c5dc15c7d336090f9f2b2f0cfbf1a11",
+    "local_sources_sha256": "8de8ed891a666a2049af587128236ee9cc4c033810a38d4cf3dbaaf563b8af47",
+    "public_sources_sha256": "c22a9057c86189894da9c4d3655e90b6d2b114c7f855b28d4f72b786162b4a5a",
+    "public_objects_sha256": "08eb30676d9bfdeb8afc74982b0276b360ef8239e4f3aa87e0073e426c1030b3",
+    "isolated_sha256": "695af6d707b024d6e5046ee2448e324c91e02db61242a708086b176dfe856706",
+    "isolated_bytes": 55460037,
+    "export_sha256": "217408fd2c009dd707f52b593e02e69dc0c52c9e21465acdbf4cfc79af3e62ac",
+    "export_bytes": 381494607,
+    "checker_binary_sha256": {
+      "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+      "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+      "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481"
+    }
+  },
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "conic_summary": {
+    "contributing_modules": 24,
+    "reader_modules": [
+      "Conic.Rule",
+      "Conic.Network",
+      "Conic.Certificate",
+      "Conic.Quadratic",
+      "Conic.Bilinear"
+    ],
+    "proof_modules": [
+      "Conic.Away",
+      "Conic.Base",
+      "Conic.Block",
+      "Conic.Bound",
+      "Conic.Box",
+      "Conic.CRT",
+      "Conic.Decode",
+      "Conic.Encode",
+      "Conic.Equal",
+      "Conic.Gap",
+      "Conic.Hubs",
+      "Conic.Labels",
+      "Conic.Linear",
+      "Conic.Prefix",
+      "Conic.Products",
+      "Conic.Shape",
+      "Conic.Slack",
+      "Conic.Sync",
+      "Conic.Transfer"
+    ],
+    "declarations": 352,
+    "theorems": 217,
+    "elaboration_warnings_or_errors": 0,
+    "sorry_count": 0,
+    "unsafe_or_partial_dependencies": false,
+    "statement_targets_count": 6,
+    "further_targets_count": 18
+  },
+  "external_checkers": {
+    "lean_fresh_replay": {
+      "verdict": "PASS",
+      "mode": "Study.Release --fresh",
+      "detail": "replaying Study.Release with --fresh"
+    },
+    "leanchecker": {
+      "verdict": "PASS",
+      "detail": "Lean default kernel accepts the solution"
+    },
+    "leanchecker_paranoid": {
+      "verdict": "PASS",
+      "detail": "Lean default kernel accepts the solution"
+    },
+    "nanoda": {
+      "verdict": "PASS",
+      "declarations_checked": 52526,
+      "conic_statement_targets_verified": 6,
+      "conic_further_targets_verified": 18
+    },
+    "lean4lean": {
+      "verdict": "PASS",
+      "declarations_checked": 50431,
+      "conic_statement_targets_verified": 6
+    },
+    "isolated_statement_comparison": {
+      "verdict": "PASS",
+      "conic_statements_matched": 6,
+      "conic_statements_total": 6,
+      "integrated_statements_matched": 80,
+      "rejected_controls_verified": 14
+    }
+  },
+  "closure_walks": [
+    {
+      "stage": "readers_only",
+      "declarations": 7000,
+      "theorem_values": 3954,
+      "opaque_values": 2,
+      "conic_contributing_modules": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "stage": "statement_targets",
+      "declarations": 27970,
+      "theorem_values": 19149,
+      "opaque_values": 2,
+      "conic_contributing_modules": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "stage": "statement_and_further_targets",
+      "declarations": 52526,
+      "theorem_values": 38746,
+      "opaque_values": 2,
+      "conic_contributing_modules": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "conic_statement_targets": [
+    {
+      "theorem": "Conic.rigid",
+      "statement": "Conic.smallProducts",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    },
+    {
+      "theorem": "Conic.synchronize",
+      "statement": "Conic.syncLaw",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    },
+    {
+      "theorem": "Conic.label_test",
+      "statement": "Conic.labelLaw",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    },
+    {
+      "theorem": "Conic.transfer",
+      "statement": "Conic.transferLaw",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    },
+    {
+      "theorem": "Conic.equations",
+      "statement": "Conic.equationLaw",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    },
+    {
+      "theorem": "Conic.squarefree",
+      "statement": "Conic.squarefreeLaw",
+      "isolated_vs_comparison_match": true,
+      "safety": "safe",
+      "nanoda_verified": true,
+      "lean4lean_verified": true
+    }
+  ],
+  "conic_further_targets": [
+    "Conic.on_line",
+    "Conic.no_two",
+    "Conic.priced",
+    "Conic.missing",
+    "Conic.exact_factor",
+    "Conic.small_scale",
+    "Conic.common_factor",
+    "Conic.successful",
+    "Conic.recovered",
+    "Conic.exact_count",
+    "Conic.merge",
+    "Conic.compressed",
+    "Conic.interval",
+    "Conic.slice_exact",
+    "Conic.box_exact",
+    "Conic.dominates",
+    "Conic.hub_unique",
+    "Conic.hub_covers"
+  ],
+  "lean_files_sha256": {
+    "lean/Conic/Away.lean": "d7b7fecee423f3de22ae783848fc3377785ef0ac8f2dc3c1b534c348d1921145",
+    "lean/Conic/Base.lean": "06319bd71828f5e13014b8b6cf68f3ae311bc7f1d47f7df8fd60b0ff56db8433",
+    "lean/Conic/Bilinear.lean": "483cd3bb8606e92cb073234b6f77cd7e6dc9bb6f95e1787e78a8ec10346eea44",
+    "lean/Conic/Block.lean": "7efb7c86b4712d5423cc6a30834726cf6b6866928e27a0f75d82414014eb8493",
+    "lean/Conic/Bound.lean": "bb2be090f9e08647bf3106fd6e849389bcd6e0183805b70a03fee87618d25df8",
+    "lean/Conic/Box.lean": "651562086a4d5cfc0f9742055bc34570db8f6c75a179b7f8741ce61b5243752a",
+    "lean/Conic/CRT.lean": "f79e2eb29d3c205a7e50b015e1b0c7f55fac3f0599651fb2ac47344797341aa0",
+    "lean/Conic/Certificate.lean": "4be0b1c2b0042fbbf663330382153d12e3311113adbb7bba22342ffa27c0fc4b",
+    "lean/Conic/Decode.lean": "d17602b15eab493fbd57732b6e283f87a9fea68ee01005b64850e2652a116421",
+    "lean/Conic/Encode.lean": "fcfa75346cb8d9920aff7efc7fd36a4e8ea7d8cc6c58d89b00f3db848b31e97f",
+    "lean/Conic/Equal.lean": "8d07f71d353b21d104877c819f1bdd33c960a76094eb0b456fc6c2aa14faefde",
+    "lean/Conic/Gap.lean": "c0654fc3d3965511380ec3e81f59512809e29ef5d4db327dfff151f53a28c74f",
+    "lean/Conic/Hubs.lean": "d783be66a9928d5247dd7bf749814f1a581a698041c21dc0897ba4ed9f289c65",
+    "lean/Conic/Labels.lean": "ecb2c1a746a97fa50f2bc0d483c29a5f55651b8afbcebab7dbed4912aa3e910b",
+    "lean/Conic/Linear.lean": "fd0c9d9b14405a476517c02433996d064d6815f6ffca61ccc92cc935c00ae056",
+    "lean/Conic/Network.lean": "39ec7d09dcb73d21f76e65c31e7db8ede3be3578e60cb35cbafa98fc8a3fd71f",
+    "lean/Conic/Prefix.lean": "d702f0708f6488e8d8a266c4494e09503bf425592e9a611aa6a43b21c2b88ed0",
+    "lean/Conic/Products.lean": "7d607bb9589aedaea1669ddfe142801dd7a66a5ce21e86206fa0d2feb4ce4823",
+    "lean/Conic/Quadratic.lean": "0a6d627fb43b8e9f8ea293c7527ae3729f12e8539359e1c3b8655deb9ce06271",
+    "lean/Conic/Rule.lean": "818b5c60e1ae34f8cdf042638e6c9a41e403b96469f1dabfa56038a85e739744",
+    "lean/Conic/Shape.lean": "5ee119aca69e52624fd6d91e84fcaa4ec286ae37068d0cecca21d783407fdfb5",
+    "lean/Conic/Slack.lean": "2db24858eb795ad9ea97c3d18bc3d4ed5624cf921bd46a4c3547557d6850c3b6",
+    "lean/Conic/Sync.lean": "75bb1bd618753569d9d26da046f9bbf0e702e2c2677de06b249afd23d3f5b756",
+    "lean/Conic/Transfer.lean": "f6b9e1b7d53af97b25040632d08aa8cd5bf6c1d5348088a58ac040a495131f87"
+  }
+}

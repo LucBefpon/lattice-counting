@@ -1,0 +1,12 @@
+name = "quadraticPreprint"
+version = "1.0.0"
+defaultTargets = ["Conic"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Conic"
+roots = ["Conic.Away", "Conic.Base", "Conic.Bilinear", "Conic.Block", "Conic.Bound", "Conic.Box", "Conic.CRT", "Conic.Certificate", "Conic.Decode", "Conic.Encode", "Conic.Equal", "Conic.Gap", "Conic.Hubs", "Conic.Labels", "Conic.Linear", "Conic.Network", "Conic.Prefix", "Conic.Products", "Conic.Quadratic", "Conic.Rule", "Conic.Shape", "Conic.Slack", "Conic.Sync", "Conic.Transfer"]

@@ -1,0 +1,16 @@
+=== Standalone Verification Suite: lattice-quadratic-iqp ===
+[PASS] Sec 2.1 (2D CF lattice & eq:away): 129 sequences, 68,562 nonzero lattice points; min |xy|/b off lines = 1/2 (>= 1/4)
+  [OK] (n=2, k=2, R=4, delta=1, int-W/Ready): cliques=0, tuples=4, N_bits=36,458
+  [OK] (n=2, k=2, R=4, delta=1, rat-W): cliques=1, tuples=4, N_bits=35,603
+  [OK] (n=2, k=2, R=17, delta=1/4, int-W/Ready): cliques=1, tuples=4, N_bits=40,337
+  [OK] (n=3, k=2, R=4, delta=1, int-W/Ready): cliques=0, tuples=9, N_bits=164,610
+  [OK] (n=3, k=2, R=9, delta=1/2, rat-W): cliques=1, tuples=9, N_bits=168,514
+  [OK] (n=3, k=2, R=5, delta=1, int-W/Ready): cliques=2, tuples=9, N_bits=169,580
+  [OK] (n=3, k=2, R=4, delta=1/8, int-W/Ready): cliques=3, tuples=9, N_bits=170,028
+[PASS] Sec 2.2-2.4, 3, 4.1, 4.3(1,3), 5(Ready): 7 full instances (5 with all 15 Lean Ready fields, 48 label tuples) verified
+[PASS] Sec 4.2 (prop:pairs): 823,654 box vectors exhausted (full pairwise gcd); real lem:main lifts N'_bits=2,867,643 (unsigned), 2,832,648 (signed < N')
+[PASS] Sec 4.3(2) (2k-dim integral simplex & unimodular gcd basis V): 7 full k=2 + 3 synthetic k=3,4,5 instances verified (|det U|=1, |det V|=N, integral vertices, max_V_bits < 3*k*log2 N)
+[PASS] Sec 4.4 (cor:positive): 88 (2k+5)-var eqs (272 solutions) & 48 (2k+3)-var eqs (96 solutions), star + bipartite SP verified
+[PASS] Sec 4.5 (prop:paths): 23 path/forest equations (33 solutions) + 4 P2/P3 FPT feasibility checks verified
+[PASS] Sec 4.6 (Hilbert series): 47 fine degrees, 244 monomials + regraded total-degree multiset verified
+=== ALL CHECKS PASSED (DEFAULT) ===
