@@ -1,5 +1,16 @@
 # Lattice counting
 
+## Two quantitative Helly theorems
+
+Companion preprints for review · Version 1 · 16 December 2026
+
+- [Relative Helly bounds and shallow caps for the integer lattice](helly/paper/helly.pdf) bounds how few convex constraints suffice to preserve a lattice count up to a prescribed relative error.
+- [Near-full mass in the fractional Helly theorem](helly/paper/fractional.pdf) gives conditions under which a large subfamily of convex sets shares almost the mass guaranteed for many small groups.
+
+The main geometric results have written proofs. Ten Lean modules verify five supporting results. The [verification guide](helly/VERIFICATION_SCOPE.md) explains the scope of the formal proofs, the four export checks and the finite tests.
+
+[Sources and reproduction instructions](helly/) · [Standalone kernel replay](helly/evidence/standalone-lean.log) · [Joint release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v1)
+
 ## Integer quadratic programming with few constraints
 
 Preprint for review · Version 1 · 16 December 2026

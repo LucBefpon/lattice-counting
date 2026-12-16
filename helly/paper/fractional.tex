@@ -1,0 +1,1303 @@
+\documentclass[11pt]{article}
+\input{common}
+\date{16 December 2026}
+\title{Near-full mass in the fractional Helly theorem}
+\hypersetup{pdftitle={Near-full mass in the fractional Helly theorem}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\mass}[1]{\left|#1\right|}
+\newcommand{\D}{D}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an $\alpha$ fraction of the $(d+1)$-tuples of a finite
+family of convex sets in $\mathbb R^d$ have intersection of
+volume at least one. For every $\eps>0$, a positive fraction
+(depending on $d$, $\alpha$, and $\eps$) of the family has
+common volume at least $1-\eps$. In the terminology of
+Nasz\'odi's problem survey (under the convention that the
+subfamily fraction may depend on the chosen volume constant),
+this makes the supremum of the guaranteed volume equal to one.
+It is not attained for $d\ge2$, and the subfamily fraction must
+decay to zero as $\eps\to0$. More generally the conclusion holds
+for lattice counts and mixed lattice and Lebesgue measure at every
+threshold, uniformly in the threshold. For $d\ge2$ a guaranteed
+fraction is $c_d\alpha^{C_d}\exp(-C_d\eps^{-(d-1)/2})$. Examples
+force a loss exponential in $\eps^{-(d-1)/2}$ even at full
+density. We deduce quantitative $(p,d+1)$ theorems with
+polynomial bounds in $p$. For an integer threshold $k$ on the
+lattice the exponent $\eps^{-(d-1)/2}$ can be capped at
+$k^{(d-1)/(d+1)}$, also sharply, including the exact case.
+The proof combines a constant-factor argument of Frankl, Jung
+and Tomon with a decomposition by lattice width and a sharp
+covering bound for convex traces. The powers of $\alpha$ and
+$p$ can be chosen independently of $\eps$.
+\end{abstract}
+
+\section{Results and context}\label{sec:overview}
+
+Write $D=d+1$. Let $\mu$ be one of $d$-dimensional volume,
+counting on $\Z^d$, or the product of counting on $\Z^j$ with
+Lebesgue measure on $\R^{d-j}$ for $0\le j\le d$. Write
+$|A|=\mu(A)$. A list is indexed and repetitions are allowed.
+We call a tuple good at threshold $T$ if its common intersection
+has mass at least $T$.
+
+\begin{theorem}[Fractional Helly]\label{th:frac}
+Let $T>0$, $0<\eps\le1/2$ and $0<\alpha\le1$. Suppose that among
+the $\binom nD$ unordered $D$-tuples of distinct indices of
+$n\ge D$ convex sets, at least a fraction $\alpha$ are good at
+$T$. There is a subfamily of size at least $\beta n$ with
+common mass at least $(1-\eps)T$. For $d\ge2$ one may take
+\[
+       \beta=c_d\alpha^{C_d}\exp(-C_d\eps^{-(d-1)/2}) ,
+\]
+while for $d=1$ one may take $\beta=\alpha/4$ with full mass $T$.
+There is also a product version. Give each of $D$ finite color
+classes of convex sets its own probability distribution.
+If independent draws, one from each class, are good with
+probability at least $\alpha$, some class has a subfamily
+of probability at least $\beta$ with the same mass guarantee
+(and $\beta=\alpha/2$ with full mass $T$ for $d=1$).
+\end{theorem}
+
+In dimension one the full-mass claims hold for finite lists as
+follows. On a finite linearly ordered support, associate to an
+interval the interval of possible first sites of a consecutive
+block of mass at least $T$ in it. For counting with equal atom
+weights this amounts to moving its right endpoint left by
+$\lceil T\rceil-1$ sites. In the continuous case first truncate
+unbounded intervals to a single sufficiently large bounded
+interval preserving all good pairs, and associate to each
+interval the set of translates $x$ of the \emph{open} interval
+$(0,T)$ contained in it; for every interval with endpoints
+$a\le b$ (open, closed, or half-open) this shift set is the
+closed interval $[a,b-T]$ (empty if $b-a<T$). Alternatively, use
+thresholds increasing to $T$ and finiteness of the input. An
+intersecting pair of the resulting closed shift intervals has the
+larger left endpoint in both. Charging to one of the two
+endpoints gives the product claim with $\alpha/2$, and taking two
+copies of the uniform law on an $n$-element list ($n\ge2$) gives
+the uncolored claim with $\alpha/4$. Under a $(p,2)$ hypothesis
+in dimension one, greedy piercing of the shift intervals yields
+at most $p-1$ intervals of full mass $T$. In what follows we take
+$d\ge2$.
+
+\begin{theorem}[Piercing by containment]\label{th:pq}
+Let $d\ge2$, $p\ge D$, $T>0$ and $0<\eps\le1/2$. Suppose each member of a finite family has mass
+at least $T$ and every $p$ members include a good $D$-tuple.
+Then there are at most
+\[
+                     C_dp^{C_d}\exp(C_d\eps^{-(d-1)/2})
+\]
+polytopes of mass at least $(1-\eps)T$ such that every member
+contains one of them. Each polytope may be chosen with
+$O_d(\eps^{-(d-1)/2})$ vertices. The assertion also holds under a
+$(p,q)$ hypothesis for $p\ge q\ge D$.
+\end{theorem}
+
+For an integer threshold $k$ in lattice counting, any
+$0<\eps<1/k$ preserves the threshold exactly.
+Theorem~\ref{th:integer} gives the sharper accuracy dependence
+in this regime. The important
+uniformity in these theorems is that fixing a relative loss
+allows the same constants at every scale. These results combine
+the classical fractional Helly \cite{kl} and $(p,q)$ \cite{ak}
+theorems with the quantitative Helly program initiated by
+B\'ar\'any, Katchalski and Pach \cite{bkp} (see also
+\cite{naszodi16,brazitikos,ivanov26} for volumetric and colorful
+bounds). At $T=1$ the lattice fractional theorem of B\'ar\'any
+and Matou\v{s}ek \cite{bm} and the mixed-integer Helly theorem of
+Averkov and Weismantel \cite{aw} already address single-point
+intersections, while Dillon \cite{dillon21} studied discrete
+quantitative fractional Helly theorems with axis-parallel boxes.
+Rolnick and Sober\'on \cite[Corollaries 1.2 and 1.3]{rs} give
+quantitative piercing results using larger tuple sizes, including
+discrete thresholds and near-full volume. Their general machinery
+is also relevant to our final step, and Theorem~\ref{th:frac}
+settles negatively their first open problem
+\cite[Section~5]{rs} on whether the volumetric fractional Helly
+number exceeds the volumetric Helly number.
+
+For volume, following intermediate arity bounds in
+\cite{sxs,jn,jung}, Frankl, Jung and Tomon \cite[Theorems 1.2 and
+1.3]{fjt} obtained the optimal arity $D$ with a positive
+dimension-dependent common volume when $T=1$ (see also Dillon
+\cite{dillon25} for quantitative selection bounds). Their
+Section 4 provides a key restriction argument. Nasz\'odi
+\cite[Section 4, Theorem~4.1 and p.~1425]{naszodi} discusses the
+gap in the constant $c_{\mathrm{FH},d+1}(d)$ of this theorem. In
+the convention of Theorem~4.1 of \cite{naszodi}, where for a
+chosen volume constant $c\in(0,1)$ the guaranteed fraction
+$\beta=\beta(d,\alpha,c)>0$ may depend on $c$,
+Theorem~\ref{th:frac} gives every constant strictly below one,
+making $\sup c_{\mathrm{FH},d+1}(d)=1$.
+Section~\ref{sec:examples} rules out the endpoint $c=1$ for
+$d\ge2$. The order of quantifiers for $\eps$ and $\beta$ is
+essential here: no positive fraction $\beta(d,\alpha)$ bounded
+away from zero independently of $\eps$ can achieve $1-\eps$ as
+$\eps\to0$, since $\beta$ must decay exponentially in
+$\eps^{-(d-1)/2}$.
+
+We first work with finite measures. A relative Helly hypothesis
+gives an elementary result for high-order tuples. We adapt
+the restriction method of \cite{fjt} to obtain a constant
+fraction of the target mass from $D$-tuples. We then decompose the common lattice points into a bounded
+number of pieces in affine subspaces. These pieces persist as
+the common intersection grows. Either the current spans contain
+most of the necessary mass, or the constant-factor argument
+produces an improvement in one class. Only a dimension-dependent
+number of improvements are possible. A sharp inner covering
+theorem for lattice windows \cite{relative} finishes the proof.
+The appendix gives an alternative result for general finite
+measures using only relative Helly approximation.
+
+\section{A finite relative Helly hypothesis}\label{sec:finite}
+
+Let $\mu$ now have finite support $X\subset\R^d$ with positive
+weights. Assume the following property for $0<\xi\le1/2$.
+From any finite list of closed halfspaces with intersection
+$P$ one can retain at most
+\begin{equation}\label{eq:helly}
+                 h(\xi)\le H\xi^{-\gamma}
+\end{equation}
+whose intersection $P'$ has $|P'|\le(1+\xi)|P|$, for fixed
+$H\ge1$, $\gamma>0$. The intersection of no constraints is the
+whole space. The property includes zero mass. Increase the
+integer function $h$ if necessary so it is at least one. In
+this section, Section~\ref{sec:base}, and Appendix~A constants
+may depend on $d,H,\gamma$ only.
+
+Replace every convex set by the hull of the support points
+that it contains. This is an inner replacement preserving its
+trace on $X$ and every intersection of traces. The empty
+set has an inconsistent finite halfspace description.
+Thus \eqref{eq:helly} holds for lists of convex sets by expanding
+the hulls and retaining every parent set represented by a
+selected row. In particular we may apply the property inside
+any convex window, retaining the window as well. For an actual
+polytope we may instead select from its own defining inequalities.
+The resulting polyhedron contains \emph{the entire real
+polytope}. This distinction will be used when ruling out
+real intersections.
+
+\begin{lemma}[High-order tuples]\label{lem:high}
+For each $0<\theta\le1/2$ there is an integer $s=s(\theta)$
+such that if $s$ independent draws from one distribution on
+convex sets are good with probability at least $a>0$, some
+subfamily of probability at least $a/2$ shares mass at least
+$(1-\theta)T$.
+\end{lemma}
+\begin{proof}
+Take $\xi=\theta/3$, $\eta=\xi/h(\xi)$ and $s=2h(\eta)$.
+In a good outcome with common mass $N$, a subtuple of at most
+$s/2$ positions leaves mass at most $(1+\eta)N$. Omitting
+any one of the other positions increases mass by at most
+$\eta N$. Choose the omitted position uniformly at random.
+The probability of a good tuple and such a cheap omission is
+at least $a/2$. Condition on that position and all other draws.
+For some choice the possible completions of this kind have
+probability at least $a/2$.
+
+Let $B$ be the intersection of these other draws. Each such
+completion misses at most $\eta |B|$ in $B$, and $|B|\ge T$.
+Apply \eqref{eq:helly} with error $\xi$ to the completions
+inside $B$. The selected ones leave mass at least
+$(1-h(\xi)\eta)|B|$ there by the union bound. Consequently
+all completions together leave mass at least
+$(1-h(\xi)\eta)|B|/(1+\xi)\ge(1-\theta)T$.
+\end{proof}
+
+\section{A constant fraction of the mass}\label{sec:base}
+
+\begin{proposition}\label{prop:base}
+Suppose independent draws from $D$ distributions are good at
+$T$ with probability $a>0$. In some color a subfamily of
+probability at least $ca^C$ has common mass at least $\zeta T$,
+where $\zeta>0$ is independent of $a,T$ and of the measure
+subject to \eqref{eq:helly}.
+\end{proposition}
+
+\begin{proof}
+We give the product-distribution version of the successive
+restrictions in \cite[Section 4]{fjt}. Each stage either finds
+a large subfamily or arranges that within one further color
+all intersections of a fixed size are empty as real sets.
+Choose $s=s(1/2)$ from Lemma~\ref{lem:high}. Starting with
+$m_D=s$, choose $m_{i-1}\ge m_i$ backwards, for $i=D,\ldots,2$.
+Put
+\[
+      A_i=\binom{m_i}{s},\qquad R_i=h(1/2)^{A_i}.
+\]
+Require that every coloring of an $(i-1)$-fold product of
+lists of size $m_{i-1}$ with $R_i^{m_i}$ colors has a constant
+subproduct of size $m_i$ per list. These finite numbers exist.
+Indeed one color occupies a fraction $u\ge R_i^{-m_i}$.
+Draw $m_i$ times independently in each part. The probability
+that all cross combinations lie in this color is at least
+$u^{m_i^{\,i-1}}$. To see this, duplicate one coordinate at
+a time, conditioning on the other coordinates. The conditional
+success probability is raised to the power $m_i$, and Jensen's
+inequality gives the claimed lower bound by iteration.
+For large enough lists this probability exceeds the sum of
+the within-part collision probabilities. Define $m_0=m_1$ and
+$A_1,R_1$ by the same formulas. Now choose the mass constants
+\emph{forward} by
+\[
+ b_0=1,\qquad b_i=b_{i-1}/(2R_i),\qquad
+ \Delta=\min_{1\le i\le D}\frac{b_{i-1}}{4A_i}.
+\]
+All of these choices are independent of $a$.
+
+Just before stage $i$, each earlier color has a list of
+$m_{i-1}$ restricted sets such that any $s$ distinct positions
+in that list have empty real intersection. A set of tuples in
+the remaining colors of product probability at least $a_{i-1}$
+has the property that every completion by one position from each
+earlier list has intersection of mass at least $b_{i-1}T$.
+Initially $a_0=a$. The restrictions will keep polytopes by
+taking hulls of support points after each cut.
+
+Sample $m_i$ labels independently in the current color. For
+a given tuple of the later colors consider the event that all
+$m_i$ choices produce one of the specified remaining tuples.
+The expected product probability of such later tuples is at least
+$u_i=a_{i-1}^{m_i}$, again by Jensen. If the chance that
+some $s$ of the sampled positions are good at $\Delta T$ is at
+least $u_i/2$, an independent $s$-tuple is good at this threshold
+with probability at least $u_i/(2A_i)$. Lemma~\ref{lem:high}
+gives a subfamily of probability at least $u_i/(4A_i)$ with
+common mass at least $\Delta T/2$ and we stop.
+
+Otherwise fix a sample with every $s$-fold intersection of
+mass below $\Delta T$ and with later continuations of probability
+at least $u_i/2$. Indeed the unsuccessful samples just excluded
+contribute less than $u_i/2$ to the expectation. Enclose each
+of the $A_i$ real $s$-intersections by a polyhedron of at most
+$h(1/2)$ rows and mass at most $3\Delta T/2$. Their union
+has mass at most $b_{i-1}T/2$. Its complement is covered by at
+most $R_i$ convex pieces. Choose one strictly violated row per
+polyhedron and intersect the corresponding open halfspaces.
+If an enclosure were all space, the mass bound would already
+contradict the completion property.
+
+For every such later continuation, every tuple of earlier
+positions and each current position, some piece retains mass
+at least $b_iT$ in their intersection. Fix one choice per
+combination. The table of choices, indexed by the earlier and
+current positions, is the same for a set of later continuations
+of probability at least
+\[
+           a_i=\frac{u_i}{2 R_i^{\,m_i m_{i-1}^{\,i-1}}}.
+\]
+Color the earlier tuples by the vector of $m_i$ entries of this
+table. Thin the earlier lists to size $m_i$ so the vector is
+constant. At $i=1$ there is just one empty earlier tuple.
+Restrict each current position to its assigned piece and take
+the hull of the surviving support points. Such a hull stays
+inside the piece by convexity. Any $s$ of these positions now
+have empty real intersection, since each avoids every enclosure
+and the corresponding original $s$-intersection was enclosed.
+All required completions still have mass at least $b_iT$.
+
+If all stages succeeded in making these restrictions, the final
+$D$ lists would each have $s$ positions and empty intersection
+within each color. Every rainbow choice would have positive
+mass, contradicting the ordinary colorful Helly theorem
+\cite{lovasz}. Thus an earlier stopping case applies. The
+recursion for $a_i$ uses only constant powers and constant
+factors, giving $ca^C$ with $\zeta=\Delta/2$.
+\end{proof}
+
+\section{Recording the affine spans of common lattice points}
+\label{sec:anchors}
+
+We now work with integer points. Replace every input set by
+the hull of its trace in a fixed integer box large enough for
+all required witnesses, as justified in Section~\ref{sec:transfer}.
+By \cite[Theorem~1.1]{relative}, counting on $\Z^d$ inside any
+bounded convex window satisfies \eqref{eq:helly} with $H=H(d)$
+and $\gamma=(d-1)/2$, so Proposition~\ref{prop:base} applies
+throughout Sections~\ref{sec:gain} and~\ref{sec:pierce} with
+constants depending only on $d$.
+The sets are bounded and every count in this section is a
+lattice count. We may take $T$ to be an integer by rounding up.
+Put
+\[
+                    q_0=(d-1)/2,\qquad
+                    \theta=c_0\eps
+\]
+for a small dimension constant $c_0$ to be fixed later.
+The constants in the geometric decomposition will be independent
+of $c_0$. We will use this decomposition repeatedly on the
+common lattice points of a subfamily. Restricting the subfamily
+can only enlarge that set of points.
+
+\subsection{A decomposition that respects earlier pieces}
+
+A chart in an affine subspace $L$ spanned by integer points
+uses a lattice basis of $L\cap\Z^d$ and a lattice origin.
+Thus its integer coordinates parametrize \emph{all} integer points
+of $L$. For a nonempty lattice polytope in this chart its
+lattice width is the minimum width measured by a nonzero
+integer linear functional in the chart. This width is zero
+for a polytope of deficient affine dimension.
+
+Fix thresholds $W_1\ge W_2\ge\cdots\ge W_d$ sufficiently
+large in terms of $d$. At chart rank $j>0$ take the hull of
+the sites under consideration. If it has width at most $W_j$,
+branch on every integer level in this range of a primitive
+functional attaining the minimum. Pass to the corresponding
+rank $j-1$ charts, discarding empty parts. Otherwise stop with
+the entire hull in the current chart. Nonempty rank-zero charts
+are leaves. The number of leaves is at most a constant $F=F(d)$.
+The affine spans of different leaves are disjoint, by the
+incompatible levels at their first branching. A leaf of
+rank $r>0$ spans its entire chart and has width greater than
+$W_r$ there.
+
+In every positive-rank leaf $B$ there are real affine
+coordinates in which
+\begin{equation}\label{eq:tiles}
+     [-1,1]^r\subseteq B\subseteq [-C_d,C_d]^r,
+       \qquad \text{centered lattice tiles have radius at most }1/8 .
+\end{equation}
+Here the lattice can be translated and the tiles are centered
+fundamental parallelepipeds. For completeness, use the simplex
+rounding of \cite[Section 7]{relative} and a reduced basis
+$b_i$ of the resulting lattice, with dual rows $w_i$.
+The product bound gives $\|w_i\|_2\|b_i\|_2\le D_r$ for a
+dimension constant. If some $\|b_i\|_2>1/(4r)$, its dual
+row measures width at most $8C_d r^{3/2}D_r$ on the outer
+cube. It is an integer-valued direction up to a constant
+translation on the affine lattice. Take all $W_j$ above these
+dimension bounds. Otherwise the centered tiles have radius
+at most $\sum_i\|b_i\|_2/2\le1/8$.
+
+For a convex body $K$ of common sites, understood as their
+hull, record each leaf $B$ of its decomposition with
+$|B|\ge\theta T$, together with the leaf's affine span $L$.
+Call these recorded leaves \emph{anchors}. Write $\mathcal L(K)$
+for their spans, $U(K)=\bigcup_{L\in\mathcal L(K)} L$, and set
+\[
+             \Phi(K)=\sum_{L\in\mathcal L(K)}(F+1)^{\dim L}.
+\]
+The empty trace has no anchors and potential zero.
+
+\begin{lemma}[Growth]\label{lem:growth}
+Suppose $K\subseteq K'$ are hulls of lattice traces and
+$|K'\setminus U(K)|>F\theta T$. Then
+\[
+               \Phi(K)<\Phi(K')\le F(F+1)^d .
+\]
+\end{lemma}
+\begin{proof}
+Consider an old anchor $B$ of rank $r$. In the new decomposition
+at any chart of rank $j$ containing $B$, the splitting functional
+restricts to an integer-affine function in the old chart of
+$B$. For $r>0$ a nonconstant restriction would measure width
+greater than $W_r\ge W_j$. Thus each split is constant on $B$,
+also when $r=0$. All its sites stay together down to a single
+new leaf which therefore contains $B$ and is itself heavy.
+
+Assign each old anchor to this new leaf. If any assigned span
+has equal rank, it is the entire new span and no other old
+anchor can be assigned there by disjointness. Otherwise a
+rank-$j$ new leaf outweighs all the at most $F$ lower-rank
+anchors assigned to it. This is automatic at $j=0$ when none
+is assigned. At least one heavy new leaf contains a site
+outside $U(K)$, by the assumed mass and the leaf bound.
+No equal-rank assignment is possible there. Summing proves
+strict increase and the upper bound follows from the number of
+leaves.
+\end{proof}
+
+\subsection{A finite list of possible windows}
+
+The common sites may be confined to a proper affine subspace.
+Even a full-dimensional integer hull can be very thin across
+several integer directions. The following construction is made
+separately in each recorded span.
+
+\begin{lemma}[Windows]\label{lem:windows}
+Fix an anchor $B$ of rank $r$ in $L$, with
+$\theta T\le |B|<T$. There is a list of at most
+$C_d\theta^{-C_d}$ convex windows in $L$, each containing at
+most $C_d T$ lattice points, with this property. For every
+bounded convex $A$ containing $B$, one of the windows contains
+at least $\min(T,|A\cap L|)$ of the sites of $A\cap L$.
+\end{lemma}
+\begin{proof}
+The case $r=0$ uses the one-point window. In positive rank
+work in the coordinates of \eqref{eq:tiles}. If $A\cap L$ has
+more than $T$ sites, remove a vertex of its integer hull outside
+$B$, repeating until exactly $T$ sites remain. Such a vertex
+exists since otherwise all sites would be in $B$. Removing
+an extreme point and taking the hull of the rest loses exactly
+that site. In all cases obtain a lattice hull $P\supseteq B$
+with $\theta T\le|P|\le T$ and with all required sites.
+
+Let $\Delta$ be the tile volume. The tiles centered at sites
+of $B$ lie in $2B$. Every point of $\tfrac12 P$ is covered
+by a tile centered in $P$, since the tile radius is at most
+$1/8$ and $P$ contains the unit cube. Thus
+\[
+     \theta T\Delta\le 2^r\vol_r B\le C_d,\qquad
+     \vol_r P\le 2^r T\Delta\le C_d/\theta .
+\]
+The hull of the unit ball and any $z\in P$ has volume at
+least $c_d\|z\|_2$ by taking a cone over the central section
+orthogonal to $z$. All coordinates in $P$ are $O_d(1/\theta)$.
+
+Choose a maximum-volume simplex with vertices
+$v_0,\ldots,v_r$ in $P$. Every barycentric coordinate on
+$P$ has absolute value at most one by the vertex replacement
+test. Round these $r+1$ vertices to the nearest points
+$u_0,\ldots,u_r$ of the ordinary coordinate grid in the
+rounded space. The grid used for rounding can differ from
+the lattice being counted. The window
+\[
+           Q=\sum_{i=0}^r[-u_i,u_i]+(r+1)[-1,1]^r
+\]
+contains $P$ by the coefficient bound. There are only
+$C_d\theta^{-C_d}$ choices of the rounded vertices.
+Also $Q+[-1,1]^r\subseteq C_d(P-P)$, since the unit cube
+is contained in $P$ and $0\in P$. The same simplex coefficient
+bound gives
+$\vol_r(P-P)\le4^r r!\,\vol_r P$, using differences in the
+edge basis at $v_0$. Pack the tiles centered at the sites
+of $Q$ into $Q+[-1,1]^r$. It follows that $|Q|\le C_d T$.
+Keep only windows obeying this last size bound.
+\end{proof}
+
+\begin{lemma}[Covering a union of windows]\label{lem:cover}
+Let $V$ be a union of $O_d(1)$ convex windows on affine
+lattices, each with at most $C_d T$ sites. There is a fixed
+list of at most $\exp(C_d\eps^{-q_0})$ polytopes, each with
+$O_d(\eps^{-q_0})$ vertices and mass at least $(1-\eps)T$,
+such that every convex $A$ with $|A\cap V|\ge(1-\eps/2)T$
+contains one of them. Here site counts in overlaps are taken
+only once.
+\end{lemma}
+\begin{proof}
+Use the inner covering theorem of \cite{relative} in each
+window at accuracy $c_d\eps$ with $c_d$ small enough to
+make the sum of the additive errors at most $\eps T/2$.
+The theorem supplies, for every convex trace in a window
+with $N$ sites, a hull inside the target missing at most
+$c_d\eps N$ sites, from a fixed list of the stated order.
+Take all hulls of unions of choices and discard those of
+insufficient mass. A target contains the hull of the choices
+for its traces. Overlaps can only reduce the number of missed
+sites compared with the sum of the errors.
+\end{proof}
+
+
+\section{The sharp fractional bound}\label{sec:gain}
+
+Consider $D$ probability distributions on finite lists of
+bounded lattice polytopes, with independent draws good at
+threshold $T$ with probability at least $\alpha$. We may
+discard labels of probability zero. We shall restrict one
+class at a time, conditioning its law on the retained labels.
+Let $a>0$ be the good probability at the current step.
+Let $K_i$ be the hull of the common sites of class $i$.
+If any $|K_i|\ge T$, the whole current class works.
+
+Take the recorded spans of all the $K_i$ and write
+$U=\bigcup_i U(K_i)$. There are at most $DF$ such spans.
+Their complement can be covered by at most $M_d$ convex
+pieces, for a dimension constant $M_d$. For each affine
+span choose one strict side of a violated defining equality
+and intersect these choices over all spans. If $U$ is empty
+use all space, and if $U$ contains a full-dimensional span
+its complement is empty.
+
+\subsection{When the recorded spans cover most of the mass}
+
+Let $S$ denote the intersection of a drawn tuple. Suppose
+with probability at least $a/2$ the tuple is good and
+\begin{equation}\label{eq:internal}
+                    |S\cap U|\ge(1-\eps/2)T .
+\end{equation}
+For each member $A$ of each class and each recorded span
+of that class, choose a window as in Lemma~\ref{lem:windows}.
+For a tuple the union $V$ of these chosen windows has at
+most $C_d T$ sites. There are at most $C_d\theta^{-C_d}$
+possible patterns of choices, as there are only $DF$ anchors.
+
+If for some member $A$ of this tuple and a recorded span $L$
+of its class we have $|A\cap L|\ge T$, then that member has
+at least $T$ sites in $V$. Otherwise every such slice of every
+member is kept in its entirety, so all the sites of $S\cap U$
+are in $V$. In both cases some member has at least
+$(1-\eps/2)T$ sites in $V$. By pigeonholing the class, window
+choices and the fixed list in Lemma~\ref{lem:cover}, a subfamily
+in one current class of conditional probability at least
+\[
+              c_d\,a\,\theta^{C_d}\exp(-C_d\eps^{-q_0})
+\]
+contains the same polytope of mass at least $(1-\eps)T$.
+This inference uses only the marginal law of that class.
+The choices that found its polytope may depend on the whole
+tuple.
+
+\subsection{Otherwise a recorded span changes}
+
+In the other case, tuples that are good and have
+$|S\setminus U|>\eps T/2$ occur with probability at least
+$a/2$. Call a label of any class active if its conditional
+probability of a good completion in the full current product
+is at least $a/(4D)$. The total probability of good tuples
+with any inactive label is at most $a/4$, by conditioning
+on each position. Hence for one fixed exterior piece $E$
+the event
+\[
+     \text{all labels active},\qquad
+                     |S\cap E|\ge\eps T/(2M_d)
+\]
+has probability at least $a/(4M_d)$. Here we use that an
+exterior tuple has an intersection of at least this size in
+some piece. Every class has active probability at least
+$a/(4M_d)$.
+
+Condition on active labels separately in all classes and
+intersect their sets with $E$. Proposition~\ref{prop:base}
+applied at threshold $\eps T/(2M_d)$ gives a subfamily in
+one class, say $i$, of current probability at least $c_d a^{C_d}$
+before conditioning. It shares mass at least
+$\zeta\eps T/(2M_d)$ inside $E$. Retain these labels in
+class $i$ alone and lift the geometric restriction. The other
+classes are left as they were before conditioning. Since every
+retained label is active, the new probability of a good tuple
+is at least $a/(4D)$. The common sites of class $i$ now include
+all its old common sites and the new sites outside $U$.
+
+Choose $c_0$ so small that $F c_0<\zeta/(2M_d)$. By
+Lemma~\ref{lem:growth} the integer $\sum_i\Phi(K_i)$
+increases strictly. It is bounded above by $DF(F+1)^d$.
+Thus there are only $O_d(1)$ such steps. Throughout,
+$a\ge c_d\alpha$, and the probability of each current class
+in its original distribution is at least $c_d\alpha^{C_d}$.
+The terminal bound in the first case proves
+\[
+              \beta\ge c_d\alpha^{C_d}
+                              \exp(-C_d\eps^{-q_0}),
+\]
+absorbing the polynomial in $\theta=c_0\eps$. For the uncolored
+case take $D$ copies of the uniform law. The probability of a
+good ordered sample with replacement is at least
+$\alpha D!/D^D$. This proves both claims for the lattice.
+
+\section{Piercing with a fixed power of the parameter}\label{sec:pierce}
+
+We first give the constant-accuracy tool for the portions of
+sets outside the recorded spans. The weak-net argument follows
+the selection and piercing methods of Rolnick and Sober\'on
+\cite{rs}.
+
+\begin{lemma}\label{lem:pieces}
+Let $E_1,\ldots,E_m$ be a family of convex pieces
+with $m\le M_d$, and $t>0$. Suppose every member of a finite
+family has at least $t$ sites in some piece. Suppose also
+that among any $p$ members there are $D$ sharing at least
+$t$ sites in some one piece. Then at most $C_d p^{C_d}$
+polytopes of mass at least $\zeta' t$ pierce the family by
+containment. Each such polytope lies in one of the pieces
+and $\zeta'>0$ depends only on $d$.
+\end{lemma}
+\begin{proof}
+Give the family an arbitrary probability distribution and
+draw $J=(p-1)(D-1)+1$ independent members. Either there are
+at least $p$ distinct original indices or one index occurs
+at least $D$ times. Thus an independent $D$-tuple is good
+in one fixed piece at $t$ with probability at least
+$1/(M_d\binom JD)$, for a suitable choice of the piece.
+Apply Proposition~\ref{prop:base} to the $D$ copies of this
+law with the sets intersected with that piece. A subfamily of
+probability at least $\beta_0=c_d p^{-C_d}$ shares mass
+$u=\zeta t$ or greater there.
+
+Use as witnesses the hulls of the common sites of all
+subfamilies in each piece reaching mass $u$ there. Assign
+each witness to its piece, allowing repetitions. In the matrix
+whose rows are the original sets and whose columns are these
+witnesses, enter one for containment and zero otherwise.
+Against every distribution on the rows some column has
+expectation at least $\beta_0$. By finite minimax there is a
+distribution on the columns giving each row containment probability
+at least $\beta_0$. Approximate it by a uniform multiset of
+witnesses so that every row contains a fraction at least
+$\beta_0/2$. Thus every row contains at least a fraction
+$\sigma=\beta_0/(2M_d)$ of the entire multiset assigned to
+one common piece, which may depend on the row.
+
+Put $H_0=h(1/2)$ for the relative Helly bound on the finite
+lattice window. By the inner approximation theorem in
+\cite{relative}, every finite lattice trace of a convex set has
+an inscribed polytope with at most $r=O_d(1)$ vertices retaining
+at least half its count. Put $b=Dr$.
+For any $m'$ indexed witnesses in one piece take, for each
+sublist of size strictly greater than $(1-1/H_0)m'$, the hull
+of its union. Any at most $H_0$ such hulls contain an entire
+common witness by the bound on omitted indices. By relative
+Helly the total intersection has mass at least $2u/3$.
+Inscribe a polytope $Q$ with at most $r$ vertices and mass
+at least $u/3$. It is still inside the piece.
+
+While fewer than $m'/H_0$ witnesses have been removed, the
+union hull of those left contains $Q$. Choose at most $b$ of
+them whose union hull contains $Q$, by applying Carath\'eodory
+at each vertex, and remove them as a group. This gives at
+least $m'/(H_0 b)$ disjoint groups. For any $b$ of these groups
+one can choose one witness per group whose union hull contains
+$Q$. Allocate $D$ separate groups to each vertex and use
+colorful Carath\'eodory \cite{barany} on their unions.
+Fill spare groups arbitrarily. Different choices of groups give
+different tuples of indices. If $m'\ge2H_0 b^2$, this provides
+at least $(m'/(2H_0 b^2))^b$ such tuples.
+
+Let the whole multiset have size $m_0$. If $\sigma m_0<2H_0 b^2$,
+keep all witnesses and we are done. Otherwise, for each still
+unpierced row, use the construction on the $m'\ge\sigma m_0$
+witnesses it contains in one piece. Add the resulting $Q$.
+No tuple counted for this choice has been used earlier, since
+its union hull lies in this row and contains the earlier $Q$
+if previously counted. There are at most $m_0^b$ tuples.
+We therefore use at most $(2H_0 b^2/\sigma)^b$ choices,
+as required with $\zeta'=\zeta/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pq} on the lattice]
+We partition the input recursively. At a node let $K$ be
+the hull of the common sites. If $|K|\ge T$, inscribe a
+polytope retaining a fraction $1-\eps$ with
+$O_d(\eps^{-q_0})$ vertices by \cite{relative}, then stop.
+Otherwise take the anchors of $K$. For every member $A$
+with $|A\cap U(K)|\ge(1-\eps/2)T$ choose the windows of
+Lemma~\ref{lem:windows} on the recorded spans. Either a
+slice has at least $T$ sites, or all these slices are kept
+entirely. In both cases $A$ has at least $(1-\eps/2)T$
+sites in the union of the chosen windows. Lemma~\ref{lem:cover}
+over all $C_d\theta^{-C_d}$ possible patterns pierces every
+such member by at most $\exp(C_d\eps^{-q_0})$ polytopes
+of the desired mass and vertex bound.
+
+For each remaining member and for each good $D$-tuple of
+remaining members, more than $\eps T/2$ of the required
+mass is outside $U(K)$. Use its exterior cover by at most
+$M_d$ pieces. Lemma~\ref{lem:pieces} with $t=\eps T/(2M_d)$
+applies since the original $(p,D)$ property is inherited by
+every subfamily. Partition the remainder by one assigned
+witness per member. This gives at most $C_dp^{C_d}$ children.
+In each child the common sites include at least
+$\zeta'\eps T/(2M_d)$ new sites outside $U(K)$.
+Decrease $c_0$ if needed so that $F c_0<\zeta'/(2M_d)$.
+The integer potential increases strictly by
+Lemma~\ref{lem:growth}. The tree has bounded depth and hence
+at most $C_dp^{C_d}$ nodes. The final piercing polytopes
+are the near-full ones at the nodes. The smaller witnesses
+from Lemma~\ref{lem:pieces} only determine the partition.
+\end{proof}
+
+
+\subsection{The exact lattice threshold}
+
+When the desired count is small we can use the exact enumeration
+lemma of \cite{relative} directly, with no preliminary thinning.
+
+\begin{theorem}\label{th:integer}
+In the lattice versions of Theorems~\ref{th:frac} and
+\ref{th:pq}, take a positive integer threshold $k$ and allow
+$0\le\eps\le1/2$. Put
+\[
+       B_d(k,\eps)=\min\big\{ k^{(d-1)/(d+1)},\,
+                                   \eps^{-(d-1)/2}\big\},
+\]
+where the second term is infinite for $\eps=0$.
+Every occurrence of $\eps^{-(d-1)/2}$ in their bounds may
+be replaced by $B_d(k,\eps)$.
+\end{theorem}
+\begin{proof}
+It remains to prove the bounds with $k^{(d-1)/(d+1)}$ and
+exact retention. Run the lattice argument with $T=k$ and
+accuracy $1/(2k)$. In Lemma~\ref{lem:cover} the input
+condition then means at least $k$ sites. For each window use every possible convex trace. Its size is
+$O_d(k)$ in sites, so the number of choices per window is at most
+$\exp(C_d k^{(d-1)/(d+1)})$ by the exact enumeration lemma on
+affine lattices of rank at most $d$ \cite[Lemma~8.2]{relative}.
+Take the hull of the union of chosen traces. If it has
+at least $k$ sites, repeatedly remove extreme sites until
+exactly $k$ remain, and retain their hull. This smaller hull
+has $O_d(k^{(d-1)/(d+1)})$ vertices by the lattice vertex
+bound \cite{agm} (recalled in \cite[Section~2]{relative}). The same trimming applies at an immediately successful
+node of the piercing proof. All other losses depending on
+accuracy are bounded by fixed powers of $k$, absorbed by the
+new exponential. All potentials and recursion depths are
+unchanged.
+\end{proof}
+
+\section{Truncation and transfer to continuous measures}\label{sec:transfer}
+
+For the counting measure on the lattice in any bounded convex
+window the companion relative Helly theorem \cite{relative}
+gives \eqref{eq:helly} with $\gamma=(d-1)/2$ and $H=H(d)$.
+Both \eqref{eq:helly} and the lattice theorems of
+Sections~\ref{sec:anchors}--\ref{sec:pierce} are invariant under
+invertible affine maps and hold uniformly in the threshold $T>0$.
+Hence on any weighted grid $\Z^j\times l^{-1}\Z^{d-j}$ with
+uniform point weight $l^{-(d-j)}$, rescaling coordinates by
+$(z,y)\mapsto(z,ly)$ reduces threshold $T'$ to unweighted
+counting on $\Z^d$ at threshold $l^{d-j}T'$ with unchanged
+dimension constants. For the whole lattice take a box
+containing enough witnesses for all required good tuples and
+singletons. There are finitely many of these, even in the
+weighted product setting.
+
+For the mixed case write the measure as counting in $j$
+coordinates and volume in $d-j$ coordinates. First replace
+the original sets by compact convex subsets, preserving all
+required lower bounds up to a factor $1-\eps/4$. To do this,
+for each required intersection choose a compact subset of
+that mass by inner regularity, truncating first if necessary.
+In each original set take the convex hull of the finite union
+of the compact witnesses assigned to it. Unused sets can be
+empty. In the product result it suffices to preserve the good
+tuples of the initial finite product. For the piercing result
+preserve all good $D$-tuples and the singletons. The new sets
+are in a common bounded box.
+
+Use the grid $\Z^j\times l^{-1}\Z^{d-j}$ in the box with
+point weights $l^{-(d-j)}$ as $l\to\infty$. On every fixed
+convex intersection its mass tends to the mixed measure,
+by the finite number of integer slices and Jordan measurability
+of bounded convex sets, including lower-dimensional slices.
+There are only finitely many subfamily intersections. For
+large $l$ all required grid thresholds are at least
+$(1-\eps/4)^2T$. Apply the finite results with error $\eps/4$.
+For the fractional result pass back on these same finitely
+many intersections, losing at most one more factor
+$1-\eps/4$. The change from $\eps$ to $\eps/4$ is absorbed
+in the exponent constants.
+
+For the piercing polytopes, first discard any polytope not
+assigned to at least one original compact set so that every
+retained polytope lies inside the common bounded box. Then take
+a subsequence with the same number of polytopes, the same
+assignment of each original set to one of them, and convergent
+vertex lists, repeating vertices where necessary. The vertex counts are bounded
+independently of $l$. Each limit hull lies in every assigned
+compact set. Its mixed mass is at least the limsup of the
+grid masses of the approximating hulls. Indeed for each fixed
+positive radius the latter hulls eventually lie in the closed
+neighborhood of that radius of the limit hull, which is a
+fixed bounded convex set. Apply grid convergence there, then
+let the radius decrease to zero by continuity from above.
+This proves Theorems~\ref{th:frac} and~\ref{th:pq}.
+
+
+\section{Sharpness and the cost of accuracy}\label{sec:examples}
+
+The value $D=d+1$ is necessary. Take arbitrarily many affine
+hyperplanes in general position, so every $d$ meet and no $D$
+do. Thicken them to closed slabs so thin that every $D$ still
+have empty intersection. This is possible since each of the
+finitely many inconsistent systems has a positive minimum
+maximum residual. Intersect with a sufficiently large box
+containing neighborhoods of all $d$-fold intersections, and
+dilate uniformly. Every $d$-fold intersection can thereby
+be made to have mass at least one for each measure considered
+here. No sublist of more than $d$ has any common point.
+This also rules out bounded piercing at $(d,d)$ even with
+any fixed positive fraction of the threshold.
+
+For $d\ge2$ one cannot replace $1-\eps$ by one in general.
+Take a ball and remove one of $m$ disjoint equal positive-volume
+open caps per member of a family of $m>D$ sets. Scale so that
+each $D$-fold intersection has volume one. Every larger
+intersection has volume strictly below one. The same argument
+works for the lattice with variable threshold by cutting off
+one distinct exposed lattice point per set.
+
+\begin{proposition}\label{prop:lower}
+For each $d\ge2$ and all sufficiently small $\eps>0$, examples
+for volume and for lattice counting with all $D$-tuples good
+at $T$ force
+\[
+              \beta\le \exp(-c_d\eps^{-(d-1)/2}).
+\]
+In particular every piercing family as in Theorem~\ref{th:pq}
+for $p=D$ may need at least $\exp(c_d\eps^{-(d-1)/2})$
+witnesses.
+\end{proposition}
+\begin{proof}
+We use a convex body $K$ with $m=\Theta_d(\eps^{-(d-1)/2})$
+disjoint relatively open caps of equal mass $v$ satisfying
+$mv\ge8\eps |K|$. For volume use the unit ball. Caps of
+height $t$ have volume $\Theta_d(t^{(d+1)/2})$ by integrating
+the cross-sectional areas. One can select
+$\Theta_d(t^{-(d-1)/2})$ directions separated by more than
+$2\sqrt{2t}$ in Euclidean distance, for example by a regular
+grid on a fixed graph patch of the sphere. Each cap lies
+within distance $\sqrt{2t}$ of its pole. Taking $t$ a large
+constant times $\eps$ gives the required inequality.
+
+For counting, let $r=d-1$ and use the body
+\[
+       x\in[0,M]^r,\qquad \|x\|_2^2\le y\le 2rM^2+2 .
+\]
+The bottom lattice sites $(w,\|w\|_2^2)$, $w\in\{0,\ldots,M\}^r$,
+have disjoint caps given by
+$y-2\langle w,x\rangle+\|w\|_2^2<1/4$, each containing exactly
+one site. Here $m=(M+1)^r$ and $|K|=\Theta_d(M^{r+2})$.
+Take $M$ a sufficiently small constant times $\eps^{-1/2}$
+rounded down. For a polytope one may replace the lower surface
+by the sum of linear interpolants of the squares on the
+integer grid, with the same lattice trace.
+
+Take one convex set for each choice of
+$u=\lfloor m/(2D)\rfloor$ caps to remove. Every $D$ members
+retain mass at least $T=|K|-Duv>0$. If a subfamily retains at
+least $(1-\eps)T$, the union of its deleted caps has size at
+most
+\[
+             Du+\eps |K|/v\le 5m/8
+\]
+in number of caps. Thus the fraction of the list in this
+subfamily is at most
+$\binom{\lfloor5m/8\rfloor}u/\binom mu\le (5/8)^u$.
+Every single permissible piercing witness can cover only
+such a subfamily. This proves both assertions.
+\end{proof}
+
+\subsection{Prescribing the threshold and the density}
+
+For the lattice the lower bound can be made uniform even when
+$k$ is specified in advance. Set $r=d-1$ and take
+\[
+   M=\left\lfloor c_d\min(k^{1/(r+2)},\eps^{-1/2})\right\rfloor,
+             \qquad m=M^r .
+\]
+Interpret the accuracy term as before. First suppose $M$ is
+larger than a fixed dimension constant. Take
+\[
+ L=\left\lfloor\frac{k}{4r M^{r+2}}\right\rfloor,\qquad
+ v=\lfloor L/8\rfloor,\qquad u=\lfloor m/(2D)\rfloor.
+\]
+Choose $c_d$ sufficiently small. Then $L$ is arbitrarily
+large in terms of the fixed dimension and
+\begin{equation}\label{eq:capacity}
+                        mv\ge8(\eps k+m).
+\end{equation}
+Indeed $v\ge k/(128rM^{r+2})$ for large enough $L$ and
+$M^2\eps\le c_d^2$. The two required terms can each be
+bounded by $mv/16$.
+
+Use the integer points over the box $[0,M-1]^r$ with
+\[
+                  L\|x\|_2^2\le y\le U .
+\]
+Raising $U$ by one above the highest bottom point adds
+exactly $m$ sites. Take the least integer $U$ for which
+the count $N$ is at least $k+Duv$. This is in the range
+where all columns are present with height at least $v$.
+Indeed even at $U=rL(M-1)^2+v$ the count is bounded by
+$m(rL M^2+v+1)<k$ for large $M$. Consequently
+$N<k+Duv+m$. At each grid point $w$ the cap
+\[
+        y-2L\langle w,x\rangle+L\|w\|_2^2<v
+\]
+contains precisely $v$ sites. The caps are disjoint since
+their radii in the base are at most $\sqrt{v/L}<1/2$.
+Use all choices deleting $u$ caps, as before. Every $D$
+members retain at least $k$ sites. Any sublist retaining at
+least $(1-\eps)k$ deletes in union at most
+\[
+           Du+\frac{\eps k+m}{v}\le 5m/8
+\]
+caps by \eqref{eq:capacity}. The earlier binomial ratio gives
+a fraction at most $\exp(-c_d B_d(k,\eps))$ after adjustment
+of constants.
+
+For bounded $B_d(k,\eps)$ it suffices to bound the fraction
+away from one uniformly. Use the linear image of the lattice
+given by
+\[
+ y_i=x_i\quad(1\le i<d),\qquad
+ y_d=2x_d-\sum_{i<d} x_i .
+\]
+This is the lattice of integer vectors with even coordinate
+sum. Require $y=e_1$ by $2d$ one-sided inequalities. Their
+intersection has no lattice point, while omitting any one
+permits arbitrarily many sites by varying the free coordinate
+in the permitted direction by odd steps. Truncate in a large
+common box. Any $D<2d$ members have at least $k$ sites and
+a positive-mass subfamily has fraction at most $1-1/(2d)$.
+
+Finally take $g$ far-separated translated copies of a lower
+example with equal numbers of labels, so that different
+copies have disjoint supports. Use integer translations for
+the lattice. The proportion of $D$-tuples within a copy tends
+to $g^{1-D}$ on repeating each label equally many times.
+Choosing $g$ of order $\alpha^{-1/(D-1)}$ with $g^{1-D}>\alpha$
+when $g>1$, and $g=1$ at large $\alpha$, gives the extra
+factor $O_d(\alpha^{1/(D-1)})$ in the example's largest
+subfamily fraction. For piercing use
+$g=\lfloor(p-1)/(D-1)\rfloor$. Every $p$ members then include
+$D$ from one copy, and the required numbers of witnesses add.
+These observations and the upper bounds prove the following
+orders, up to dimension constants, for the largest universally
+guaranteed fraction $\beta_*$ and the worst-case minimum
+number of witnesses $\tau_*$.
+\[
+ \log(1/\beta_*)\asymp_d B_d(k,\eps)+\log(1/\alpha),\qquad
+ \log\tau_*\asymp_d B_d(k,\eps)+\log p .
+\]
+For volume at any fixed positive threshold the same conclusions
+hold with $B_d(k,\eps)$ replaced by $\eps^{-(d-1)/2}$ and
+$0<\eps\le1/2$. Scale the ball examples to the desired threshold.
+For bounded inverse accuracy take a large common box and the
+$2d$ halfspaces $x_i\le t$ and $x_i\ge-t$, one per member,
+with $(2t)^d$ less than half the threshold. Any $D$ of them
+leave at least the threshold if the box is sufficiently large.
+
+The volume lower examples also transfer to mixed measure as long
+as at least one coordinate is continuous. Dilate the $j$ integer
+coordinates by $l$ and one continuous coordinate by $l^{-j}$.
+The mixed mass of each fixed transformed intersection converges
+to its original volume by Riemann sums in the first $j$
+coordinates. Explicitly these are product-grid integrals, with
+the continuous coordinates integrated exactly. Convergence follows
+by approximating the bounded convex indicator from both sides
+by step functions on boxes with arbitrarily small integral gap.
+If needed, enlarge the continuous coordinate by a common factor
+tending to one to maintain every required lower bound.
+Only finitely many intersections occur. All strict failures of
+the target bound therefore persist for large $l$. The same
+argument transfers the disjoint-copy examples.
+
+\section{Verification and scope}
+
+The finite inequality for the decomposition potential in
+Lemma~\ref{lem:growth} is formalized in Lean as
+\texttt{Shallow.Branch.growth}. For a positive real cutoff
+$u=\theta T$, set $t=\lceil u\rceil$. The formal inequality
+uses $F(t-1)<\mathrm{gains}$, which follows from the geometric
+hypothesis $Fu<\mathrm{gains}$ because $t-1<u$ and $F>0$.
+Rounding up before multiplying and requiring $Ft<\mathrm{gains}$
+would fail, for instance, when $F=10$, $u=1.01$ and
+$\mathrm{gains}=11$.
+The companion paper \cite{relative} describes the
+Lean sampling results. The geometric hypotheses of these formal
+statements and the fractional and piercing theorems are proved
+here by mathematical arguments. The proofs use measures on sites
+and do not address diameter.
+
+\paragraph{Contributions and review.}
+The project maintainer initiated and directed this research.
+OpenAI Codex, Gemini Neon and specialized AI agents contributed
+to the mathematics, formalization, computation, review and writing.
+This preprint has not undergone independent human peer review.
+
+\appendix
+\section{A relative Helly implication for general finite measures}
+
+The proof using lattice widths gives the sharp exponent and
+separates the dependence on accuracy from the power of the
+density. The following alternative uses no lattice structure.
+Retain the hypotheses and notation of Section~\ref{sec:finite}.
+
+\begin{theorem}\label{th:abstract}
+For any finite measure on a finite support satisfying
+\eqref{eq:helly}, the fractional and product conclusions hold
+with probability at least $(\alpha\eps/2)^{C\eps^{-\gamma}}$,
+where $C$ depends only on $d,H,\gamma$.
+\end{theorem}
+
+The next estimate uses a bounded reference set. Its accuracy
+is relative to the size of the traces, even if they are very
+small relative to that reference.
+
+\begin{lemma}[A common part of large traces]\label{lem:cluster}
+Let $B$ be convex with $|B|\le T$. Suppose a subfamily of
+probability $w>0$ consists of sets $A$ with $|A\cap B|\ge uT$,
+where $0<u\le1$. Some subfamily of these, of probability
+at least $cwu^C$, shares mass at least $cuT$ inside $B$.
+\end{lemma}
+\begin{proof}
+Restrict to a dyadic bin $M\le|A\cap B|\le2M$, $M\ge uT$,
+retaining at least $w/(2+\log_2(1/u))$ probability. Fix a
+constant $\rho>0$ so small that $h(1/2)\rho\le1/4$.
+A packing of these traces with symmetric differences larger
+than $\rho M$ has size at most $(C T/M)^C$. Here are details.
+Enclose each trace hull by at most $h(\rho/8)$ halfspaces
+with excess at most $\rho M/4$. Restricted to $B$, the
+resulting polyhedra differ pairwise on mass at least $\rho M/2$.
+If the packing size is $n\ge2$, then
+$\lceil 6T\log(n)/(\rho M)\rceil$ independent samples from
+the normalized measure on $B$ distinguish all pairs with
+positive probability, by a union bound. On $t$ points a
+halfspace has at most $(t+1)^{d+1}$ possible traces by the
+VC dimension bound. Hence
+$n\le(t+1)^{(d+1)h(\rho/8)}$. Absorb the factor $\log n$
+using $\log n\le C_\kappa n^\kappa$ with
+$\kappa=1/(2(d+1)h(\rho/8))$.
+
+A maximal packing covers the list within symmetric difference
+$\rho M$. Choose a cluster of largest probability. On its
+representative trace $B'=B\cap A_0$ every member misses at
+most $\rho M$. Apply \eqref{eq:helly} inside $B'$ at error
+$1/2$. Common mass is at least
+$(M-h(1/2)\rho M)/(3/2)\ge M/2$. The bin and packing losses
+are both absorbed by $cu^C$.
+\end{proof}
+
+\subsection{An improvement using only relative Helly}
+
+Write $K_i$ for the intersection of the sets of positive
+probability in class $i$. All sets here may be taken to be
+polytopes as in Section~\ref{sec:finite}.
+
+\begin{lemma}[One improvement]\label{lem:gain}
+Suppose the product probability of a good tuple at $T$ is $a>0$,
+and every $|K_i|<T$. Put
+\[
+                \delta=\max_i(1-|K_i|/T).
+\]
+For some color $i$, a sublist of probability at least
+$c(a\delta)^C$ has intersection of mass at least
+\[
+                      |K_i|+c\delta^{1+\gamma}T .
+\]
+\end{lemma}
+\begin{proof}
+Relabel a class with smallest common mass as class 1. Take
+$\tau=\delta/(64D)$ and enclose each $K_i$ by a polyhedron
+$P_i$ with at most $m=h(\tau)$ defining rows and
+$|P_i\setminus K_i|\le\tau T$. Thus $m\le C\delta^{-\gamma}$.
+Note that $P_1\ne\R^d$ since $|P_1|\le(1-\delta+\tau)T<T\le|X|$,
+so $P_1$ has at least one defining row.
+The complement of $P_1$ is a disjoint union of at most $m$
+convex pieces $C_\ell$, obtained by the \emph{first} strictly
+violated row. In particular each piece is disjoint from $K_1$.
+
+Suppose first that for some $j\ge2$ a proportion at least
+$a/(2D)$ of the first class satisfies
+\[
+                  |(A\cap K_j)\setminus P_1|\ge\tau T.
+\]
+For each such $A$ some $C_\ell$ has intersection with
+$A\cap K_j$ of mass at least $\tau T/m$. A common choice of
+$\ell$ works for probability at least $a/(2Dm)$. Apply
+Lemma~\ref{lem:cluster} on $B=C_\ell\cap K_j$ with $u=\tau/m$.
+The resulting common part is disjoint from $K_1$ and has mass
+at least $c\delta^{1+\gamma}T$. The probability retained is
+at least $c(a\delta)^C$, as required.
+
+In the other case, good tuples for which the first set obeys
+$|(A\cap K_j)\setminus P_1|<\tau T$ for all $j\ge2$ have
+probability at least $a/2$. Fix one with intersection $S$.
+We have
+\begin{align}
+ |S\setminus P_1|&\ge(\delta-\tau)T, \label{eq:ext}\\
+ \sum_{j=2}^{D}|(S\cap P_j)\setminus P_1|
+                  &\le 2(D-1)\tau T\le\delta T/32 .
+                  \label{eq:interfere}
+\end{align}
+For each $\ell$ put $B_\ell=S\cap C_\ell$.
+Discard the pieces for which
+$\sum_{j\ge2}|B_\ell\cap P_j|>|B_\ell|/4$.
+Because the pieces are disjoint, \eqref{eq:interfere} discards
+at most $\delta T/8$ in mass. By \eqref{eq:ext} a remaining
+piece has
+\[
+      |B_\ell|\ge \delta T/(2m),\qquad
+      \sum_{j\ge2}|B_\ell\cap P_j|\le |B_\ell|/4 .
+\]
+
+For this tuple only, inside $B_\ell$ apply relative Helly
+at error $1/2$ to the defining rows of each $P_j$, $j\ge2$.
+The resulting enlargements use at most $h(1/2)$ rows apiece
+and together cover at most $3|B_\ell|/8$ in $B_\ell$; in
+particular none of them is all space, so each has at least one
+row. By choosing one violated retained row per enlargement,
+there is a convex piece $E$ obtained from $C_\ell$ by $D-1$
+strict violations with
+\[
+           |S\cap E|\ge
+           \frac{\delta T}{4m\,h(1/2)^{D-1}} .
+\]
+This piece avoids \emph{all} $K_i$. All added rows belong
+to the original lists for the $P_j$. Consequently at most
+$m^D$ different choices of $E$ occur over all the tuples.
+The constant-accuracy selections inside $B_\ell$ are important
+here. They keep the mass denominator proportional to $m$
+even though the number of possible pieces grows as $m^D$.
+
+One fixed $E$ therefore works with probability at least
+$a/(2m^D)$. Apply Proposition~\ref{prop:base} to the original
+distributions restricted geometrically by intersecting every
+set with $E$, with the threshold just displayed. The selected
+subfamily in some class shares a mass of order at least
+ $\delta T/m$ in $E$, in addition to the original $K_i$ when
+the restriction is lifted. Its probability is at least
+$c(a\delta)^C$, where the constants depend only on $d,H,\gamma$. This proves the lemma.
+\end{proof}
+
+\subsection{Keeping enough probability}
+
+We now prove the product assertion of Theorem~\ref{th:abstract} under
+\eqref{eq:helly}, with exponent $C\eps^{-\gamma}$.
+A sequence of arbitrary restrictions could cause the density
+of good tuples to decay quickly. We choose all classes by a
+single extremal criterion.
+
+Put $x=\alpha\eps/2$, $M=\eps^{-\gamma}$ and
+$\psi(t)=\max(\eps,1-t)^{-\gamma}$ for $t\ge0$. Fix a
+constant $B\ge1$ to be chosen below, $R=x^{-B}$ and
+$L=\max(2,\lceil BDM\rceil)$. For every choice of positive
+probability sublists, let $w_i$ denote their original
+probabilities, $a$ the conditional probability of a good
+tuple, and $K_i$ their current common intersections. Maximize
+\begin{equation}\label{eq:potential}
+           a^L\left(\prod_i w_i\right)
+                    R^{\sum_i\psi(|K_i|/T)}.
+\end{equation}
+There are finitely many choices. Its value is at least
+$\alpha^L$, and $\psi\le M$, so at a maximizer
+\begin{equation}\label{eq:two}
+    \prod_i w_i\ge\alpha^L R^{-DM}\ge x^{C_B M},
+           \qquad a\ge\alpha R^{-DM/L}\ge\alpha x .
+\end{equation}
+Here $C_B$ depends on the fixed constant $B$ as well.
+
+If a class already reaches the target, we are done. Otherwise
+a restriction in any one class to conditional probability $v>0$
+leaves good-tuple density at least $(1-1/L)a$.
+For $v=1$ this is immediate. For $v<1$, let $a_0$ be the density
+on the complementary restriction. Its common intersection
+cannot shrink. By maximality,
+$(1-v)a_0^L\le a^L$. Thus the retained part contributes at least
+\[
+       a-(1-v)a_0\ge a\big(1-(1-v)^{1-1/L}\big)
+                      \ge a(1-1/L)v ,
+\]
+using concavity. This inequality holds for \emph{every}
+one-class restriction, with no further deletion of labels.
+
+Apply Lemma~\ref{lem:gain}. Its retained probability $v$ is
+at least $x^{C_0}$ for a constant $C_0$ independent of $B$,
+since $a\ge\alpha x$ and $\delta>\eps$. If the resulting
+class reaches the target, \eqref{eq:two} gives original
+probability at least $x^{C_B M+C_0}$. In the remaining case
+$\psi$ on the modified class increases by at least $c\gamma$.
+Indeed before and after restriction its mass ratio is below
+$1-\eps$. Throughout that interval the derivative is at least
+$\gamma\delta^{-1-\gamma}$, while the mass ratio grows by
+at least $c\delta^{1+\gamma}$. Consequently
+\eqref{eq:potential} increases by a factor at least
+\[
+        (1-1/L)^L\, x^{C_0} R^{c\gamma}
+                      \ge \tfrac14 x^{C_0-Bc\gamma}.
+\]
+Choose $B$ so that this exceeds one for all $0<x\le1/4$.
+This contradicts maximality and proves the product theorem.
+
+For the uncolored assertion take $D$ copies of the uniform
+law on the list. An $\alpha$ fraction of good distinct
+$D$-subsets gives success probability at least
+$\alpha D!/D^D$, which only affects the constant in the
+exponent. This proves Theorem~\ref{th:abstract}.
+
+\begin{thebibliography}{99}
+\bibitem{ak} N.~Alon and D.~J.~Kleitman.
+\href{https://doi.org/10.1016/0001-8708(92)90052-M}{Piercing
+convex sets and the Hadwiger--Debrunner $(p,q)$-problem}.
+Adv.\ Math.\ 96 (1992), 103--112.
+\bibitem{agm} G.~Averkov, B.~Gonz\'alez Merino, M.~Henze
+(M.~Schymura), I.~Paschke and S.~Weltge.
+\href{https://doi.org/10.1016/j.aam.2017.04.003}{Tight bounds on
+discrete quantitative Helly numbers}. Adv.\ in Appl.\ Math.\ 89
+(2017), 76--101;
+\href{https://arxiv.org/abs/1602.07839}{arXiv:1602.07839}.
+\bibitem{aw} G.~Averkov and R.~Weismantel.
+\href{https://doi.org/10.1515/advgeom.2011.028}{Transversal
+numbers over subsets of linear spaces}. Adv.\ Geom.\ 12 (2012),
+19--28.
+\bibitem{barany} I.~B\'ar\'any.
+\href{https://doi.org/10.1016/0012-365X(82)90115-7}{A
+generalization of Carath\'eodory's theorem}. Discrete
+Mathematics 40 (1982), 141--152 (also presenting L.~Lov\'asz's
+colorful Helly theorem, Theorem~2.1).
+\bibitem{bkp} I.~B\'ar\'any, M.~Katchalski and J.~Pach.
+\href{https://doi.org/10.1090/S0002-9939-1982-0663877-X}{Quantitative
+Helly-type theorems}. Proc.\ Amer.\ Math.\ Soc.\ 86 (1982),
+109--114.
+\bibitem{bm} I.~B\'ar\'any and J.~Matou\v{s}ek.
+\href{https://doi.org/10.1016/S0001-8708(02)00037-3}{A
+fractional Helly theorem for convex lattice sets}.
+Advances in Mathematics 174 (2003), 227--235.
+\bibitem{brazitikos} S.~Brazitikos.
+\href{https://doi.org/10.1112/S0025579316000255}{Brascamp--Lieb
+inequality and quantitative versions of Helly's theorem}.
+Mathematika 63 (2017), 272--291.
+\bibitem{dillon21} T.~Dillon.
+\href{https://doi.org/10.1016/j.aam.2021.102217}{Discrete
+quantitative Helly-type theorems with boxes}. Adv.\ in Appl.\
+Math.\ 129 (2021), 102217.
+\bibitem{dillon25} T.~Dillon.
+\href{https://arxiv.org/abs/2508.16965}{Quantitative selection
+theorems}. Preprint, 2025.
+\bibitem{fjt} N.~Frankl, A.~Jung and I.~Tomon.
+\href{https://doi.org/10.1007/s11856-025-2862-7}{The quantitative
+fractional Helly theorem}. Israel J.\ Math.\ 274 (2026),
+235--253; \href{https://arxiv.org/abs/2402.12268}{arXiv:2402.12268}
+(Theorems 1.2 and 1.3 and Section 4).
+\bibitem{ivanov26} G.~Ivanov.
+\href{https://arxiv.org/abs/2609.25671}{A colorful quantitative
+Helly theorem for volume}. Preprint, 2026.
+\bibitem{jung} A.~Jung.
+\href{https://doi.org/10.37236/12224}{Quantitative Helly-type
+theorems via hypergraph chains}. Electron.\ J.\ Combin.\ 31
+(2024), Paper No.\ 2.56.
+\bibitem{jn} A.~Jung and M.~Nasz\'odi.
+\href{https://doi.org/10.1016/j.ejc.2021.103424}{Quantitative
+fractional Helly and $(p,q)$-theorems}. European J.\ Combin.\ 99
+(2022), 103424.
+\bibitem{kl} M.~Katchalski and A.~Liu.
+\href{https://doi.org/10.2307/2042758}{A problem of geometry in
+$\R^n$}. Proc.\ Amer.\ Math.\ Soc.\ 75 (1979), 284--288.
+\bibitem{lovasz} L.~Lov\'asz. Colorful Helly theorem, in
+I.~B\'ar\'any \cite[Theorem~2.1]{barany}. See also G.~Kalai and
+R.~Meshulam,
+\href{https://doi.org/10.1016/j.aim.2004.03.009}{A topological
+colorful Helly theorem}. Adv.\ Math.\ 191 (2005), 305--311.
+\bibitem{naszodi16} M.~Nasz\'odi.
+\href{https://doi.org/10.1007/s00454-015-9753-3}{Proof of a
+conjecture of B\'ar\'any, Katchalski and Pach}. Discrete Comput.\
+Geom.\ 55 (2016), 243--248.
+\bibitem{naszodi} M.~Nasz\'odi.
+\href{https://doi.org/10.1007/s10476-025-00127-z}{Quantitative
+Helly-type problems}. Analysis Mathematica 51(4) (2025),
+1421--1428 (Section 4, Theorem~4.1 and p.~1425).
+\bibitem{rs} D.~Rolnick and P.~Sober\'on.
+\href{https://doi.org/10.1016/j.disc.2017.06.007}{Quantitative
+$(p,q)$ theorems in combinatorial geometry}. Discrete Math.\ 340
+(2017), 2516--2527;
+\href{https://arxiv.org/abs/1504.01642}{arXiv:1504.01642}.
+\bibitem{sxs} S.~Sarkar, A.~Xue and P.~Sober\'on.
+\href{https://doi.org/10.1016/j.jcta.2021.105465}{Quantitative
+combinatorial geometry for concave functions}. J.\ Combin.\
+Theory Ser.\ A 182 (2021), 105465.
+\bibitem{relative} Relative Helly bounds and shallow caps for the
+integer lattice. Companion preprint, 2026.
+\end{thebibliography}
+\end{document}

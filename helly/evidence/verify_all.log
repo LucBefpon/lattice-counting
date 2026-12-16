@@ -1,0 +1,13 @@
+[OK] lem:iso exhaustive: PASS (exhaustive over F_p^d x F_p for 6 convex traces incl. t=1,p=3 and 1D)
+[OK] linear majorant: PASS (exact integer arithmetic on 840 selected tuples)
+[OK] helly outer packing example: PASS (d=2,M=2: N=23, rows=3; d=2,M=4: N=112, rows=5; d=3,M=2: N=180, rows=9; d=3,M=3: N=672, rows=16)
+[OK] helly inner/wet/entropy example: PASS (d=2,M=3: N=70, bottom=4; d=2,M=5: N=263, bottom=6; d=3,M=2: N=141, bottom=9; d=3,M=3: N=512, bottom=16)
+[OK] simplex rounding & quadrature: PASS (simplex rounding j=1..14, LLL exponent comparison and 1D uniform quadrature)
+[OK] Bezout height stability: PASS (Bezout elimination and bit-height checks for j in {2,3,5,8} and bit budgets in {10,30,60})
+[OK] d=1 discrete & open-interval: PASS (1000 unequal-weight d=1 trials + open-interval (0,T) vs [0,T] subtlety confirmed)
+[OK] lem:direction & potential: PASS (lem:direction d=2..50 & potential concavity/product bounds)
+[OK] prescribed-k & even-sum lower bounds: PASS (even-sum d=2..5, k=1,2,5 & 9 prescribed-k paraboloid regimes)
+[OK] mixed-measure convergence: PASS (mixed ZxR disk convergence errors: 3.71e-02, 1.18e-03, 3.72e-05, 3.33e-06)
+[OK] Shallow.Branch.growth threshold regression: PASS (counterexample confirmed: gains=11 > F*thetaT=10.1, T_lean=2 fails 20<11, repair 10<11 holds)
+
+All 11 verification checks passed.

@@ -1,0 +1,12 @@
+name = "hellyPreprints"
+version = "1.0.0"
+defaultTargets = ["Shallow"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Shallow"
+roots = ["Shallow.Branch", "Shallow.Distinct", "Shallow.Forms", "Shallow.Growth", "Shallow.Rows", "Shallow.Rule", "Shallow.Single", "Shallow.Sparse", "Shallow.Wet", "Shallow.Window"]

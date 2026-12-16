@@ -1,0 +1,1246 @@
+\documentclass[11pt]{article}
+\input{common}
+\date{16 December 2026}
+\title{Relative Helly bounds and shallow caps\\for the integer lattice}
+\hypersetup{pdftitle={Relative Helly bounds and shallow caps for the integer lattice}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\loss}{\operatorname{loss}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any finite family of convex sets in $\R^d$ with $N$ common
+integer points, $O_d(\eps^{-(d-1)/2})$ members suffice to leave at
+most $(1+\eps)N$ common integer points. Dually, from a set of
+generators of a polytope one can keep that many generators and
+retain a fraction $1-\eps$ of its lattice points. Both exponents
+are sharp, even for integral packing polytopes. Our proof samples a
+single affine congruence and applies the sharp discrete quantitative
+Helly theorem on its solution lattice. We obtain sharp bounds for
+the number of points in shallow caps, for the number of expensive
+deletions, and for the expected missing fraction of a random hull.
+For a fixed convex window,
+$\exp(O_d(\eps^{-(d-1)/2}))$ inner hulls suffice to approximate
+every convex trace to additive error $\eps$ times the window
+count. This exponent is sharp. A deterministic algorithm finds
+inner and outer approximations
+of size $O_d(h)$ with relative error $O_d(h^{-2/(d-1)})$ in
+$f(d)\operatorname{poly}(L,h)$ bit time. It allows any number
+of continuous auxiliary variables. For an explicit list of rows or
+generators, one ordering gives the guarantees at every budget.
+\end{abstract}
+
+\section{Bounds independent of the count}
+
+Write $|K|=\#(K\cap\Z^d)$ and let $d\ge 2$. We use the exponents
+\[
+ a=\frac{d-1}{d+1},\qquad b=1-a=\frac{2}{d+1},
+ \qquad \lambda=\frac{b}{a}=\frac{2}{d-1}.
+\]
+Constants in $O_d$ and $\ll_d$ depend only on the ambient dimension.
+Lists are indexed and may have repetitions.
+
+\begin{theorem}[Outer and inner approximation]\label{th:main}
+Let $0<\eps\le1$.
+\begin{enumerate}
+\item Suppose a finite family $\cA$ of convex sets in $\R^d$
+has $N<\infty$ common lattice points. There is a subfamily
+of size $O_d(\eps^{-1/\lambda})$ with at most $(1+\eps)N$
+common lattice points.
+\item If $P=\conv V$ for a finite set $V\subset\R^d$, a subset
+of $O_d(\eps^{-1/\lambda})$ members of $V$ spans a hull with
+at least $(1-\eps)|P|$ lattice points. For an arbitrary convex set
+with finitely many lattice points, one may use the lattice points
+themselves as generators.
+\end{enumerate}
+The powers of $\eps$ are necessary in both statements.
+\end{theorem}
+
+The outer result continues to hold inside a fixed convex window
+that is retained without charge. The inner result also holds when
+only points in such a window are counted. In dimension one the
+extreme endpoints suffice. At $N=0$ the outer assertion is exact.
+
+In the continuous problem the same power of $\eps$ occurs in
+polyhedral approximation and in quantitative Helly theorems for
+volume \cite{bi,rsw,dl,rs}. For the integer lattice, the least
+guaranteed size of an \emph{exact} certificate for $N\ge1$ points
+has order $N^a$ by Averkov, Gonz\'alez Merino, Henze (Schymura),
+Paschke and Weltge \cite{agm}, building on Andrews's vertex bound
+\cite{andrews}. A relative error has a different effect.
+Combining their theorem with Theorem~\ref{th:main} gives an upper
+bound of order $\min((1+N)^a,\eps^{-1/\lambda})$. The transition
+occurs around relative error $N^{-b}$.
+
+To describe the main geometric estimate let $X$ be the set of
+lattice points of a convex region, $0<N=\#X<\infty$. Such a
+set satisfies $\conv(X)\cap\Z^d=X$. A cap of $X$ is its intersection
+with a closed halfspace. The halfspace depth of $x\in X$ is the
+least size of a cap containing $x$. The \emph{wet part} $W_X(t)$
+consists of the points of depth at most $t$.
+
+\begin{theorem}[Shallow lattice points]\label{th:wet}
+For $1\le t\le N$ one has
+\[
+               \# W_X(t)\ll_d N^a t^b.
+\]
+In particular at most $O_d((N/t)^a)$ pairwise disjoint caps
+can each contain at least $t$ points.
+\end{theorem}
+
+An estimate of the same order controls each of two deletion
+processes. It applies even if the sets of witnesses have very
+different shapes and very large coordinates. This uniformity
+allows an algorithmic version with an absolute polynomial degree
+in the input length and the output budget.
+
+\begin{theorem}[Deterministic construction]\label{th:algo}
+Let $P\subset\R^d$ be a bounded projection of a rational system of
+linear inequalities with total binary length $L$. For each integer
+$h\ge1$ there is a deterministic bit algorithm using
+$f(d)\operatorname{poly}(L,h)$ time which constructs
+\[
+ S\subset P\cap\Z^d,\qquad
+ Q=\bigcap_{H\in\cH}H\supset P,\qquad
+ \#S+\#\cH\ll_d h
+\]
+with rational closed halfspaces $H$ in the visible coordinates,
+$Q$ bounded, and
+\[
+ (1-O_d(h^{-\lambda}))|P|
+  \le|\conv S|\le |P|\le|Q|
+  \le (1+O_d(h^{-\lambda}))|P|.
+\]
+For an explicit inequality description one may take original
+rows for $\cH$. For an explicit finite generator description
+one may instead take original generators for $S$, allowing
+nonintegral generators. In either of these two selection
+problems one ordering of the input list works for all budgets:
+for each $h\ge1$ its prefix of length $\min(m,O_d(h))$ (where
+$m$ is the input length) achieves the stated guarantee.
+It takes $f(d)\operatorname{poly}(L)$ time to compute.
+\end{theorem}
+
+Here and below $f$ is a computable function and the unspecified
+polynomial degrees are absolute. Setting $h$ proportional to
+$\eps^{-1/\lambda}$ gives the cardinality of
+Theorem~\ref{th:main}. The running time at that budget can depend
+on $1/\eps$ to a power growing with $d$. In contrast to exact
+lattice-point counting and integer projections in fixed total
+dimension \cite{barvinok,bw}, Theorem~\ref{th:algo} permits
+arbitrarily many continuous auxiliary variables with absolute
+polynomial degree in $L$; an approximation to the body of the
+indicated size need not give an efficient exact counter on that
+body.
+
+\section{One affine congruence}\label{sec:sampling}
+
+We recall two consequences of \cite[Theorems 2 and 4]{agm}.
+For a finite family of convex sets with exactly $n$ common
+lattice points, some subfamily of size at most $C_d(1+n)^a$
+has the same count. This includes $n=0$ by Doignon's theorem
+\cite{doignon}. Moreover a lattice polytope with $n\ge1$ lattice
+points has at most $C_d n^a$ vertices. Indeed, put $k$ equal
+to the number of nonvertex lattice points in equation (6) of
+\cite{agm}. The number of vertices is bounded by the exact
+certificate size for $k$. These results hold on every full
+affine lattice by a change of coordinates. A fixed convex window
+may always be appended as one extra set and kept.
+
+Let $t\ge1$ be an integer and choose a prime $2t<p<4t$ by
+Bertrand's postulate. Independently choose $u\in\mathbb F_p^d$
+and $v\in\mathbb F_p$ uniformly. Use the same random set
+\[
+        \Lambda=\{x\in\Z^d:\langle u,x\rangle=v\bmod p\}
+\]
+for every event. It is either empty or an affine lattice of
+full rank, since any nonempty solution set is a translate of
+a subgroup containing $p\Z^d$.
+
+\begin{lemma}[Isolation]\label{lem:iso}
+If $Y$ consists of all lattice points of a convex set and
+$1\le\#Y\le t$, then for each $x\in Y$,
+\[
+                \Prb[\Lambda\cap Y=\{x\}]\ge \frac1{2p}.
+\]
+In particular if $\#Y=t$, the probability of a singleton
+intersection is at least $t/(2p)>1/8$.
+\end{lemma}
+\begin{proof}
+Distinct points of $Y$ have distinct vector residues modulo
+$p$. If $y=x+pz$ with $z\ne0$, all $p+1$ points $x+jz$,
+$0\le j\le p$, belong to $Y$. For any other $y\in Y$, the
+probability over $u$ that its value agrees with that at $x$
+is $1/p$, by solving in a nonzero coordinate of $y-x$.
+The chance of any such collision is at most $(\#Y-1)/p$.
+Independently, $v$ takes the value at $x$ with probability
+$1/p$. The final events indexed by $x\in Y$ are disjoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:wet}]
+For each $x\in W_X(t)$ fix a cap of size at most $t$ containing
+it. On isolation in this cap, $x$ is an exposed vertex of
+$\conv(X\cap\Lambda)$. All exposures are counted simultaneously.
+Set $Z=\#(X\cap\Lambda)$, so that $\E Z=N/p$. The vertex bound
+and concavity give
+\[
+ \frac{\#W_X(t)}{2p}
+ \le \E\,\#\operatorname{vert}(\conv(X\cap\Lambda))
+ \le C_d\,\E Z^a\le C_d(N/p)^a.
+\]
+For $t$ integral this gives the claimed bound. For real $t$
+take its integer part. Any cap with at least $t$ points
+contains a subcap with exactly $\lceil t\rceil$ points.
+Perturb its direction to give distinct values on the finite
+set, preserving the strict gap from all excluded points, and
+then move its threshold. Disjoint subcaps give the last assertion.
+\end{proof}
+
+\section{Deleting inequalities and generators}\label{sec:tails}
+
+Throughout the next lemma fix a bounded convex window $D$.
+The lists and the window need no rationality or closedness.
+For convex sets $A_1,\ldots,A_m$ put
+\[
+    K=D\cap\bigcap_j A_j,\qquad
+    B_i=D\cap\bigcap_{j\ne i} A_j,\qquad N=|K|.
+\]
+Define $u_i$ to be the maximum number of lattice points in a
+cap of $B_i$ containing no lattice point of $A_i\cap B_i$,
+allowing the empty cap. In this definition a cap refers to the
+lattice trace of a halfspace. If $A_i$ is a halfspace, $u_i$
+is exactly $|B_i|-N$, since on a finite trace a strict inequality
+may be made weak.
+
+\begin{lemma}[Expensive omissions]\label{lem:outer}
+For every integer $t\ge1$,
+\[
+                \#\{i:u_i\ge t\}\ll_d (1+N/t)^a.
+\]
+\end{lemma}
+\begin{proof}
+For each such $i$ shrink a cap to exactly $t$ points as in the
+proof of Theorem~\ref{th:wet}. Apply Lemma~\ref{lem:iso} with
+one common $\Lambda$. With probability greater than $1/8$ the
+$i$th cap supplies a witness in $\Lambda$ to the necessity of
+$A_i$. The witness belongs to every other set and to the window.
+Thus every sublist preserving the count on the sampled lattice
+must include all indices with witnesses. The sampled count $Z$
+has mean $N/p$. By the exact Helly bound,
+\[
+       \tfrac18\#\{i:u_i\ge t\}
+       \le C_d\,\E (1+Z)^a\le C_d(1+N/p)^a.
+\]
+An empty sampled lattice has no witnesses and satisfies the
+same inequality.
+\end{proof}
+
+For the dual assertion take a finite list of real points $V$.
+Now $K=D\cap\conv V$, $N=|K|$, and $w_i$ is the decrease in
+$N$ on deleting the $i$th generator. We take $\conv\varnothing$
+to be empty.
+
+\begin{lemma}[Expensive generator deletions]\label{lem:inner}
+For integers $1\le t\le N$,
+\[
+                  \#\{i:w_i\ge t\}\ll_d (N/t)^a.
+\]
+\end{lemma}
+\begin{proof}
+Every lattice point lost upon deleting $i$ belongs to a cap of
+$X=K\cap\Z^d$ contained in that loss. Separate the point from
+the hull of the remaining generators. If the hull is empty
+one can take the entire trace. If $w_i\ge t$ and some such cap
+has at least $t$ points, shrink it to $t$. Otherwise all lost
+points have depth below $t$. Either way at least $t$ lost points
+belong to $W_X(t)$. For each $x\in X$ fix a representation by at
+most $d+1$ generators, using Carath\'eodory's theorem. Deleting a
+generator outside this representation cannot lose $x$. Thus
+\[
+        t\,\#\{i:w_i\ge t\}\le(d+1)\# W_X(t).
+\]
+Apply Theorem~\ref{th:wet}.
+\end{proof}
+
+The following formulation will also deal with numerical
+approximations. Consider a nonnegative weighted sum of at most
+$F_d$ counting measures, each restricted to a bounded convex
+window on its own affine lattice of rank at most $d$. The
+weights are constant on each component. Work in the affine
+span of that component when applying the preceding lemmas.
+For an inner deletion restrict all real generators to the
+\emph{ambient} problem, using the original representation by
+at most $d+1$ points. The lost-point caps restrict to caps
+on the component. At ranks $1$ and $0$ the wet part has size
+at most $2t$ and the number of necessary inequalities is at most
+two. Since the exponent $a$ increases with dimension, all our
+bounds hold with the displayed $d$.
+
+\begin{lemma}[Ordered deletion]\label{lem:ordered}
+For a list of halfspaces or a list of generators, allow
+$O_d(1)$ protected entries. Repeatedly delete an unprotected
+entry causing the least absolute change of the weighted mass.
+For any $h\ge1$, stopping as soon as at most $h+C_d'$ unprotected
+entries remain yields relative change $O_d(h^{-\lambda})$ from the
+initial mass. The same order of deletions works at every budget.
+\end{lemma}
+\begin{proof}
+Write $M$ for the current mass. For $0<\tau\le1$, at most
+$C_d''\tau^{-a}$ deletions can have a positive change in absolute
+value of at least $\tau M$. Indeed such a change requires, on
+some component, a positive change of at least $\tau$ times
+its current count. Apply Lemma~\ref{lem:outer} or
+\ref{lem:inner} there with $t=\max(1,\lceil\tau N\rceil)$
+and take the union. This also accounts for components going
+from zero to a positive count. If $M=0$, only a bounded number
+can have positive change.
+
+With $j$ unprotected entries and $j>2C_d''$, take
+$\tau=(2C_d''/j)^{1/a}$. The least change is at most $\tau M$.
+For large enough $C_d'$ the relative changes beyond $h+C_d'$
+have sum at most
+\[
+           (2C_d'')^{1/a}\sum_{j>h+C_d'}j^{-1/a}
+                     \ll_d h^{-\lambda},
+\]
+and we choose $C_d'$ large enough that this sum is at most $1$
+for every $h\ge1$.
+In the increasing case bound the product of $1+\tau$ by the
+exponential of this sum, which is at most $1+e\sum\tau$. In the
+decreasing case use $\prod(1-\tau)\ge1-\sum\tau$. This proves the
+result including initial mass zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, upper bounds]
+Apply Lemma~\ref{lem:ordered} with one lattice and
+$h=\lceil C_d\eps^{-1/\lambda}\rceil$ for a sufficiently large
+constant. The inner claim follows directly. For the outer claim
+first work in a bounded box, intersected with any fixed window.
+Replace each convex set by the hull of its lattice trace inside
+the box and window. This preserves every trace, including empty
+ones. Write each hull as an intersection of finitely many
+halfspaces. After deletion, keep every original set represented
+among the retained rows. On the trace their intersection is
+contained in the relaxation by the retained rows. In increasing
+boxes some single subfamily of the required size recurs
+infinitely often. Its total count obeys the bound, since any
+finite list of witnesses is eventually inside every box.
+\end{proof}
+
+\section{Color classes and dense tuples}\label{sec:colors}
+
+There is a common source for a colorful theorem and a
+high-order fractional theorem at the same size scale.
+All arguments in this section first use a fixed bounded window.
+To compare with a positive threshold $T$, it is enough to include
+in a box witnesses for the finitely many good tuples. The
+resulting conclusion for the window also holds without the box.
+
+\begin{lemma}[A cap controls all alternatives]\label{lem:core}
+Let $B$ be convex with $0<|B|<\infty$, and let $t\ge0$. For a
+family of convex sets $A$, suppose every cap of $B$ disjoint on
+the lattice from any one $A$ has size at most $t$. Then
+\[
+       \left|B\cap\bigcap A\right|
+               \ge |B|-O_d(|B|^a t^b).
+\]
+\end{lemma}
+\begin{proof}
+Each point missed by one $A$ can be separated from the hull of
+the finite trace of $B\cap A$. It lies in the wet part of $B$
+at depth $t$. The assertion is immediate for $t<1$ or $t>|B|$,
+and otherwise follows from Theorem~\ref{th:wet}.
+\end{proof}
+
+\begin{theorem}[Independent and colorful choices]\label{th:matroid}
+Let $h\ge1$ be an integer and let the members of a finite family
+of convex sets be indexed by a matroid of rank at least $h$.
+Suppose every independent $h$-set has common lattice count at
+least $T>0$. There is a subfamily with common count at least
+$(1-O_d(h^{-\lambda}))T$ whose complement has rank less than $h$.
+In particular for $h$ color classes and all rainbow choices good,
+one entire color class has this common count.
+\end{theorem}
+\begin{proof}
+We may assume $h$ is sufficiently large in terms of $d$, since for
+bounded $h$ the lower bound $(1-O_d(h^{-\lambda}))T$ may be taken
+nonpositive and holds trivially for the full family (whose
+complement has rank $0<h$). Replace each set by a finite halfspace
+description of its trace hull, with every row a parallel copy of
+the original matroid element. Ensure at least one row per element,
+using a redundant bounding row if necessary. Independent sets in
+the expanded matroid use distinct original indices and preserve
+independence there, so all their $h$-fold counts are at least $T$.
+Choose an independent $h$-set of rows minimizing its count $N$.
+By Lemma~\ref{lem:outer} some member $i$ has
+$u_i\le C_d N h^{-1/a}$, on taking
+$t=\lfloor C_dNh^{-1/a}\rfloor+1$ and $C_d$ sufficiently
+large. Let $B$ be the intersection of the other $h-1$ rows in
+the window. Here $|B|-N=u_i$. Any row outside the matroid
+closure of those $h-1$ rows may replace $i$, giving count
+at least $N$. Each exchangeable row thus misses at most
+$C_d N h^{-1/a}$ points of $B$. Lemma~\ref{lem:core} applied to all of
+them gives a common count at least $(1-O_d(h^{-\lambda}))T$.
+Every copy of an original element outside the original closure
+is exchangeable. Intersecting all those rows proves the
+assertion. For the last claim use the partition matroid.
+\end{proof}
+
+Theorem~\ref{th:matroid} is a quantitative counterpart of the
+matroidal Helly theorem \cite{km}. Applying the colorful special
+case on increasingly fine grids $l^{-1}\Z^d$ (as in
+\cite[Section~7]{fractional}) also yields a colorful volumetric
+Helly theorem with $O_d(\eps^{-(d-1)/2})$ color classes retaining
+volume $(1-\eps)T$, resolving the second open problem in
+\cite[Section~5]{rs}.
+
+\begin{theorem}[Dense large tuples]\label{th:large}
+Let $m\ge h\ge1$ be integers and $T>0$. If an $\alpha$ fraction of the
+$h$-subsets of $m$ convex sets have count at least $T$, some
+subfamily of size at least
+\[
+                 h-1+\alpha(m-h+1)/2
+\]
+has count at least $(1-O_d(h^{-\lambda}))T$.
+Here $0<\alpha\le1$.
+\end{theorem}
+\begin{proof}
+We may assume $h$ is sufficiently large in terms of $d$, as the
+bound is trivial for bounded $h$ by taking the whole family. For
+every good tuple of count $N$,
+at least $h/2$ of its members have $u_i\le C_dNh^{-1/a}$
+by Lemma~\ref{lem:outer}. Charge the remaining $(h-1)$-tuple
+for each such omission. A charged tuple with intersection $B$
+has $|B|\ge T$, and each completion that charged it satisfies
+the cap bound with $t=C_d|B|h^{-1/a}$. By
+Lemma~\ref{lem:core} all these completions together leave
+at least $(1-O_d(h^{-\lambda}))|B|$ in $B$. The average number
+of charges per possible $(h-1)$-tuple is at least
+\[
+          \frac{\alpha h\binom mh}{2\binom m{h-1}}
+                   =\alpha(m-h+1)/2.
+\]
+Each charge here uses a different completing index.
+\end{proof}
+
+The use of a largest missed cap in Theorem~\ref{th:large}
+avoids any assumption that the difference of two convex sets
+is convex. A companion paper \cite{fractional} treats tuples of
+the minimum possible order $d+1$ with a smaller guaranteed
+fraction of the family.
+
+
+\section{Random hulls}\label{sec:random}
+
+For uniform measures on continuous convex bodies, the relation
+between random polytopes and the wet part goes back to
+B\'ar\'any and Larman \cite{bl} and Sch\"utt and Werner \cite{sw}.
+For arbitrary probability measures, the relation between the
+wet part and the expected missing mass can involve a logarithmic
+loss \cite{bfghr}. Point containment estimates and regularity
+of the depth distribution permit sharper statements
+\cite{hlo,pafis}. Here is a direct finite proof of an absolute
+rate for the uniform measure on $X$. We do not assume that its
+wet part doubles.
+
+\begin{theorem}\label{th:random}
+Take $s\ge1$ uniform independent draws from $X$ and let $P_s$
+be their convex hull. Then
+\[
+ \E\frac{\#(X\setminus P_s)}{N}\ll_d s^{-b},
+ \qquad \E\,\#\operatorname{vert}(P_s)\ll_d s^a .
+\]
+The same bounds hold for uniform sampling without replacement
+when $s\le N$. Both exponents are best possible.
+\end{theorem}
+
+\begin{proof}
+Fix a point $x$ of depth $t\ge1$. Any deletion of fewer than $t$
+points leaves $x$ in the remaining hull. Otherwise separation
+would give a smaller cap containing $x$. Successive applications
+of Carath\'eodory therefore give
+$\ell=\lceil t/(d+1)\rceil$ disjoint groups of at most $d+1$
+points each, each group enclosing $x$. Their union $Y$ has
+$\ell\le\#Y\le(d+1)\ell$ points. Every closed halfspace
+containing $x$ contains at least one point per group. A uniform
+sample of $C_d$ points from $Y$ with replacement hits all
+such halfspaces with probability at least $1/2$, by the
+halfspace net theorem \cite{hw}. It then encloses $x$ by
+separation.
+
+Condition on the number $J$ of the original draws falling
+in $Y$. They are independent uniform draws there. Splitting
+them into groups of $C_d$ gives
+\[
+ \Prb[x\notin P_s]\le \E\,2^{-\lfloor J/C_d\rfloor}
+ \le 2(1-(1-2^{-1/C_d})\#Y/N)^s
+ \le 2e^{-c_d\,s\,t/N}.
+\]
+Here $c_d>0$ depends only on $d$. Group the points according as
+$j\le st/N<j+1$ for $j=0,1,\ldots$. Theorem~\ref{th:wet}
+bounds their respective fractions by
+$O_d(((j+1)/s)^b)$, which also works above depth $N$.
+The convergent series
+$\sum_{j\ge0}e^{-c_d j}(j+1)^b$ proves the first estimate.
+
+In an infinite sequence of independent draws take the first
+$s$ distinct points. These form a sample without replacement
+and their hull contains that of the first $s$ draws. For
+$s\ge2$ without replacement, exchangeability gives the expected
+vertex count as $s$ times the probability that draw $s$ lies
+outside the hull of its predecessors. For $s\le N/2$ this is
+at most twice $s$ times the expected missing fraction at $s-1$.
+For $s>N/2$ use the following refinement. Given that $x$ is
+the last draw, the others are a uniform $(s-1)$-subset of
+$X\setminus\{x\}$. In this population the depth of $x$ is at
+least $t-1$. For $t\ge2$ the preceding containment proof
+applies to this query point even though it is absent from the
+population, and the same coupling gives an upper bound of
+$2\exp(-c_d(s-1)(t-1)/(N-1))$. For $t=1$ use the trivial
+bound. Thus the average is $O_d(s^{-b})$ by the same summation,
+using $s\le N$. The case $s=1$ is immediate. Finally, for
+independent draws condition on the number of distinct points
+and use its bound by $s$.
+\end{proof}
+
+\section{Integral packing examples}\label{sec:sharp}
+
+Put $r=d-1$ and take an integer $M\ge2$. All constants in this
+section depend only on $d$. For the outer bound consider
+\begin{align}
+    0\le x_i\le 2M,\quad 0\le y\le rM^2+2,\qquad
+    y&\ge 1+\langle w,x\rangle-\|w\|_2^2
+           &&(w\in\{0,\ldots,M\}^r). \label{eq:outerexample}
+\end{align}
+The lower envelope of allowed ordinates is one plus the sum
+of $r$ one-variable maxima of $jx_i-j^2$. Their breakpoints
+are odd integers, and the maximum of this lower envelope on
+the box is $1+rM^2$. Subdivision into the resulting boxes
+proves integrality. Replacing $y$ by $rM^2+2-y$ presents the
+polytope by upper inequalities with nonnegative coefficients
+in nonnegative variables, a packing polytope.
+
+Omission of row $w$ admits the lattice point
+$(2w,\|w\|_2^2)$, even with every other row retained. For a
+different row $v$ its slack is $\|v-w\|_2^2-1\ge0$.
+The points are different for different rows. The polytope has
+$\Theta_d(M^{r+2})$ points, as is seen by also considering
+$0\le x_i\le M$. Omitting half the displayed sloping rows
+increases the count by at least a constant times $M^{-2}$
+in relative terms. Taking $M$ a sufficiently small constant
+times $\eps^{-1/2}$, rounded down, proves the outer lower
+bound for all sufficiently small $\eps>0$ (while bounded $\eps$
+needs at least $\Omega_d(1)$ members trivially). Duplicating the
+entire family in each color gives the
+same obstruction to reducing the number of colors in
+Theorem~\ref{th:matroid}. Indeed any rainbow of fewer than half
+the sloping row count has the increased count, while the
+intersection of a class is the original body.
+
+For the remaining claims use $0\le x_i\le M$ and
+\[
+  \sum_{i=1}^r g(x_i)\le y\le U=2rM^2+2,\qquad
+     g(z)=\max_{0\le j<M,\ j\in\Z}\big((2j+1)z-j(j+1)\big).
+\]
+This is linear interpolation of $z^2$ at the integers.
+The same argument gives an integral packing polytope after
+reflection. We have $N=\Theta_d(M^{r+2})$. Each of the
+$(M+1)^r$ bottom points $(w,\|w\|_2^2)$ has a real cap
+\[
+                 y-2\langle w,x\rangle+\|w\|_2^2<1/4 .
+\]
+They are pairwise disjoint, since a point in such a cap must
+have $\|x-w\|_2<1/2$. An inner hull containing the bottom point
+needs a generator in its cap. This proves the inner lower bound
+even with arbitrary choices from the body.
+
+For every $1\le H\le M^2$, the same caps with weak threshold
+$H$ contain at most $(2\sqrt H+1)^r(H+1)$ lattice points
+each. They cover all points
+$(w,\|w\|_2^2+j)$ for $0\le j\le H$ integral. Hence
+$\#W_X(t)\gg_d N^a t^b$ throughout $1\le t\le N$.
+For small bounded $t$ use the exposed bottom points, and
+otherwise take $H$ of order $t^{2/(r+2)}$ with a small
+constant. Taking centers in the middle half of the base with
+spacing greater than $2\sqrt H$ also gives
+$\gg_d(M/\sqrt H)^r$ disjoint caps, each of size
+$\gg_d H^{(r+2)/2}$ for $H\le c_d M^2$, by restricting to a
+smaller cube about the center.
+
+For $N\ge2s$, take depth threshold $\lfloor N/(2s)\rfloor$.
+Each point in this wet part has probability at least $1/2$
+of having its chosen cap missed, by the union bound for either
+sampling law. Missing that closed cap precludes containment.
+This gives the lower missing fraction. For sampling without
+replacement the exchangeability identity gives the matching
+vertex lower bound as well. For independent draws take
+$N\ge 4s^2$ and condition on all draws being distinct, an event
+of probability at least $1/2$. This proves sharpness in
+Theorem~\ref{th:random}.
+
+
+\section{A deterministic construction}\label{sec:algorithm}
+
+The ordered deletion proof asks for counts at many intermediate
+steps. We will replace the lattice by a finite weighted sample
+with two properties. First, every convex query has small
+\emph{additive} error relative to the original count. Second,
+the sample is itself a sum of a bounded number of lattice
+measures, so the same deletion theorem holds on the sample.
+The geometry uses a variant of the rounding and branching
+method of Lenstra \cite{lenstra}.
+
+\subsection{Boxes and protected inequalities}
+
+Let $P$ be as in Theorem~\ref{th:algo}. A node describes an
+affine chart $x=x_0+Uz$, with $U$ an integral $d$ by $j$ matrix
+of full column rank and $x_0$ integral. Here $j\le d$, and
+integer coordinates parametrize exactly the integer points in
+the chart's affine span. Begin with the identity chart. The
+node body $C$ is defined by $x\in P$ in these coordinates.
+Feasibility, separation and linear optimization use rational LP
+on the original system with the chart equations. We construct
+a bounded polyhedron $R\supset P$ given by $O_d(1)$ protected
+inequalities, and a collection of disjoint sets $G_\nu$ of
+integer points. They will satisfy
+\begin{equation}\label{eq:boxsum}
+  R\cap\Z^d\subseteq\bigcup_\nu G_\nu,\qquad
+  \sum_\nu \#G_\nu\le F_d |P|.
+\end{equation}
+Each $G_\nu$ will be a full integer product box in its chart.
+The number of boxes will be bounded in terms of $d$ only.
+All disjointness statements here concern integer points.
+
+We explain how to protect a bound valid on a particular chart.
+Write its affine span as $Ex=e$ and express the bound as
+$c^\top x\le\gamma$ there, using a rational left inverse for
+$U$. By LP duality with the extra equalities $Ex=e$, a linear
+combination of the original inequalities with nonnegative
+coefficients yields a visible inequality
+\[
+     c^\top x-\pi^\top Ex\le \gamma-\pi^\top e
+\]
+or a stronger bound with the same left side. The coefficients
+of all hidden variables cancel. Protect this inequality. On
+the chart it implies the desired bound, and globally it is valid
+on $P$. An infeasible chart is treated by using $0\le-1$
+there. For an explicit description in the visible space, each
+combined inequality may instead be secured by at most $d+1$
+input rows. Use conical Carath\'eodory on the vectors consisting
+of a row normal and its right side, or a basic feasible solution
+of the nonnegative combination system. In particular no
+conditional inequalities are required in the output.
+
+For nonempty $P$ first protect both coordinate bounds for every
+visible variable, so $R$ is bounded. An empty $P$ uses only
+an inconsistency certificate. At each empty chart protect the
+inconsistency there and stop. At rank zero a nonempty chart is
+a singleton leaf. At positive rank compute the affine span of
+$C$ by maximizing and minimizing linear forms perpendicular
+to the span of points found so far, taking a basis of these
+forms. If $C$ has dimension below $j$, enforce one nontrivial
+rational equality on its span by protecting both directions.
+Clear denominators. If the equality admits no integer solution
+the protected chart contains no integer points. Otherwise
+substitute an affine integer chart for its solutions using the
+extended Euclidean algorithm and continue at rank $j-1$.
+
+It remains to handle a full-dimensional $C$. Choose a simplex
+in $C$ with affinely independent vertices of $C$, using the
+preceding span tests with lexicographic refinement. As long as
+a barycentric coordinate has absolute value greater than two
+somewhere on $C$, replace the corresponding vertex by a vertex
+maximizing its absolute value. This more than doubles the
+absolute simplex determinant at each step. The LPs and the
+determinant bounds used below make this a polynomial-time
+procedure. Write the final vertices as $v_0,\ldots,v_j$ and put
+\[
+ c=\frac{\sum_{i=0}^j v_i}{j+1},\qquad
+ T=\frac{[v_1-v_0,\ldots,v_j-v_0]}{j(j+1)},\qquad
+ K=T^{-1}(C-c).
+\]
+Then
+\[
+ [-1,1]^j\subseteq K\subseteq[-A_j,A_j]^j,\qquad A_j=3j(j+1).
+\]
+Indeed in these coordinates the last $j$ barycentric coordinates
+are $1/(j+1)+y_i/(j(j+1))$, and their sum determines the first.
+The inner cube lies in the simplex, and the outer cube follows
+from the stopping test.
+
+Take an LLL-reduced basis $B=(b_1,\ldots,b_j)$ of
+$\Lambda=T^{-1}\Z^j$, clearing a denominator first. Write $w_i$
+for row $i$ of $B^{-1}$. The standard product bound
+\cite[Proposition 1.6]{lll} and the cofactor formula give
+\[
+ \prod_i\|b_i\|_2\le D_j\det\Lambda,\qquad
+ \|w_i\|_2\,\|b_i\|_2\le D_j,\qquad D_j=2^{j^2}.
+\]
+Here $\det\Lambda$ denotes the positive covolume. Use the
+unimodular coordinates $z=TBq$. Since $q=B^{-1}(y+T^{-1}c)$,
+the width of $q_i$ on the chart body is at most
+$2A_j\sqrt j\|w_i\|_2$.
+
+If any $\|w_i\|_2\le 4jD_j$, protect both LP bounds on $q_i$
+and branch on every integer between them. There are $O_d(1)$
+such children with rank $j-1$. This includes the case of no
+such integer. Otherwise every $\|b_i\|_2<1/(4j)$. A centered
+fundamental parallelepiped of $\Lambda$ is contained in the ball
+of radius $1/8$. The tiles of the translated lattice
+$-T^{-1}c+\Lambda$ that meet $[-1/2,1/2]^j$ have centers in $K$.
+This gives $|C|\det\Lambda\ge1$, counting integer $z$ in $C$.
+
+In the latter case protect all LP coordinate bounds on $q$.
+Their integer intervals form a leaf box $G_\nu$, with side
+cardinalities $U_i$ satisfying
+\[
+  U_i\le 1+2A_j\sqrt j\|w_i\|_2
+       \le (1+2A_j jD_j)/\|b_i\|_2.
+\]
+Consequently
+\[
+ \prod_i U_i\le (1+2A_j jD_j)^j/\det\Lambda
+       \le (1+2A_j jD_j)^j |C|,
+\]
+by Hadamard's inequality. Translate these intervals to start at
+zero for subsequent use.
+
+Every branch fixes a new coordinate or eliminates an equality,
+so the number of nodes is $O_d(1)$. The protected bounds force
+every integer point in their intersection to follow the same
+branch as dictated by its chart coordinates, until reaching
+a leaf. Distinct leaves have incompatible ancestor coordinates.
+Every integer point of $P$ follows one such path, and the
+counts $|C|$ at the leaves sum to $|P|$. This proves
+\eqref{eq:boxsum}, including the case of no leaves.
+
+\subsection{Uniform quadrature}
+
+Fix $0<\delta\le1/4$. For a positive-rank leaf let
+$A=2^{d+1}d F_d$, with $F_d$ enlarged to an integer as necessary.
+In interval $0\le q_i<U_i$ use the multiples of
+\[
+             r_i=\max(1,\lfloor\delta U_i/A\rfloor),
+\]
+each with weight $r_i$. The product rule uses at most
+$O_d(\delta^{-j})$ points in the box. Indeed for $r_i=1$
+one has $U_i<2A/\delta$, and otherwise
+$r_i\ge\delta U_i/(2A)$. A rank-zero leaf retains its one
+point with unit weight.
+
+Write $\mu$ for the resulting weighted sum of point masses
+over all leaves. For every convex set $B$ we have
+\begin{equation}\label{eq:uniform}
+ \left|\mu(B)-\#\Big(B\cap\bigcup_\nu G_\nu\Big)\right|
+                              \le\delta |P|.
+\end{equation}
+In one coordinate an interval of integers differs from its
+weighted sample by at most $r_i$, and by zero for $r_i=1$.
+In a product box replace one coordinate measure at a time.
+Every fiber is an interval and every other coordinate has
+total mass at most $2U_\ell$. The sum of errors at the leaf
+is at most $d2^{d-1}\delta\#G_\nu/A$. Summing proves
+\eqref{eq:uniform}. The estimate holds for all tests at once
+and in particular for tests determined by the samples themselves.
+Whenever $B\subseteq R$, the true count in
+\eqref{eq:uniform} is $|B|$. The weight on each sampled box
+is constant and that box is the intersection of its real box
+with an affine lattice. Equalities defining a lower-dimensional
+leaf cause no exception.
+
+\subsection{Two applications of deletion}
+
+Take $\delta$ between $h^{-\lambda}/8$ and $h^{-\lambda}/4$,
+using a dyadic number and integer power comparisons.
+For the inner approximation start from all sample points in
+$P$. Their hull is in $P$ and contains all sample points of $P$,
+so its mass is $\mu(P)$. For an explicit generator problem
+start from the whole original list instead. For the outer
+approximation protect the rows defining $R$ and add, for each
+sample point outside $P$, a rational separating inequality for
+$P$. Such inequalities follow by applying the infeasible-chart
+construction to a point. For an explicit row system simply
+start with all input rows, protecting the chosen original ones.
+The initial intersection has sample mass exactly $\mu(P)$.
+
+Apply Lemma~\ref{lem:ordered} to the entire weighted sample
+in both problems. In the outer problem it is essential to
+keep sample points \emph{outside} $P$ in the measure as well.
+The two output masses differ from $\mu(P)$ by at most
+$O_d(h^{-\lambda})\mu(P)$. They correspond to convex sets
+contained in $R$, so \eqref{eq:uniform} transfers these bounds
+to lattice counts with an additional $O(\delta)|P|$ error.
+This also proves both claims at $|P|=0$.
+For an original list of length $m$, take precision corresponding
+to $h=\max(1,m)$ and use the deletion order down to the protected
+minimum size. Reversing the order and putting the surviving
+entries first yields an ordering whose prefix of length
+$\min(m,O_d(h))$ meets the stated guarantee at every budget
+$h\ge1$, as the fixed quadrature error is small enough at every
+smaller budget.
+
+
+\subsection{Bit length and running time}
+
+We give details of height control because the depth of the chart
+recursion is a parameter. Applying an arbitrary polynomial
+bound to the preceding node at every step would not establish an
+absolute polynomial degree. Write $H$ for the maximum entry bit
+length of the current integer chart, including its translation.
+The vertex coordinates of $C$ have bit length
+\begin{equation}\label{eq:height}
+                    O_d(H+L^2+1).
+\end{equation}
+Use the original rational system, with denominators cleared
+row by row, and append $d$ chart equations. Split unrestricted
+variables into two nonnegative variables and add slacks. Every
+projected vertex has a preimage at a basic feasible solution of
+this standard-form system, by optimizing an exposing objective.
+In a Cramer determinant at most $d$ rows involve the chart,
+and the other rows together contribute $O(L^2+1)$ bits,
+including the factorial bound on the number of summands.
+This proves \eqref{eq:height} even if the fibers are unbounded.
+The same estimate holds for LP extrema of coordinate forms
+of this height, with a changed dimension factor. Lexicographic
+optimization on the projected face gives a vertex using at most
+$j$ extra LPs. Computing the span and rational inverses involves
+only dimension-bounded matrices. Simplex determinants therefore
+have absolute value between $2^{-B}$ and $2^B$ when nonzero,
+for $B=O_d(H+L^2+1)$. There are $O(B)$ replacements.
+
+Rational LLL on the $j$-dimensional chart has polynomial bit
+cost and outputs entries of bit length $O_d(H+L^2+1)$.
+For the latter assertion clear one common denominator of this
+bit length. Every nonzero scaled vector has length at least
+one, so the product bound controls each length by the scaled
+determinant times $D_j$. Multiplication by $T$, the coordinate
+extrema, integer levels and composition of charts preserve
+the same linear height bound. For a single integer equality,
+successively combining pairs of coefficients by B\'ezout
+operations requires at most $j-1$ two-coordinate unimodular
+matrices with entries bounded by a constant times the largest
+absolute coefficient plus one. This gives the same estimate.
+Thus the next chart has height at most $C_d(H+L^2+1)$.
+There are at most $d$ reductions on a path. Dual certificates
+are outputs, never new input to this chart recursion.
+
+By polynomial-time rational LP \cite{schrijver} all preprocessing
+therefore takes $f(d)\operatorname{poly}(L)$ bit time. The
+sample has size at most
+\[
+                O_d(\delta^{-d})=O_d(h^{2d/(d-1)})
+                              \le O_d(h^4).
+\]
+The sample, weights and separating rows have bit length at most
+$f(d)\operatorname{poly}(L,\log(h+1))$. At each deletion one
+may try every remaining entry and check every sample point by
+rational LP or direct row evaluation. The lists have length
+at most $O_d(h^4+L)$ and no row or generator is modified
+during deletion. These bounds prove Theorem~\ref{th:algo}.
+
+\subsection{Volume and joint guarantees}
+
+For ordinary $d$-volume, use only one simplex rounding on the
+full-dimensional body. The outer box has volume at most $A_d^d$
+times its volume. Use equal-width intervals on each axis of
+that box, each of length at most a sufficiently small
+dimension-dependent constant times $\delta$ in rounded
+coordinates. Weight each midpoint by the interval length and
+multiply the product weights by the Jacobian. An interval
+query loses at most two cells at the endpoints. Thus the same
+coordinate argument gives uniform error at most $\delta\vol P$.
+Protect the outer box, add sample separators, and apply the
+same deletion proof on this affine grid. An input of volume
+zero is treated by an affine equality or an empty certificate.
+The inner generators in the volume algorithm can be rational.
+Combining the two outer descriptions, or taking the hull of
+the union of the two inner lists, gives simultaneous bounds
+for both measures by monotonicity. For original lists one may
+merge the two prefix orders by alternating entries and skipping
+repetitions. The loss of a constant factor in the budget affects
+only dimension constants.
+
+\section{How many inner hulls suffice for every convex query?}
+\label{sec:entropy}
+
+We now keep the window fixed and allow the convex target to
+vary. A single family of candidate hulls will work for every
+target. The exponent agrees with the Hausdorff metric entropy
+of real convex bodies in a bounded box \cite{bron}. Here the
+error counts lattice points and the approximation must lie
+inside the target, so boundary atoms cannot be discarded.
+
+\begin{theorem}[Inner covering]\label{th:entropy}
+Let $X$ consist of the $N<\infty$ lattice points of a convex set
+in $\R^d$, $d\ge2$, and let $0<\eps\le1/2$.
+There is a family of at most
+\[
+                        \exp(C_d\eps^{-1/\lambda})
+\]
+hulls of subsets of $X$, including the empty hull, such that
+for every convex $A$ some member $P$ satisfies
+\[
+              P\subseteq A,\qquad
+              \#((X\cap A)\setminus P)\le\eps N .
+\]
+Every nonempty hull can be taken with $O_d(\eps^{-1/\lambda})$
+vertices. The upper bound holds also for any affine lattice of
+rank $r\le d$ in its span (with the same ambient exponent
+$1/\lambda=(d-1)/2$). At full rank $d$, the power of $1/\eps$ in
+the exponential is sharp as $\eps\to0$.
+\end{theorem}
+
+The proof combines an exact enumeration bound with sparse affine
+lattices at several resolutions. We will count possible sample
+traces, so sampling schemes whose support is itself a lattice
+have an advantage. In all upper bounds below, an affine lattice
+of rank $r\le d$ may be identified with $\Z^r$ in its span; since
+$(r-1)/(r+1)\le a$ and $(r-1)/2\le 1/\lambda$, every ambient
+bound with dimension $d$ remains valid at lower rank.
+
+\begin{lemma}[Exact enumeration]\label{lem:exactentropy}
+Let $X$ be the $N\ge1$ points of a convex set in an affine
+lattice of rank $r\le d$ ($d\ge2$). The number of distinct
+traces $X\cap A$ over all convex $A$ is at most $\exp(C_d N^a)$.
+\end{lemma}
+\begin{proof}
+Identify the affine lattice with $\Z^r$. For $r=0$ there are at
+most two traces, and for $r=1$ at most $1+\binom{N+1}{2}$
+subintervals, both bounded by $\exp(C_d N^a)$. For $r\ge2$ apply
+the chart decomposition of Section~\ref{sec:algorithm} in $\R^r$
+to $\conv X$. It suffices to count traces in each of a bounded
+number of integer boxes with $O_d(N)$ sites. Indeed the
+intersection with $X$ is determined by these traces. In any
+one box a trace is determined by its lattice hull. For a hull
+of rank $j$ choose $j$ independent coordinate projections,
+so that projection onto these coordinates is injective on its
+affine span. For $j=0,1$ there are only polynomially many
+endpoint choices. For $j\ge2$ the full-dimensional projected
+polytope has positive volume at most the product of the side
+cardinalities of the box, hence at most $O_d(N)$. By B\'ar\'any
+and Vershik \cite[Theorem 1]{bv} the number of its possible
+lattice equivalence classes is bounded by
+\[
+       O_d(N+1)\exp(C_d N^{(j-1)/(j+1)}) ,
+\]
+where the polynomial factor accounts for all positive multiples
+of $1/j!$ up to $O_d(N)$ (including volumes at most one, which
+have $O_j(1)$ classes, absorbed into the exponential since
+$N\ge1$). For a fixed representative, the images in the full
+box of any $j+1$ fixed affinely independent vertices determine
+the entire affine image, including the lift from the coordinate
+projection. There are at most $O_d(N^{j+1})$ such choices.
+Absorb all polynomial factors into the displayed exponential
+of the lemma and multiply over the bounded number of boxes.
+\end{proof}
+
+\begin{lemma}[Directional certificates]\label{lem:direction}
+Let $x$ be a site of halfspace depth $t$ in a finite set $Y$
+in $\R^d$. There are at most $C_d$ subsets of $Y$, each the
+trace of a convex set and of size at least $c_d t$ (with
+$0<c_d\le1$), such that a sample hitting each of them has $x$
+in its hull.
+\end{lemma}
+\begin{proof}
+The disjoint certificates from Section~\ref{sec:random} give
+a subset $Y_0$ of size at least $t/(d+1)$ on which $x$ has
+depth at least $\#Y_0/(d+1)$. On $Y_0$ use the ranges
+\[
+      \{y:\langle v,y-x\rangle\langle w,y-x\rangle<0\},
+                    \qquad v,w\in\R^d .
+\]
+These have bounded VC dimension, since on $m$ sites each range
+is specified by four halfspace traces and hence the growth
+function is at most $(m+1)^{4(d+1)}$. Fix a net of size
+$O_d(1)$ at relative precision
+$\eta=1/(4d^2(d+1))$ by \cite{hw}.
+
+Partition direction space by the coordinate hyperplanes
+and by the hyperplanes perpendicular to $y-x$ for nonzero
+differences from net sites. Take the closures of full-dimensional
+chambers and subdivide each into simplicial cones. There are at
+most $C_d$ cones. For example intersect each orthant with its
+$\ell_1$ unit section and triangulate the bounded polytopes by
+successively coning from face interiors. The arrangement and
+dimensions have bounded size, and the closed cones cover every
+direction.
+
+Let $v_1,\ldots,v_d$ generate one of these cones. For any pair
+of rays, no net site has strict opposite signs on them, since
+both rays belong to the closure of a single chamber. Fewer than
+$\eta\#Y_0$ sites have such opposite signs on that pair. Since
+all $v_i$ lie in a common closed orthant and are nonzero, their
+sum $\sum_i v_i$ is nonzero, so at least $\#Y_0/(d+1)$ sites are
+nonnegative on $\sum_i v_i$.
+Among these, every site negative on any ray is positive on
+another, and is accounted for in the union over ray pairs.
+Consequently the common trace
+\[
+            Y\cap\bigcap_i\{y:\langle v_i,y-x\rangle\ge0\}
+\]
+has size at least $\frac{7}{8(d+1)}\#Y_0\ge c_d t$ with
+$c_d=\frac{7}{8(d+1)^2}\le1$. A hit in this trace is nonnegative
+on every direction of its cone. Hitting all these traces rules
+out strict separation from $x$.
+\end{proof}
+
+\begin{lemma}[Simultaneous sample choices]\label{lem:multigrid}
+Under the hypotheses of Theorem~\ref{th:entropy} (for $X$ in a
+full-rank lattice in $\R^d$, $d\ge2$), there is a family of at
+most
+\[
+               O_d(1+N^a)\exp(C_d\eps^{-1/\lambda})
+\]
+hulls of subsets of $X$, including the empty hull, such that for
+every convex $A$ some member $P$ satisfies $P\subseteq A$ and
+$\#((X\cap A)\setminus P)\le\eps N$.
+\end{lemma}
+\begin{proof}
+Take $s=(C/\eps)^{1/b}$, where $C$ is a sufficiently large
+dimension constant. For $N\le s$ use Lemma~\ref{lem:exactentropy}
+directly, including the trivial empty case. Otherwise put
+$M=N/s>1$. At each scale $j\ge0$ with $2^j M\le N$ take
+$t_j=\lceil2^j M\rceil$ and an associated prime as in
+Lemma~\ref{lem:iso}. Independently sample a sufficiently large
+constant number of affine congruences at each scale. For each
+convex trace $Y=X\cap A$ form the hull $P_Y$ of all sampled
+sites of $Y$ across the entire list of congruences.
+
+Fix $x\in Y$ of depth $t$ in $Y$. At every scale where
+$t_j\le c_d t$ shrink each certificate of
+Lemma~\ref{lem:direction} to exactly $t_j$ sites by a generic
+linear cut. This remains a convex lattice trace. By
+Lemma~\ref{lem:iso} each such trace is hit with probability
+at least $1/8$ in a single trial. Choose the number of trials
+at each scale so that the union bound on the probability of
+missing any certificate at that scale is at most $1/4$.
+Independence between scales and the number of doublings yield
+\[
+          \Prb[x\notin P_Y]\le
+                    C_d\min\{1,(M/t)^2\}.
+\]
+Indeed since $M>1$ and $c_d\le1$, every $j\ge0$ with
+$2^{j+1}M\le c_d t$ satisfies both $2^j M\le N$ and
+$t_j<2^{j+1}M\le c_d t$.
+Sum this estimate using Theorem~\ref{th:wet} for $Y$,
+first for $t\le M$, then for $2^jM<t\le 2^{j+1}M$.
+The resulting geometric series gives
+\[
+       \E\,\#(Y\setminus P_Y)\le C_d N^a M^b
+                       = C_d N s^{-b}\le\eps N/8.
+\]
+
+Let $n_\ell$ be the number of sites of $X$ in the $\ell$th
+congruence, including all scales. By concavity the expected
+cost of one entire list is
+\[
+                \E\sum_\ell n_\ell^a
+                  \ll_d\sum_{j\ge0}(s/2^j)^a\ll_d s^a .
+\]
+Condition on cost at most four times this upper bound.
+For each fixed $Y$ the conditional probability of error at
+most $\eps N$ is at least $1/2$, by Markov's inequality on
+the cost and error separately. For each fixed list with this
+cost, the number of possible hulls $P_Y$ is at most
+$\exp(C_d s^a)$ by Lemma~\ref{lem:exactentropy} on the nonempty
+sampled lattices (while empty sampled lattices contribute only
+the single empty trace). The joint trace determines $P_Y$.
+By Lemma~\ref{lem:exactentropy} again there are at most
+$\exp(C_d N^a)$ original traces. Take $O_d(1+N^a)$ independent
+conditioned lists and use a union bound over these traces.
+Some choice covers all of them. Use the hull of the samples
+of each trace, so that the approximant for that trace lies
+in every convex target inducing it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:entropy}]
+If $N=0$ the empty hull suffices. Assume $N\ge1$ and work in the
+rank-$r$ affine lattice span identified with $\Z^r$ ($r\le d$).
+If $r=0$, the two subsets of $X$ suffice. If $r=1$, every convex
+trace is an interval on $N$ ordered sites; choosing endpoints on
+a subgrid of spacing $\max(1,\lfloor\eps N/2\rfloor)$ gives
+$O(\eps^{-2})\le\exp(C_d\eps^{-1/\lambda})$ hulls of at most two
+vertices with additive error at most $\eps N$.
+
+Now assume $2\le r\le d$. The factor depending on $N$ disappears
+by a preliminary deterministic thinning. Apply the uniform
+quadrature of Section~\ref{sec:algorithm} in $\R^r$ to $\conv X$
+at precision $\eps/8$, keeping only grid sites in $\conv X$. For
+every convex query $A$ we then have
+$|\mu(A)-\#(X\cap A)|\le\eps N/8$ by testing $A\cap\conv X$.
+The grid measure is a sum of $O_d(1)$ positive constants times
+counting on convex traces $X_\nu$ of affine lattices of ranks
+$r_\nu\le r$, each with $N_\nu\le O_d(\eps^{-d})$ sites. For a
+component of rank $r_\nu\in\{0,1\}$, list all at most
+$1+N_\nu^2=O_d(\eps^{-2d})$ exact convex traces; for
+$2\le r_\nu\le r$, apply Lemma~\ref{lem:multigrid} in dimension
+$r_\nu$ at accuracy $\eps/4$. Since $(r_\nu-1)/2\le 1/\lambda$,
+each component yields at most $\exp(C_d\eps^{-1/\lambda})$
+candidates after absorbing polynomial factors in $1/\eps$.
+Take all hulls of unions of one candidate from each list. Their
+number is at most $\exp(C_d\eps^{-1/\lambda})$.
+
+Given $A$, take the candidates supplied for it and denote
+the resulting hull by $P$. Then $P\subseteq A$ and
+$\mu(A)-\mu(P)\le\eps\mu(\R^r)/4$, with
+$\mu(\R^r)\le(1+\eps/8)N$. Transferring both terms to the
+original lattice gives error less than $3\eps N/4$.
+Apply Theorem~\ref{th:main}(2) (in dimension $r$) to sparsify
+each output hull at relative error $\eps/4$, adding at most
+$(\eps/4)N$ error and giving $O_d(\eps^{-1/\lambda})$ vertices.
+
+For sharpness at full rank $d$, take the second example of
+Section~\ref{sec:sharp}.
+There are $m=(M+1)^{d-1}$ exposed bottom sites and
+$N=\Theta_d(M^{d+1})$. For sufficiently small $\eps>0$, take $M$
+of order $\eps^{-1/2}$
+with a sufficiently small constant, so $\eps N\le m/8$.
+Deleting any subset of these sites gives a convex trace
+by cutting off the corresponding caps. Two targets admitting
+the same inner approximant have symmetric difference at most
+$2\eps N\le m/4$. A Hamming ball of radius $m/4$ in the
+$m$-cube has size at most $\exp((\log 2-c)m)$ for an absolute
+$c>0$, by the binomial tail bound. Covering all $2^m$ choices
+therefore requires at least $\exp(c m)$ approximants.
+\end{proof}
+
+\section{Verification and limits}
+
+The accompanying Lean development defines an affine sample
+using $\mathbb Z/p\mathbb Z$. In \texttt{Shallow.single} it
+proves the isolation inequality as an exact inequality of
+finite sums under the integer-segment property of a witness
+list. The proof constructs distinct residues and an explicit
+permutation of the space of forms to count collisions.
+The theorem \texttt{Shallow.sparse} treats arbitrarily
+overlapping indexed lists. If $q(u,v)$ is the simultaneous
+number of exposures, $n(u,v)$ is the sampled population of
+a reference set of size $N$, and
+\[
+         (N+p)q(u,v)\le B\big(N+p+p\,n(u,v)\big)
+\]
+holds for every form and target, then the number of indexed
+events is at most $4pB$. This is the linear-majorant version of
+the expectation argument. For instance
+$q\le C_d(1+n)^a$ permits $B=\lceil C_d(1+N/p)^a\rceil$
+by distinguishing $n\le N/p$ and $n>N/p$. For an expensive
+omission take one event per witness point in its selected cap,
+giving $t$ events per row. For the wet part use one event per
+point. For integer scoring vectors,
+\texttt{Shallow.wet} proves the resulting bound on shallow
+points from the majorant on exposed vertices, including the
+segment condition for the cap. On a finite lattice trace
+an exposing or separating real form can be replaced by an
+integer form by perturbation and scaling.
+The theorem \texttt{Shallow.rows} derives the bound
+$t\,\#\{i:\text{costly}\}\le 4pB$ using only the existence
+of sampled certificates with the indicated majorant.
+Here a costly row has a $t$-point witness list closed under
+integer segments in its exclusive region. These statements
+do not assert the geometric input to the majorant. The exact discrete Helly theorem, convex
+geometry, asymptotic deductions, random hull and covering estimates, and
+algorithmic analysis above are mathematical arguments. This
+division is independent of the formal counting reduction that
+motivated the investigation.
+
+\paragraph{Contributions and review.}
+The project maintainer initiated and directed this research.
+OpenAI Codex, Gemini Neon and specialized AI agents contributed
+to the mathematics, formalization, computation, review and writing.
+This preprint has not undergone independent human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{andrews} G.~E.~Andrews.
+\href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{A lower
+bound for the volume of strictly convex bodies with many boundary
+lattice points}. Trans.\ Amer.\ Math.\ Soc.\ 106 (1963), 270--279.
+\bibitem{agm} G.~Averkov, B.~Gonz\'alez Merino, M.~Henze
+(M.~Schymura), I.~Paschke and S.~Weltge.
+\href{https://doi.org/10.1016/j.aam.2017.04.003}{Tight bounds on
+discrete quantitative Helly numbers}. Adv.\ in Appl.\ Math.\ 89
+(2017), 76--101;
+\href{https://arxiv.org/abs/1602.07839}{arXiv:1602.07839}
+(Theorems 2 and 4 and equation (6)).
+\bibitem{bfghr} I.~B\'ar\'any, M.~Fradelizi, X.~Goaoc, A.~Hubard
+and G.~Rote. \href{https://doi.org/10.5802/ahl.44}{Random polytopes
+and the wet part for arbitrary probability distributions}.
+Ann.\ Henri Lebesgue 3 (2020), 701--715.
+\bibitem{bl} I.~B\'ar\'any and D.~G.~Larman.
+\href{https://doi.org/10.1112/S0025579300015266}{Convex bodies,
+economic cap coverings, random polytopes}. Mathematika 35 (1988),
+274--291.
+\bibitem{bv} I.~B\'ar\'any and A.~M.~Vershik.
+\href{https://doi.org/10.1007/BF01896660}{On the number
+of convex lattice polytopes}. Geom.\ Funct.\ Anal.\ 2 (1992),
+381--393 (Theorem 1).
+\bibitem{barvinok} A.~I.~Barvinok.
+\href{https://doi.org/10.1287/moor.19.4.769}{A polynomial time
+algorithm for counting integral points in polyhedra when the
+dimension is fixed}. Math.\ Oper.\ Res.\ 19 (1994), 769--779.
+\bibitem{bw} A.~Barvinok and K.~Woods.
+\href{https://doi.org/10.1090/S0894-0347-03-00428-4}{Short rational
+generating functions for lattice point problems}. J.\ Amer.\ Math.\
+Soc.\ 16 (2003), 957--979.
+\bibitem{bron} E.~M.~Bronshtein.
+\href{https://doi.org/10.1007/BF00967858}{$\eps$-entropy of
+convex sets and functions}. Siberian Mathematical Journal 17
+(1976), 393--398.
+\bibitem{bi} E.~M.~Bronshtein and L.~D.~Ivanov.
+\href{https://doi.org/10.1007/BF00967115}{The approximation of convex
+sets by polyhedra}. Siberian Mathematical Journal 16 (1975), 852--853.
+\bibitem{dl} J.~A.~De Loera, R.~N.~La Haye, D.~Rolnick
+and P.~Sober\'on.
+\href{https://doi.org/10.1007/s00454-016-9835-x}{Quantitative
+combinatorial geometry for continuous parameters}. Discrete
+Comput.\ Geom.\ 57 (2017), 318--334.
+\bibitem{doignon} J.-P.~Doignon. Convexity in cristallographical
+lattices. Journal of Geometry 3 (1973), 71--85.
+\bibitem{hw} D.~Haussler and E.~Welzl.
+\href{https://doi.org/10.1007/BF02187876}{$\eps$-nets and simplex
+range queries}. Discrete \& Computational Geometry 2 (1987), 127--151.
+\bibitem{hlo} S.~Hayakawa, T.~Lyons and H.~Oberhauser.
+\href{https://doi.org/10.1007/s00440-022-01186-1}{Estimating the
+probability that a given vector is in the convex hull of a random
+sample}. Probab.\ Theory Related Fields 185 (2023), 705--746.
+\bibitem{km} G.~Kalai and R.~Meshulam.
+\href{https://doi.org/10.1016/j.aim.2004.03.009}{A topological
+colorful Helly theorem}. Adv.\ Math.\ 191 (2005), 305--311.
+\bibitem{lll} A.~K.~Lenstra, H.~W.~Lenstra, Jr.\ and L.~Lov\'asz.
+\href{https://doi.org/10.1007/BF01457454}{Factoring polynomials
+with rational coefficients}. Math.\ Ann.\ 261 (1982), 515--534.
+\bibitem{lenstra} H.~W.~Lenstra, Jr.
+\href{https://doi.org/10.1287/moor.8.4.538}{Integer programming
+with a fixed number of variables}. Math.\ Oper.\ Res.\ 8 (1983),
+538--548.
+\bibitem{pafis} M.~Pafis.
+\href{https://arxiv.org/abs/2612.01179}{Random polytopes under
+wet-part doubling}. Preprint, 2026.
+\bibitem{rsw} S.~Reisner, C.~Sch\"utt and E.~Werner.
+\href{https://doi.org/10.1515/form.2001.012}{Dropping a vertex or
+a facet from a convex polytope}. Forum Math.\ 13 (2001), 359--378.
+\bibitem{rs} D.~Rolnick and P.~Sober\'on.
+\href{https://doi.org/10.1016/j.disc.2017.06.007}{Quantitative
+$(p,q)$ theorems in combinatorial geometry}. Discrete Math.\ 340
+(2017), 2516--2527;
+\href{https://arxiv.org/abs/1504.01642}{arXiv:1504.01642}.
+\bibitem{schrijver} A.~Schrijver.
+\href{https://www.wiley.com/en-gb/theory-of-linear-and-integer-programming-p-9780471982326}{Theory of Linear and Integer Programming}.
+Wiley, 1986.
+\bibitem{sw} C.~Sch\"utt and E.~Werner.
+\href{https://doi.org/10.7146/math.scand.a-12311}{The convex
+floating body}. Math.\ Scand.\ 66 (1990), 275--290.
+\bibitem{fractional} Near-full mass in the fractional Helly theorem.
+Companion preprint, 2026.
+\end{thebibliography}
+\end{document}

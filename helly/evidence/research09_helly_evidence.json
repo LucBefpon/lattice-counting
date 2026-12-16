@@ -1,0 +1,44 @@
+{
+  "scope": "Extract from the integrated research09 run for Study.Release. The four export checks cover the larger development including the ten Shallow modules. See standalone-lean.log for the separate local replay.",
+  "integrated_receipt_sha256": "895326102c8804fa6479ff4173634aed1c430ebcf697dba822ba49abf0a0beb2",
+  "integrated": {
+    "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "manifest": "5176904dd14bfb551e12da9f2491ce4f6d343d2da89004c05a0edb0250d3e1d5",
+    "modules": 383,
+    "local_theorems": 5107,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "export_sha256": "eff143088e4ecf581294048422042369a7abf2066877cfb1b436f563fc4bae63",
+    "export_bytes": 402671899
+  },
+  "checks": [
+    "2026-12-16T05:35:34+00:00  Fresh kernel replay passed",
+    "2026-12-16T05:38:49+00:00  Nanoda accepted",
+    "2026-12-16T05:42:20+00:00  Lean4Lean accepted",
+    "2026-12-16T05:45:33+00:00  leanchecker-paranoid accepted",
+    "2026-12-16T05:47:44+00:00  leanchecker accepted",
+    "2026-12-16T05:47:55+00:00  PASS isolated statements, cold local sources, declaration audit, fresh kernel replay and export checks"
+  ],
+  "targets": {
+    "Shallow.single": "Shallow.singleLaw",
+    "Shallow.sparse": "Shallow.sparseLaw",
+    "Shallow.wet": "Shallow.wetLaw",
+    "Shallow.rows": "Shallow.rowLaw",
+    "Shallow.Branch.growth": "Shallow.Branch.growthLaw"
+  },
+  "source_sha256": {
+    "lean/Shallow/Branch.lean": "7b0e7a7431f73d5c670f3c67b386247125706ba198f6d0c227e8250e04f53c3a",
+    "lean/Shallow/Distinct.lean": "015857bb3fa4007dbcda8fa50b526aa1a993b9bdf97298940165194bd538c3bd",
+    "lean/Shallow/Forms.lean": "1510e4cf260f680b6cbfae69b0bed9bfb95043043360d6bf2ef0b8b58fbbb53a",
+    "lean/Shallow/Growth.lean": "2367b33136693313ea998df1eb7d624f77eb62d47d3b9152cf612fea2bec4380",
+    "lean/Shallow/Rows.lean": "b118672fbd506f295b25ec0952229a71563ca27df974e618fdf290292579f7dc",
+    "lean/Shallow/Rule.lean": "8aeecbd8424ccaee62ff09497f539d9181a1dad29eb884a353f83222893f28b3",
+    "lean/Shallow/Single.lean": "5092a32b696dc5a876ecbf6ff82d960c0f9dea690b8392e9bee046bec63f6195",
+    "lean/Shallow/Sparse.lean": "f8ffd1a53c1fe05139c8bab28c51d34e7ca5993c6cee1cfe934d3711bb1627a1",
+    "lean/Shallow/Wet.lean": "19dbf019027d51b031458a693ba9c6d8d94acabddf8e1627042f868a373d1331",
+    "lean/Shallow/Window.lean": "24b62ab133a8972796df6632650327a80b81d452db0ffd23dd766409c27cb182"
+  }
+}
