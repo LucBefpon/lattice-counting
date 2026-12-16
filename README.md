@@ -1,5 +1,15 @@
 # Lattice counting
 
+## A single positive quadratic equation on a path
+
+Preprint for review · Version 1 · 16 December 2026
+
+[Read the paper](paths/paper/paths.pdf) · [Proofs and tests](paths/) · [Verification scope](paths/VERIFICATION_SCOPE.md) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/paths-v1)
+
+Consider the equation $Axy+yz+3Azw=N$ in positive integers, with $A$ and $N$ given in binary. The paper proves that deciding whether a solution exists is NP-complete and counting solutions is #P-complete. The main reduction preserves the number of solutions. The four-variable variant with pairwise coprime coefficients uses a separate zero-error randomized reduction.
+
+Eleven Lean modules verify the arithmetic encoding and selected solution correspondences. The construction of the input data, running-time bounds and complexity classifications rely on written proofs. The [standalone Lean replay](paths/evidence/standalone-lean.log) passed.
+
 ## From k-cliques to lattice counts and volumes of integral polytopes in dimension 2k
 
 Preprint for review · Version 1 · Manuscript dated 15 December 2026

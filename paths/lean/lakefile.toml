@@ -1,0 +1,12 @@
+name = "pathsPreprint"
+version = "1.0.0"
+defaultTargets = ["PathSum"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "PathSum"
+roots = ["PathSum.Approx", "PathSum.Choice", "PathSum.Core", "PathSum.Cycle", "PathSum.Divisor", "PathSum.Marks", "PathSum.Pack", "PathSum.Residues", "PathSum.Source", "PathSum.Split", "PathSum.Statement"]

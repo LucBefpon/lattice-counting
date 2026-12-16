@@ -1,0 +1,249 @@
+{
+  "package": "lattice-paths-quadratic",
+  "archive_run": "research06",
+  "description": "Sanitized verification extract for the PathSum Lean 4 formalization from the archived research06 full cold-replay run.",
+  "toolchain": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "compiler_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "export_format": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    }
+  },
+  "receipt_digests": {
+    "manifest_sha256": "b1f6ed6e29120c842c401198b90ceb439c5dc15c7d336090f9f2b2f0cfbf1a11",
+    "local_sources_sha256": "8de8ed891a666a2049af587128236ee9cc4c033810a38d4cf3dbaaf563b8af47",
+    "public_sources_sha256": "c22a9057c86189894da9c4d3655e90b6d2b114c7f855b28d4f72b786162b4a5a",
+    "public_objects_sha256": "08eb30676d9bfdeb8afc74982b0276b360ef8239e4f3aa87e0073e426c1030b3",
+    "isolated_sha256": "695af6d707b024d6e5046ee2448e324c91e02db61242a708086b176dfe856706",
+    "isolated_bytes": 55460037,
+    "export_sha256": "217408fd2c009dd707f52b593e02e69dc0c52c9e21465acdbf4cfc79af3e62ac",
+    "export_bytes": 381494607
+  },
+  "axioms": {
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pathsum_audit_dependencies": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "standard_axioms_only": true,
+    "sorry_count": 0,
+    "custom_axioms_count": 0
+  },
+  "external_checkers": {
+    "lean_fresh": {
+      "status": "PASS",
+      "summary": "replaying Study.Release with --fresh"
+    },
+    "leanchecker": {
+      "status": "PASS",
+      "summary": "Lean default kernel accepts the solution"
+    },
+    "leanchecker_paranoid": {
+      "status": "PASS",
+      "summary": "Lean default kernel accepts the solution"
+    },
+    "nanoda": {
+      "status": "PASS",
+      "summary": "Checked 52526 declarations with no errors"
+    },
+    "lean4lean": {
+      "status": "PASS",
+      "summary": "checked 50431 declarations"
+    }
+  },
+  "isolated_vs_comparison": {
+    "status": "EXACT_MATCH",
+    "reader_modules": [
+      "PathSum.Statement",
+      "PathSum.Source"
+    ],
+    "all_six_statement_specs_match_identically": true,
+    "isolated_block_count": 12214,
+    "isolated_name_count": 13235,
+    "comparison_block_count": 50431,
+    "comparison_name_count": 52526
+  },
+  "pathsum_audit": {
+    "contributing_modules": 11,
+    "declarations": 201,
+    "theorems": 141,
+    "closure_status": "PathSum has 11 contributing modules (all 11 modules accounted for in both statement and further closures)",
+    "all_module_build_logs_empty": true
+  },
+  "statement_targets": [
+    {
+      "theorem": "PathSum.split",
+      "specification": "PathSum.splitLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    },
+    {
+      "theorem": "PathSum.path_exact",
+      "specification": "PathSum.pathLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    },
+    {
+      "theorem": "PathSum.cycle_exact",
+      "specification": "PathSum.cycleLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    },
+    {
+      "theorem": "PathSum.residues",
+      "specification": "PathSum.residueLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    },
+    {
+      "theorem": "PathSum.subsets",
+      "specification": "PathSum.subsetLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    },
+    {
+      "theorem": "PathSum.encoding",
+      "specification": "PathSum.encodingLaw",
+      "theorem_type_matches_spec": true,
+      "isolated_vs_comparison_literal_match": true,
+      "safety": "safe",
+      "level_params": []
+    }
+  ],
+  "further_targets": [
+    "PathSum.forced_factors",
+    "PathSum.row_iff",
+    "PathSum.exact_mod",
+    "PathSum.retrieve",
+    "PathSum.accumulated",
+    "PathSum.exactly_one",
+    "PathSum.direction"
+  ],
+  "lean_files": [
+    {
+      "path": "lean/PathSum/Approx.lean",
+      "module": "PathSum.Approx",
+      "bytes": 2570,
+      "sha256": "c97c19e31350b217a14703ef27ef304893210b2635c0da38f1bdf7202c54adcd",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Choice.lean",
+      "module": "PathSum.Choice",
+      "bytes": 2751,
+      "sha256": "79bd2b26c6c3ae1021b0db4321dbe786f88578172e67933b9458d587c8cf840a",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Core.lean",
+      "module": "PathSum.Core",
+      "bytes": 2138,
+      "sha256": "8ca26caaca01abf39a9acfe11a10cb544affd91fa2d39803a0025ef6115f8712",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Cycle.lean",
+      "module": "PathSum.Cycle",
+      "bytes": 2124,
+      "sha256": "e9bd0c5d99838503e3270c30a088ad9236f15d8c9be19b346739a6f0dbb59327",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Divisor.lean",
+      "module": "PathSum.Divisor",
+      "bytes": 2870,
+      "sha256": "15c568b715be94bda21f1bfeb3a2ac5a7d20841c6a887177501c0afed3ce7870",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Marks.lean",
+      "module": "PathSum.Marks",
+      "bytes": 3333,
+      "sha256": "f7c04a9f4683f948765c92593a9f0916cddc3195edff7bc3216097ccf1a2d433",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Pack.lean",
+      "module": "PathSum.Pack",
+      "bytes": 1647,
+      "sha256": "d36e205ce14affa504310393ad3cba804fffdbfaa4726bbbbf3375b5fcd6c3dd",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Residues.lean",
+      "module": "PathSum.Residues",
+      "bytes": 3885,
+      "sha256": "b1088d5ca0ddfb8f0cd5e765c976e442e7e8579195d0a7d71de452d30b6d385f",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Source.lean",
+      "module": "PathSum.Source",
+      "bytes": 3123,
+      "sha256": "2a59d846f3ebff1761b89af83ba4d953ba39f1cf3f1acc5feb0c1c64926f2e1e",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Split.lean",
+      "module": "PathSum.Split",
+      "bytes": 3270,
+      "sha256": "d800d4fe6a66b1bbe5fc8f100650a66fcdd60c3e72ce1a8a95b931da886de815",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lean/PathSum/Statement.lean",
+      "module": "PathSum.Statement",
+      "bytes": 1759,
+      "sha256": "d6f96085ed1e583d9be915a0fd490e7e1aa624613731a96a2e978663486c37a4",
+      "matches_research06_sha256": true,
+      "build_log_empty": true,
+      "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

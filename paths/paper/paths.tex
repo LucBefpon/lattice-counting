@@ -1,0 +1,1196 @@
+\documentclass[11pt]{article}
+% Standalone layout for preprint manuscript. Uses only standard LaTeX packages.
+\def\DoNotLoadEpstopdf{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=158mm,textheight=237mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor}
+\usepackage[hyphens]{url}
+\definecolor{inklink}{HTML}{155568}
+\definecolor{muted}{HTML}{4E5F66}
+\usepackage[unicode,pdfencoding=auto,psdextra,colorlinks=true,linkcolor=inklink,
+ citecolor=inklink,urlcolor=inklink,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.55em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .75pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=8000
+\raggedbottom
+\author{}
+\date{16 December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip -.7em
+  \noindent{\small\sffamily\color{muted}Preprint\hfill\@date\par}%
+  \vskip .3em\hrule height .45pt\vskip 1.75em
+  \begingroup\centering\LARGE\bfseries\@title\par\endgroup
+  \vskip .75em
+  \ifx\@author\@empty\else\begingroup\centering\@author\par\endgroup\vskip .65em\fi
+}
+\renewenvironment{abstract}{%
+   \begin{list}{}{\leftmargin=1em\rightmargin=1em\topsep=0pt}%
+   \item\relax\small\noindent\textbf{Abstract.}\enspace\ignorespaces
+}{\end{list}\vskip .85em}
+\makeatother
+\title{A single positive quadratic equation on a path}
+\hypersetup{pdftitle={A single positive quadratic equation on a path}}
+\newcommand{\np}{\mathsf{NP}}
+\newcommand{\cp}{\mathsf{\#P}}
+\newcommand{\N}{\mathbb Z_{>0}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\Paths}{\mathcal P}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the equation $\sum_{i=1}^{d-1} c_i x_i x_{i+1}=N$ in
+positive integers, with positive binary input. Existence is
+$\np$-complete and counting is $\cp$-complete under parsimonious
+reductions already for $d=4$ and $(c_1,c_2,c_3)=(A,1,3A)$.
+One can prescribe $A$ as a power of two determined by the bit length
+of $N$. A second construction makes all coefficients odd, arbitrarily
+close to one another and coprime to the target. At $d=5$ we can also
+make them pairwise coprime. A zero-error reduction of expected
+polynomial cost obtains pairwise coprimality for four vertices as
+well, with the three coefficients in arithmetic progression.
+In the same coprime regime, four counting queries suffice to count
+interval divisors deterministically. A polynomial number of
+decision queries suffices for integer factorization.
+The four-vertex result gives a sharp threshold for decision on paths.
+The reduction encodes a subset sum by a pair of complementary
+residues, then assigns the full prime powers of the modulus to the
+two inner vertices of the path.
+More generally, on a fixed connected bipartite support, existence
+is polynomial-time decidable on stars and $\np$-complete on every
+other graph.
+\end{abstract}
+
+\section{A fixed number of variables}
+For a fixed $d\ge2$ and positive integers $c_1,\ldots,c_{d-1},N$,
+put
+\[
+ \Paths_d(c,N)=
+ \left\{x\in\N^d\ \middle|\ \sum_{i=1}^{d-1}c_ix_ix_{i+1}=N\right\}.
+\]
+Write $\bits(n)=1+\lfloor\log_2 n\rfloor$ for $n\ge1$.
+Except in Sections~\ref{sec:primepath} and~\ref{sec:pathdivisor}, our reductions give
+bijections computable in both directions in deterministic polynomial time. In particular they preserve the
+number of witnesses without any adjustment.
+
+\begin{theorem}\label{thm:four}
+Deciding whether $\Paths_4((A,1,3A),N)$ is nonempty is
+$\np$-complete. Computing its cardinality is $\cp$-complete
+under polynomial-time parsimonious reductions.
+These statements hold even for the following problem with
+one input integer. Require $\bits(N)=3t$ and set $A=2^{2t}$,
+taking the solution set to be empty at all other lengths.
+\end{theorem}
+
+Every variable is bounded by $N$, so membership follows by testing
+a tuple with a unique binary representation. The bound also gives
+a pseudopolynomial algorithm for every fixed $d$.
+For $d=3$, existence reduces to the positive linear equation
+$c_1 x_1+c_2 x_3=N$. Indeed the middle variable can be absorbed
+into the two others. One extended gcd calculation and an integer
+interval test suffice. For $d=2$ one checks divisibility.
+These observations concern decision. Already at $d=2$ the
+count with weight one is the divisor function.
+
+\begin{theorem}\label{thm:close}
+Fix an integer $P\ge1$, or supply it in binary to the reduction.
+The conclusions about existence and counting hold with
+\begin{equation}\label{eq:close}
+         \max_i c_i < (1+1/P)\min_i c_i
+\end{equation}
+and all $c_i,N$ odd, each $c_i$ coprime to $N$.
+For $d=4$ the only pair of coefficients with a common prime
+factor is the pair of end coefficients. For $d=5$ every two
+of the coefficients are coprime. In both cases the coefficients
+are distinct.
+\end{theorem}
+
+The reductions work in time polynomial in the size of the
+source and $\bits(P)$. The claims concern homogeneous quadratic
+\emph{equations} with squarefree monomials and a constant right
+side. Minimization of the same form over the positive orthant
+is elementary. Every variable may be set to one.
+
+\subsection{Related work}
+
+Manders and Adleman~\cite{MA} proved $\np$-completeness for
+$\alpha x^2+\beta y=\gamma$ over nonnegative integers and
+for finding a modular square root below a specified bound.
+The Chinese remainder theorem converts choices between two
+local roots into global choices of signs.
+Ganz~\cite[Theorem 3.7]{Ganz} gives a parsimonious reduction
+to the natural points of $x^2+\beta z=\nu$. His
+Theorem~6.5 treats systems built from a fixed bilinear map,
+with a box constraint and a variable number of unknowns.
+
+Here the form for $d=4$ is bilinear in $(x_1,x_3)$ and
+$(x_2,x_4)$, with coefficient matrix
+\[
+ \begin{pmatrix} c_1 & 0 \\ c_2 & c_3 \end{pmatrix}.
+\]
+There is one equation and there are no auxiliary bounds.
+The useful modular equation is $Y(C-Y)\equiv0\bmod b$.
+The residue $C$ plays two roles, as one of the two local
+roots and as the upper endpoint of the open interval in
+which $Y$ is sought. This coincidence permits the conversion
+to the four positive variables. An orientation condition
+will retain exactly one solution out of each complementary pair.
+
+\section{From subsets to a short interval}
+
+Use the following version of subset sum. We have a list of
+positive integers $w_1,\ldots,w_n$, $W=\sum_i w_i$, and
+$0\le T\le W$. We count sets of indices $I$ with
+$\sum_{i\in I}w_i=T$. Equal weights remain separately indexed.
+
+For completeness, the usual digit construction is parsimonious.
+Express a polynomial-time witness predicate by a Boolean circuit
+with the witness bits as inputs. Constraints specifying the
+output of each fan-in-two gate and requiring acceptance give a
+conjunction of clauses of size at most three, with a unique
+extension of each accepting input. For each variable use one
+base-ten place with target digit one, and two items for its
+truth values. Each item has digit one at that variable and
+contributes to the clause places the numbers of literal
+occurrences it makes true. Each clause has target digit four
+and two further items with digits one and two in its place.
+The highest possible column sum is six. A clause with one,
+two or three true literals admits exactly one completion, and
+a false clause admits none. This proves the required
+parsimonious hardness directly from the witness definition
+of $\cp$. Instances can use nonempty clauses throughout.
+
+\begin{lemma}[Two markers]\label{lem:markers}
+Set $m=n+2$. Append two entries to the list of scaled weights
+to form
+\[
+ a=(4w_1,\ldots,4w_n,\ 1-4T,\ 1-4(W-T)).
+\]
+The sum of all entries is two. Only the empty subset has sum
+zero, and only the whole set has sum two. Subsets of sum one
+occur in complementary pairs, with exactly one member of each
+pair containing the first marker $n+1$. These members are in
+bijection with the source solutions.
+\end{lemma}
+\begin{proof}
+Modulo four, the sum counts the included markers. A zero sum
+therefore contains neither marker and must be empty by
+positivity of the ordinary weights. Complementation settles
+the case of sum two. A sum of one uses exactly one marker.
+With the first marker, the remaining condition is precisely
+the target $T$.
+\end{proof}
+
+
+\subsection{The oriented residues}
+
+Take $m$ distinct primes $p_i>3$. We shall use odd coprime
+integers $l<r$ with $r>1$, such that none of the primes divides
+$lr$. The basic choice is $l=1,r=3$. We will also choose $l,r$
+large and close.
+
+\begin{lemma}\label{lem:orient}
+One can construct positive integers $b,C$ with the following
+properties.
+\begin{enumerate}
+\item The integer $b$ is a product of powers of the $p_i$,
+$C$ is even, $\gcd(b,C)=1$, and $0<2C<b<C^2$.
+\item The source solutions correspond bijectively to the integers
+\begin{equation}\label{eq:oriented}
+  0<Y<C,\qquad b\mid Y(C-Y),\qquad r\mid Y,\qquad l\mid C-Y.
+\end{equation}
+If the divisibility conditions by $l,r$ are omitted, there are
+exactly twice as many solutions.
+\end{enumerate}
+The construction and both directions of the bijection use
+polynomial bit time.
+\end{lemma}
+
+\begin{proof}
+Let $D=100(W+1)$ and $J=2lr$. Take $q_i$ to be the least power
+of $p_i$ greater than $1000mDJ$. Put $b=\prod_i q_i$.
+For each $i$ approximate $a_i/D$ by $s_i/q_i$, using a signed
+integer $s_i$ coprime to $p_i$ and satisfying
+\[
+ s_i\equiv
+ \begin{cases}
+  0 & i\le n,\\
+  2r & i=n+1,\\
+  2l & i=n+2
+ \end{cases}
+ \pmod J.
+\]
+Take the first allowed representative at least $q_i a_i/D$.
+Of the first two integers in the prescribed class above this
+lower bound, at least one is a unit modulo $p_i$ because $p_i\nmid J$.
+Consequently $0\le s_i-q_i a_i/D<2J$.
+
+Set $h_i=s_i b/q_i$, write $h(I)=\sum_{i\in I}h_i$, and put
+$C=h(\{1,\ldots,m\})$. For every subset $I$,
+\begin{equation}\label{eq:bound}
+ 0\le D h(I)-b\sum_{i\in I}a_i < b/500 .
+\end{equation}
+Since $\sum_i |a_i|\le 8W+2$, every $h(I)$ has magnitude
+less than $b/2$. In particular $2b/D\le C<3b/D$.
+There are at least two prime powers, so $b>D^2$ and $C^2>b$.
+All $s_i$ are even, and $C$ reduces modulo each $q_i$ to
+the unit $h_i$. By Lemma~\ref{lem:markers} and
+\eqref{eq:bound} we have the exact test
+\begin{equation}\label{eq:test}
+          0<h(I)<C\quad\Longleftrightarrow\quad
+                    \sum_{i\in I} a_i=1 .
+\end{equation}
+Here the empty and full sums are excluded by the strict endpoints.
+All other sums outside the target are at most $-1$ or at least $3$.
+
+Every $h(I)$ is congruent to zero or $C$ at each $q_i$,
+so $b\mid h(I)(C-h(I))$. Conversely, for $b\mid Y(C-Y)$,
+coprimality of $b$ and $C$ implies that each whole prime
+power $q_i$ divides exactly one of $Y,C-Y$.
+Take $I$ to be the indices at which $Y\equiv C\bmod q_i$.
+Then $Y\equiv h(I)\bmod b$, and this determines $I$
+uniquely. When $0<Y<C$ the two representatives must be
+equal as integers, since both lie strictly between $-b/2$
+and $b/2$.
+
+It remains to orient the pair in Lemma~\ref{lem:markers}.
+The member containing the first marker has $r\mid h(I)$
+and $l\mid C-h(I)$. For the other member the second marker
+has nonzero residue modulo $r$ since $\gcd(2lb,r)=1$,
+and all other included terms vanish modulo $r$.
+Thus precisely the desired member survives.
+
+For the resource bound, one may use the first $m$ primes
+above three. Their sizes are polynomial in $m$ by the prime
+number theorem, so even trial division is sufficient to list
+them in polynomial time. More generally the construction
+works for given primes, with
+\[
+ \log b=O\left(m\log(mDJ)+\sum_i\log p_i\right).
+\]
+This follows by minimality of the exponents. The rounded
+numerators and all intermediate integers have polynomial
+bit length. Recovery uses the supplied prime powers, or
+recomputes them from the source.
+\end{proof}
+
+\section{Three consecutive products}
+
+Write the variables as $(a,x,y,d)$ and the products as
+$U=ax$, $F=xy$, $V=yd$. It is important that all variables
+are positive. In particular $F\le UV$.
+
+\begin{lemma}\label{lem:product}
+For $b,C,l,r$ as in Lemma~\ref{lem:orient}, the positive
+solutions of
+\begin{equation}\label{eq:two}
+                     lU+rV=C,\qquad F=b
+\end{equation}
+are in bijection with \eqref{eq:oriented}.
+\end{lemma}
+\begin{proof}
+Send a solution to $Y=rV$. Then $C-Y=lU$ and $b\mid UV$.
+Conversely take $V=Y/r$, $U=(C-Y)/l$. Since $b$ is coprime to
+$lr$, we have $b\mid UV$. No prime dividing $b$ can divide both
+$U,V$, as it would then divide $C$. Therefore
+\[
+ x=\gcd(b,U),\qquad y=\gcd(b,V),\qquad
+ a=U/x,\qquad d=V/y
+\]
+gives a positive solution. In any solution $xy=b$ and
+$x\mid U,y\mid V$. Each prime power of $b$ must be assigned
+to its unique possible side, proving uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Use $l=1,r=3$, let $t=\bits(C)$ and set
+\[
+                A=2^{2t},\qquad N=AC+b .
+\]
+Both $b$ and $C^2$ are less than $A$. A positive solution of
+$A(U+3V)+F=N$ satisfies $U+3V\le C$, so $0<F\le UV\le C^2<A$.
+Reading the equation modulo $A$ gives $F=b$ and hence the
+other row of \eqref{eq:two}. The reverse implication holds by
+substitution. The length of $N$ is exactly $3t$ since
+$2^{t-1}\le C<2^t$ and $0<b<A$.
+Lemmas~\ref{lem:orient} and~\ref{lem:product} finish the proof.
+\end{proof}
+
+
+\subsection{A worked example}
+
+Let $C=32$ and $b=35$. Then $Y(C-Y)\equiv0\bmod 35$ has,
+besides the two endpoints, the complementary representatives
+$7$ and $25$. Neither is divisible by three, illustrating why
+the marker congruences matter.
+For an example with a solution take $C=22$ and $b=35$.
+The complementary representatives are $7$ and $15$, and $Y=15$
+gives $U=7,V=5$. The forced inner variables are $x=7,y=5$,
+and $a=d=1$. Thus for $A=2^{10}$ the solution
+$(1,7,5,1)$ contributes $22A+35$. These small illustrations
+use only the product argument.
+
+\section{Narrow intervals of coefficients}
+
+\subsection{Four vertices}
+Choose the $p_i$ first, and take
+\[
+ h=(P+1)\prod_i p_i,\qquad l=2h+1,\qquad r=2h+3 .
+\]
+Then $l,r$ are odd and coprime. Neither is divisible by any
+$p_i$. Apply Lemma~\ref{lem:orient} with these values.
+
+Let $C_{\rm o}$ be the odd part of $C$ and set
+\[
+ L=C+(l+2)b,\qquad A=(2L^2b+1)lrC_{\rm o},\qquad B=lA+2.
+\]
+Use the equation
+\begin{equation}\label{eq:narrow}
+          lA U + B F + rA V = AC+Bb .
+\end{equation}
+Its positive solutions satisfy $lU+rV<L$ since $B/A<l+2$.
+Consequently $F\le UV<L^2<A$ and also $b<A$.
+Reduction modulo $A$ gives $F=b$ because $B$ is coprime to $A$.
+This proves equivalence to \eqref{eq:two}.
+
+The three weights are odd and strictly increasing, and
+$r/l=1+2/l<1+1/P$. Since $l,r,C_{\rm o}$ divide $A$ and
+$B=lA+2$, the middle weight is coprime to the two end weights
+and to $C$. Also $\gcd(A,b)=1$. Thus the target $AC+Bb$ is
+coprime to each weight, and its parity is odd. The two end
+weights have gcd $A$.
+
+\subsection{Five vertices}
+We first record a device for replacing a fixed total and a
+weighted sum by a single near-uniform row.
+
+\begin{lemma}\label{lem:one}
+Let $P\ge1$ be an integer, fixed or supplied in binary.
+Suppose $g_1,\ldots,g_s$ are distinct integers in $[0,R]$,
+$L>0$ and $0\le K\le RL$, with $K\ne Lg_i$ for every $i$.
+The system
+\begin{equation}\label{eq:base}
+               \sum_i z_i=L,\qquad \sum_i g_i z_i=K
+\end{equation}
+on nonnegative integers is equivalent to one positive row
+$\sum_i c_i z_i=N$ with \eqref{eq:close}, odd pairwise
+coprime weights and the target coprime to each weight.
+The parity of $N$ is that of $L$, and the construction takes
+polynomial bit time in $s$, $\bits(RL+1)$ and $\bits(P)$.
+\end{lemma}
+\begin{proof}
+Choose
+\[
+ E=2\prod_{i<j}|g_i-g_j|\prod_i|Lg_i-K|,
+ \qquad B=(L+1+P)R+K+1
+\]
+and set
+\[
+             c_i=1+E(B+g_i),\qquad N=(1+EB)L+EK .
+\]
+A total of at most $L-1$ gives a left side at most
+$(1+EB)(L-1)+ER(L-1)<N$. A total of at least $L+1$
+gives a left side at least $(1+EB)(L+1)>N$.
+After forcing the total the second equation follows.
+Conversely the two equations imply the row directly.
+
+Any common prime of two weights divides $E(g_i-g_j)$ and
+hence $E$, whereas every weight is one modulo $E$.
+A common prime of $c_i,N$ would divide $N-Lc_i=E(K-Lg_i)$
+and leads to the same contradiction. Finally the spread
+relative to the smallest weight is at most $ER/(1+EB)<1/P$
+when $R>0$, and is zero when $R=0$. The stated parity is
+immediate. There are $O(s^2)$ factors of polynomial bit
+length, so the construction takes polynomial bit time.
+\end{proof}
+
+Use the construction for $l=1,r=3$. Denote the fifth
+variable by $e$, so the fourth product is $Z=de$.
+Impose \eqref{eq:two} and require
+\[
+                      U+F+V+Z=C+b .
+\]
+Then $Z=2V$, which is equivalent to $e=2y$ since $d>0$.
+Every four-variable solution has exactly one extension.
+
+To encode these three equations by Lemma~\ref{lem:one}, set
+\[
+  L=C+b,\qquad R=4L+1,\qquad
+  g=(1,R,3,0),\qquad K=C+Rb .
+\]
+On total $L$ the quantity $U+3V$ is at most $3L<R$,
+so the weighted row is equivalent to \eqref{eq:two}.
+Here $3L<K<RL$ since $(R-3)b>2C$ and $C>0$.
+The four entries of $g$ are distinct and avoid $K/L$.
+The total $L$ is odd. Lemma~\ref{lem:one} proves the
+five-variable assertion and completes the proof of
+Theorem~\ref{thm:close}.
+
+\section{Rank-one matrices}
+The missing entry of a positive rank-one matrix can replace
+the two inner factors in the proof.
+\begin{corollary}
+For positive integral $2$-by-$2$ matrices of rank one, existence
+under one constraint
+\[
+                 A X_{11}+X_{21}+3A X_{22}=N
+\]
+is $\np$-complete and counting is $\cp$-complete, including
+the one-input convention in Theorem~\ref{thm:four}.
+\end{corollary}
+\begin{proof}
+Write $U=X_{11},F=X_{21},V=X_{22}$.
+The omitted entry must equal $UV/F$, an integer exactly
+when $F\mid UV$. In particular $0<F\le UV$,
+so the same modulus argument forces $F=b$ and $U+3V=C$.
+The choices of $U,V$ correspond bijectively to the oriented
+solutions by Lemma~\ref{lem:product}. Entries in the constraint
+are at most $N$ and $X_{12}\le N^2$, giving membership.
+\end{proof}
+
+
+\section{Which bipartite supports are hard?}\label{sec:graphs}
+
+Let $G$ be a fixed connected simple bipartite graph with at least one
+edge. For positive coefficients and unknowns consider
+\begin{equation}\label{eq:graph}
+                     \sum_{ij\in E(G)} c_{ij} x_i x_j=N.
+\end{equation}
+All edges of $G$ must be used.
+
+\begin{theorem}\label{thm:graph}
+If $G$ is a star, existence in \eqref{eq:graph} is decidable
+in polynomial time. Otherwise existence is $\np$-complete and
+counting is $\cp$-complete under parsimonious reductions.
+For every nonstar other than the four-vertex path we can
+require \eqref{eq:close} and make the weights and the target
+all odd and pairwise coprime. In particular these restrictions
+hold for the full positive $2$-by-$2$ bilinear form.
+\end{theorem}
+
+The star has one common center. Absorbing its value into all
+leaves reduces existence to one positive linear equation in a
+fixed number of variables, covered by Lenstra's theorem~\cite{Lenstra}.
+The counting assertion for nonstars will follow from the next
+two constructions. The first treats a missing edge across the
+bipartition. The second accounts for every edge of a complete
+bipartite graph by a change of variables.
+
+\subsection{Encoding additional rows at a fixed total}
+
+We use the following extension of Lemma~\ref{lem:one}. Columns
+refer to the coordinates of the vector $z$.
+\begin{lemma}\label{lem:rows}
+Let $P\ge1$ be an integer, fixed or supplied in binary, let
+$L$ be a positive odd integer and let $Az=h$ be a list of
+integral equations, possibly signed. Suppose the columns of
+$A$ are distinct and $h$ is different from $L$ times every
+column. On $z\ge0$ integral, the equations together with
+$\sum_i z_i=L$ can be represented by one positive row
+satisfying \eqref{eq:close}, with all coefficients and the
+right side odd and pairwise coprime. The construction takes
+polynomial bit time.
+\end{lemma}
+\begin{proof}
+Take $M$ at least one and at least the maximum absolute entry of
+$A,h$. Use an integer radix $D>4(L+1)M$. Replace each column
+$(a_j)_{0\le j<k}$ by $\sum_{j<k}D^j a_j$, doing the same
+for $h$. At total $L$ every row residual has absolute value
+less than $D$, so successively reducing modulo $D$ and
+dividing forces each residual to vanish. Applying the same
+argument to column differences and to $h$ minus $L$ times a
+column gives distinct packed entries and excludes equality of
+the packed target to $L$ times any one of them.
+Write $\tilde g_i$ and $\tilde K$ for the packed column entries
+and packed target, and choose a common nonnegative integer shift
+$S_0=\max\bigl(0,\max_i(-\tilde g_i),\lceil -\tilde K/L\rceil\bigr)$.
+Adding $S_0$ to every packed column entry and $LS_0$ to the
+packed target makes both all shifted column entries and the
+shifted target nonnegative. Take $R$ at least the largest
+resulting number, including the target, and apply
+Lemma~\ref{lem:one}. Packing costs at most $O(k\log D)$ bits
+per number.
+\end{proof}
+
+We shall impose equations on edge products, taking one edge
+of each type as its representative. For every other edge $e$
+of that type we can specify its product as a prescribed
+positive integer multiple of the representative product,
+using a separate row for $e$. Once the values on a path are
+known, these rows give at most one extension to a connected
+graph. Indeed traversing an edge from a known positive
+vertex uniquely determines the other vertex by division.
+In each construction there is an explicit extension.
+
+\subsection{A missing edge}
+
+Suppose $G$ is not complete bipartite. A shortest path between
+a nonadjacent pair on opposite sides has an induced four-vertex
+initial path. Label this path $a,x,y,d$ in order. Call its
+three edge products $U,F,V$ as in Section~3.
+
+Assign to each extra vertex a role among the four path vertices.
+Initially, every extra vertex on the side of $a$ has role $y$
+and every one on the side of $d$ has role $x$. Every edge
+has type $U,F$ or $V$. We may assume that some edge outside
+the path has type $U$ or $V$. Indeed the four-vertex graph
+itself is already covered. If there is no such edge then both
+$a,d$ are leaves. Change the role of any extra vertex on the
+side of $a$ to $a$, or of one on the side of $d$ to $d$.
+All its neighbors have the corresponding inner role, and it
+has at least one neighbor.
+
+Give each path vertex multiplier one and each extra vertex
+a positive even multiplier. An extra vertex is to have its
+role's value times this multiplier. Impose the rows on
+nonrepresentative edge products described above, with each
+factor the product of the endpoint multipliers. The total of
+all edge products is now
+\[
+                              uU+fF+vV,
+\]
+where $u,f,v$ are odd since each type has one path edge and
+all other contributions are even. We can arrange $u\ne v$.
+Start with multiplier two on every extra vertex. If necessary,
+raise to four the multiplier of an extra vertex incident to a
+$U$ or $V$ edge. The two types have disjoint sets of roles,
+so precisely one of $u,v$ increases.
+
+Reverse the path if needed so $u<v$. Let $g=\gcd(u,v)$,
+$l=u/g$ and $r=v/g$. Use the primes of Lemma~\ref{lem:orient}
+above $\max(3,u,v)$. Impose \eqref{eq:two} on the representatives.
+The total is fixed at the odd integer $L=gC+fb$.
+In the two rows of \eqref{eq:two} the representative
+columns are $(l,0),(0,1),(r,0)$ and the other columns are
+zero. The latter are distinguished by their own copying rows.
+The target $(C,b)$ has both entries positive. Thus the column
+hypotheses of Lemma~\ref{lem:rows} hold.
+Every core solution extends by the prescribed multipliers,
+and connectedness proves uniqueness. This proves the claim
+for all incomplete supports.
+
+\subsection{All edges present}
+
+Suppose $G=K_{s+1,t+1}$ with $s,t\ge1$.
+In Lemma~\ref{lem:orient} take $l=1,r=3$ and enlarge $D$
+there by a factor $s+t+1$. This preserves all estimates
+and makes $b>\max(s,t)C$. For a solution $(a,x,y,d)$ of
+\eqref{eq:two}, write
+\[
+                         X=x-td,\qquad Y=y-sa.
+\]
+These are strictly positive. Indeed $xy=b>tV=tyd$ and
+$xy=b>sU=sax$. Use $s$ copies of $a$ and one $Y$ on
+the first side of the graph, one $X$ and $t$ copies of
+$d$ on the other side. With the four representative products
+\[
+                 U'=aX,\quad V'=Yd,\quad Z=ad,\quad F'=YX,
+\]
+we obtain
+\begin{align}
+          U'+3V'+(t+3s)Z &= C, \label{eq:complete}\\
+          F'+sU'+tV'+stZ &= b . \label{eq:total}
+\end{align}
+Conversely reconstruct $x=X+td$ and $y=Y+sa$.
+The equations give $ax+3yd=C$ and $xy=b$ exactly.
+
+Require equal products for all copies of each type.
+The second row \eqref{eq:total} is then the sum of all
+the products. Equivalently, this sum is
+$(sa+Y)(X+td)=yx$. Take $L=b$ and keep both rows
+on the representatives. The four first coordinates
+$1,3,t+3s,0$ are distinct, and $F'$ has second coordinate
+one. Other columns have their own copying rows.
+Since $0<C<b$, the target cannot be $b$ times a column.
+Lemma~\ref{lem:rows} applies, and the correspondence with
+four-variable solutions is bijective. This proves
+Theorem~\ref{thm:graph}.
+
+\begin{corollary}
+Fix integers $p,q\ge2$. Given a strictly positive $p$-by-$q$
+integer matrix $M$ and $N>0$, deciding whether
+$u^{\mathsf T} M v=N$ has a solution in positive integers
+is $\np$-complete, and counting its solutions is
+$\cp$-complete under parsimonious reductions. The matrix
+entries can satisfy \eqref{eq:close} and together with $N$
+be odd and pairwise coprime.
+\end{corollary}
+
+
+\section{Comments on counting and approximation}
+
+The support classification above uses decision on the easy side.
+For a star one can have many factorizations through the center.
+Even the single-edge count contains the full divisor-counting
+problem, a different issue from feasibility. The reductions for
+nonstars are parsimonious. Composing with a reduction from
+$n$-variable satisfiability gives a graph equation with at most
+$2^n$ solutions, exactly one per satisfying assignment.
+
+For example, a deterministic polynomial-time relative approximation
+algorithm with any fixed error below one would imply
+$\mathsf P=\np$. An FPRAS would imply $\mathsf{RP}=\np$.
+For the latter implication apply the algorithm to the two
+restrictions at each variable of a Boolean formula, reducing each
+time to the graph equation. Amplify to failure probability at most
+$1/(8n)$ per call by independent repetitions and a median.
+Conditionally on any history the next call has the stated guarantee.
+With probability at least $3/4$ every choice between a zero
+and a nonzero count is correct. Always verify the final assignment.
+This provides one-sided error even if the approximation algorithm
+can err on a zero instance.
+
+Pairwise coprimality in Theorem~\ref{thm:graph} leaves a specific
+four-vertex case. With coprime end coefficients $c_1,c_3$, any
+target satisfying $N-c_2>c_1c_3$ is representable by taking
+$x_2=x_3=1$. Indeed there is a representative
+$1\le x_1\le c_3$ of the required residue modulo $c_3$,
+and the remainder is positive. When $N-c_2\le c_1c_3$, for
+each fixed middle product $F$ there is at most one pair of
+positive outer products satisfying the remaining row. Two
+distinct pairs would differ in their first coordinate by a
+nonzero multiple of $c_3$. Thus the four-vertex strategy
+of holding the middle product fixed throughout the reduction
+has a real limitation. The next construction varies $F$ and
+leaves deterministic hardness in this restricted case open.
+
+\section{Coprime weights on four vertices}\label{sec:primepath}
+
+A different encoding makes the middle product vary with the
+solution. Its only randomized step constructs primes in short
+intervals.
+
+\begin{theorem}\label{thm:primepath}
+There is a zero-error randomized parsimonious reduction from
+counting subsets of a given weight to counting positive solutions
+on the four-vertex path, of expected polynomial bit cost. The
+three coefficients and the target are odd and pairwise coprime.
+The coefficients satisfy \eqref{eq:close} for any prescribed
+binary $P\ge1$ and form an arithmetic progression in the order
+$c_1<c_3<c_2$. Thus decision is $\np$-complete and counting is
+$\cp$-complete under these reductions.
+\end{theorem}
+
+The prime construction follows the idea of encoding subset sums
+in products of nearly equal primes. See Shor~\cite{Shor}
+and Nevo~\cite[Appendix~A]{Nevo}, which also records the
+attribution to Alon and Kilian. A restricted interval-divisor
+problem is used by Schulz and Telha~\cite{ST}. Here the two
+endpoints must come from the number being factored. We need a
+bijection, including a way to distinguish complementary divisors.
+
+\begin{proof}
+First let $B,C$ be coprime positive integers with $B$ even,
+$C$ odd and $2B<C$. Use Lemma~\ref{lem:one} with
+\[
+             g=(0,2,1),\qquad L=C-B,\qquad K=C,\qquad R=2 .
+\]
+Its hypotheses hold since $L<K<2L$. Its coefficients satisfy
+$c_1+c_2=2c_3$, and the total $L$ is odd. For the three edge
+products $U=ax$, $F=xy$, $V=yd$ the two rows are equivalent to
+\[
+                         U=F-B,\qquad V=C-2F .
+\]
+Consequently the positive path solutions correspond bijectively
+to the integers
+\begin{equation}\label{eq:primewindow}
+                       B<F<C/2,\qquad F\mid BC .
+\end{equation}
+Indeed $F\mid UV$ is equivalent to $F\mid BC$. At every prime
+of $F$ at most one of $U,V$ is divisible by that prime, since
+$\gcd(B,C)=1$. Thus each full prime power of $F$ has exactly
+one possible side. Explicitly $x=\gcd(F,U)$, $y=\gcd(F,V)$,
+$a=U/x$ and $d=V/y$ are forced and sufficient.
+
+Take $a_1,\ldots,a_m$ from Lemma~\ref{lem:markers}, with the
+second marker at $m$. Put
+\[
+ H=3+\sum_i|a_i|,\qquad
+ b_{i,0}=3^i H,\qquad b_{i,1}=3^i H+a_i\qquad(1\le i\le m).
+\]
+These $2m$ integers are positive and distinct. Write
+$D=\max b_{i,j}$, and start with the least power of two
+$A>10^4 m^2 D^2$. We may increase $A$ below.
+For each pair of indices set $s_{i,j}=1$ except $s_{m,1}=4$.
+Find a prime $p_{i,j}$ in
+\[
+ \big[s_{i,j}(A^{10}+b_{i,j}A^9),\
+             s_{i,j}(A^{10}+b_{i,j}A^9)+A^8\big).
+\]
+The intervals are disjoint. For any subset $I$ of the indices,
+write $h=|I|$ and $b(I)=\sum_{(i,j)\in I}b_{i,j}$. Then
+\begin{equation}\label{eq:primeexpansion}
+ \prod_{(i,j)\in I}p_{i,j}
+   = A^{10h}\prod_{(i,j)\in I}s_{i,j}
+      \left(1+\frac{b(I)}{A}+\epsilon_I\right),
+                 \qquad 0\le\epsilon_I<\frac1{4A}.
+\end{equation}
+In fact the factors inside the normalized product have the form
+$1+z$ with $b_{i,j}/A\le z\le b_{i,j}/A+1/A^2$. The sum of
+the $z$ is at most $4mD/A<1$. The terms of order at least
+two are bounded by $(4mD/A)^2$, using $e^u-1-u\le u^2$ on
+$[0,1]$. Add $2m/A^2$ for the errors in the linear terms.
+
+Set
+\[
+                    B=2\prod_i p_{i,0},\qquad C=\prod_i p_{i,1}.
+\]
+Let $b_0=\sum_i b_{i,0}$. The two endpoints $B,C/2$ in
+\eqref{eq:primewindow} have the same leading multiplier
+$2A^{10m}$ and the respective linear digits $b_0,b_0+2$,
+since $\sum_i a_i=2$. Thus $2B<C$. Any divisor of $BC$ is
+a product as in \eqref{eq:primeexpansion} times one or two.
+The final parenthesis there lies in $[1,5/4)$.
+To lie between the endpoints the divisor must use exactly
+$m$ listed primes and have multiplier two. This forces the
+factor two to be present and the exceptional prime $p_{m,1}$
+to be absent. It also forces $b_0\le b(I)\le b_0+2$.
+
+If $h_i$ is the number selected from pair $i$, then
+\[
+  b(I)-b_0=H\sum_i 3^i(h_i-1)+\sum_{(i,1)\in I}a_i .
+\]
+The bound on $b(I)$ forces the first sum to vanish by the
+choice of $H$. Its signed digits are in $\{-1,0,1\}$, hence
+all $h_i=1$. The sum of the selected $a_i$ is therefore zero,
+one or two. Zero gives exactly the excluded endpoint $B$.
+Two would require every one-choice, including the exceptional
+prime. A sum of one places the product strictly inside by
+\eqref{eq:primeexpansion}. The absence of the exceptional prime
+selects precisely the member of each complementary pair containing
+the first marker. This gives the claimed bijection. The list of
+primes used by the reduction suffices to recover the subset
+by trial division.
+
+For the resource bound, $\log A$ at the start is polynomial
+in the source length. At each left endpoint $x$ we have
+$A^{10}\le x\le 5A^{10}$. Huxley's prime number theorem in
+short intervals~\cite{Huxley}, for example in the form recalled by
+Matom\"aki and Ter\"av\"ainen~\cite[(1.1)]{MT}, gives
+$\gg A^8/\log A$ primes in the search interval for all
+sufficiently large $A$, since $A^8>x^{3/4}$. The contribution
+of higher prime powers is $O(\sqrt x\log^2 x)$ even when
+counted with logarithmic weights. Test uniformly sampled
+integers by the deterministic algorithm of Agrawal, Kayal
+and Saxena~\cite{AKS}. To avoid needing a numerical threshold in
+the prime estimate, allow $\bits(A)^3$ trials per interval.
+If any search fails, double $A$ and restart. For sufficiently
+large $A$ the restart probability is at most
+$2m\exp(-\Omega(\log^2 A))<1/2$. Hence the expected total
+bit cost is polynomial, as the cost of each stage is polynomial
+in $\bits(A)$, the source length and $\bits(P)$, and the bit
+length grows by one per restart. Every completed stage is correct.
+\end{proof}
+
+A deterministic polynomial-time algorithm to find a prime in
+$[x,x+x^{3/4}]$ for every sufficiently large integer $x$
+would make this reduction deterministic. A polylogarithmic bound
+on consecutive prime gaps would suffice by sequential testing.
+The unconditional reduction above uses no prime-gap conjecture.
+
+
+\section{Deterministic reductions from interval divisors}\label{sec:pathdivisor}
+
+For $1\le l\le h\le n$ let $D(n;l,h)$ be the number of
+positive divisors of $n$ in $[l,h]$. We give unconditional
+deterministic reductions from this problem without assuming
+that its input comes with a factorization. All the path
+instances in this section have four vertices. Their three
+coefficients and target are odd and pairwise coprime, and the
+coefficients satisfy \eqref{eq:close}.
+
+\begin{theorem}\label{thm:pathdivisor}
+Given binary $n,l,h,P$, the following tasks take deterministic
+polynomial bit time with the indicated oracles.
+\begin{enumerate}
+\item Compute $D(n;l,h)$ using at most four nonadaptive
+calls to the path counting oracle and signed addition.
+\item Factor $n$ using the path decision oracle.
+\end{enumerate}
+For $P$ fixed or in unary, one can also compute a polynomial
+list of instances whose solution sets, taken in disjoint union,
+are in bijection with the divisors counted by $D(n;l,h)$.
+In particular the interval decision problem then reduces by
+a nonadaptive disjunction to path decision.
+\end{theorem}
+
+\subsection{Prefix counts and factoring}
+
+For a prefix ending at $1\le T\le n$, put $C=2^J n$
+with $2^J>10(n+1)^2$, using the least such $J$. Let
+$u=\lfloor C/(T+1)\rfloor$, so $T<C/(u+1)\le T+1$.
+Use Lemma~\ref{lem:one} with
+\[
+               L=C-1,\qquad g=(0,u+1,1),\qquad K=C .
+\]
+Indeed $L<K<(u+1)L$. The equations on the products are
+\[
+                   U=uF-1,\qquad V=C-(u+1)F.
+\]
+Positivity is equivalent to $1\le F\le T$. Since $U$ is a
+unit modulo $F$, the path condition is exactly $F\mid C$,
+with one extension $(a,x,y,d)=(U,1,F,V/F)$.
+
+Write $n=2^e m$ with $m$ odd. Every divisor of $C$ up to
+$T$ that fails to divide $n$ is uniquely $2^{e+1}$ times
+a divisor of $C$ up to $\lfloor T/2^{e+1}\rfloor$, and
+conversely. The exponent $J$ suffices since $2^J>T$.
+Thus two counts give the desired prefix by subtraction,
+with a zero cutoff requiring no query. Subtract the prefix
+at $l-1$ from the one at $h$ to prove the first assertion.
+
+For factoring we can strip powers of two immediately. For
+odd $n\ge3$ and $2\le T\le n$, put $C=n^4$ and let $u$ be
+the largest odd integer at most $C/(T+1)$. Then
+$T<C/(u+2)\le T+1$ since $C>2T(T+1)$. Take the power of
+two $B$ with $u\le B<2u$. In particular $B>T$.
+Use Lemma~\ref{lem:one} with
+\[
+                L=C-B,\qquad g=(0,u+2,2),\qquad K=2C .
+\]
+Here $2L<K<(u+2)L$ since $C>2(u+2)$. The rows give
+$2U=uF-2B$, so $F=2j$ for an integer $j$, and
+\[
+                 U=uj-B,\qquad V=C-(u+2)j .
+\]
+Positivity is equivalent to $2\le j\le T$. If $j$ is even,
+$V$ is odd and the two-adic valuation of $U$ is that of $j$
+because $B>j$ is a power of two. This contradicts $2j\mid UV$.
+For odd $j$ the number $U$ is a unit modulo $2j$ and $V$
+is even. The path condition is precisely $j\mid C$. A divisor
+of $n^4$ in $[2,T]$ exists exactly when a prime factor of
+$n$ is at most $T$. Binary search gives the smallest prime
+factor. Iterate on the quotient to prove the second assertion.
+
+\subsection{A disjoint union for an arbitrary interval}
+
+Signed subtraction need not preserve an existence test.
+For the last assertion we instead prescribe a residue class of
+the middle product and use two separate denominators. A large
+common multiplier combines the rows while keeping the weights
+close. In this construction the cost is polynomial in $P$.
+
+Choose odd primes $p<q$, neither dividing $n$, with
+\[
+                     q/p<1+1/(4P).
+\]
+This takes deterministic polynomial time by sieving dyadic
+intervals $[X,2X]$. The prime number theorem gives
+$\gg X/\log X$ primes there. Removing at most $\bits(n)$
+leaves more than $4P+1$ once $X$ exceeds a sufficiently
+large constant times $(P+\bits(n)+1)^3$. Two consecutive
+survivors then have the required gap by averaging.
+
+Write $n=2^e m$ with $m$ odd. Enumerate the exact
+two-adic exponent $i=0,\ldots,e$ of the sought divisor.
+After removing $2^i$ we seek $F\mid m$ in
+\[
+       L=\lceil l/2^i\rceil\ \le F\le\
+       H=\min(m,\lfloor h/2^i\rfloor).
+\]
+Discard empty intervals. Enumerate the units $f$ modulo $2pq$.
+We construct one instance whose solutions correspond to the
+remaining divisors $F\equiv f\bmod 2pq$.
+
+Put $K=10^6(P+1)(pq+1)^2(n+1)^3$ and $z=pH/(qL)$.
+Choose powers so that
+\begin{equation}\label{eq:ratio}
+ B=p^a>K,\quad C=q^b m,\quad q^b>K,\quad
+                      z\le C/B<(q/p)z .
+\end{equation}
+First take $b$ minimal with $q^b>K$, then $a$ minimal
+with $p^a>K$ and $C/B<z$. Increase both exponents together
+until $C/B\ge z$. Every step multiplies the ratio by $q/p$.
+Since $\log(q/p)\ge 1/(2p)$, this takes
+$O(p\log(Knpq))$ steps. In particular the bit lengths remain
+polynomial.
+
+Choose the least integer $u>B/L$ and the largest integer
+$v<C/H$ subject to their respective congruences
+\[
+ \begin{array}{lll}
+ u\equiv Bf^{-1}\pmod q,&u\equiv0\pmod p,&u\equiv B\pmod4,\\
+ v\equiv Cf^{-1}\pmod p,&v\equiv0\pmod q,&v\equiv C\pmod4.
+ \end{array}
+\]
+Both roundings cost at most $4pq$. Consider the rows
+\begin{equation}\label{eq:primeclasses}
+                 2qU=uF-B,\qquad 2pV=C-vF.
+\end{equation}
+For integral $F$ the right sides give integral $U,V$
+exactly when $F\equiv f\bmod 2pq$, including odd parity.
+They give positive values exactly when $L\le F\le H$.
+Indeed $u(L-1)<B$ and $v(H+1)>C$ by $B,C>4pq(n+1)^2$.
+In that residue class we have
+\[
+        F\mid UV\quad\Longleftrightarrow\quad F\mid BC
+                    \quad\Longleftrightarrow\quad F\mid m .
+\]
+Since $B,C$ are coprime, no prime of $F$ divides both $U,V$.
+The inner variables are forced to be $\gcd(U,F),\gcd(V,F)$,
+and the outer variables follow uniquely by division.
+
+\subsection{Combining the two rows}
+
+Put $\Delta=Cu-Bv>0$, using $H\ge L$. Choose an odd
+$w>B+u+2q+2$ with
+\[
+ Cw-B\equiv2\pmod4,\qquad
+ \gcd\big(w(Cw-B),\operatorname{odd}(pquvBC\Delta)\big)=1,
+\]
+where $\operatorname{odd}$ removes all factors two.
+For an explicit construction, split the odd modulus into
+coprime factors supported respectively outside and inside
+the primes of $C-B$. This takes repeated gcds and exact
+divisions. Set $w$ congruent to one on the first factor and
+two on the second. On the second factor $C\equiv B$ at
+each prime and both are units. Combine with the condition
+modulo four, then raise the representative as needed.
+
+With $J=vw-u-2q>0$ and
+$S=10^4(P+1)(B+C+u+v+w+p+q+1)$ put
+\[
+ R=4pquvBC\Delta J S^{20},\qquad
+ A=Rv+1,\qquad E=R(u+2q)+w.
+\]
+Take the single row with
+\begin{equation}\label{eq:primitivecombine}
+      (c_1,c_2,c_3)=\left(qA,\frac{vE-uA}{2},pE\right),
+              \qquad N=\frac{CE-BA}{2}.
+\end{equation}
+All four integers are odd, since $v\equiv C$ and $u\equiv B$
+modulo four. They are positive by the choices of $w,\Delta$.
+We have $\gcd(A,E)=1$ since every common prime divides
+$vE-(u+2q)A=J$, hence divides $R$.
+
+Twice the resulting equation is the combination of the
+rows~\eqref{eq:primeclasses} with multipliers $A,E$.
+Each coefficient is at least $R$ and $N<RS^3$. Thus in
+every positive solution all three products are less than
+$S^3$. The residual $2qU-uF+B$ is divisible by $E$ and has
+magnitude less than $S^5<E$, so both residuals vanish.
+This proves exact equivalence.
+
+To check coprimality, modulo $p$ the three numbers $E,v,C$
+are units and $u,B$ vanish. Modulo $q$ the three numbers
+$A,u,B$ are units and $v,C$ vanish. Also $A,E$ are both
+units at $p,q$. Thus neither prime occurs twice in
+\eqref{eq:primitivecombine}. At any prime of $A$ the
+integers $E,v,C$ are units, and at any prime of $E$ the
+integers $A,u,B$ are units, by the construction of $R,w$.
+Finally a common odd prime of $c_2,N$ would divide
+$\Delta$ by elimination, and then $CE-BA\equiv Cw-B$
+would be a unit at that prime.
+
+For the width bound divide the three weights by $qRv$.
+Their leading terms are respectively
+\[
+   1,\qquad 1,\qquad
+   \frac{p(u+2q)}{qv}
+      =\frac{zB}{C}\frac{(u+2q)L}{B}\frac{C}{vH} .
+\]
+The discarded terms each have magnitude less than $S^2/R$.
+The first factor of the last expression lies between
+$(1+1/(4P))^{-1}$ and one by \eqref{eq:ratio}.
+The other two are between one and $1+1/(1000P)$ by the
+rounding bounds and the definition of $K$. All normalized
+weights therefore lie within $1/(3P)$ of one. Since
+$(3P+1)/(3P-1)\le1+1/P$ this proves
+\eqref{eq:close}. All products, gcds and congruences here
+use polynomial bit time. Each original divisor determines
+one exponent and one class and extends uniquely in that
+instance. This proves Theorem~\ref{thm:pathdivisor}.
+
+
+\section{Reproducibility}
+
+This standalone preprint package includes a deterministic
+exact-arithmetic verification suite in \path{checks/verify_paths.py}
+using only the Python~3 standard library, with its reference output
+saved in \path{evidence/verify_paths.log}. Across seven suites it
+independently exercises every construction in the paper:
+\begin{enumerate}
+\item thirteen edge-case instances of Lemma~\ref{lem:markers} and
+six base-ten circuit-to-subset-sum parsimony checks;
+\item twelve instances of Lemma~\ref{lem:orient} ($436$ subsets
+checked exhaustively, explicit Chinese remainder root enumeration,
+and all invariants of Lean's \path{PathSum.Frame} and
+\path{PathSum.Record});
+\item brute-force verification of both worked examples and seven
+synthetic $(b,C)$ pairs, six end-to-end encodings for
+Theorem~\ref{thm:four} (exact $\bits(N)=3t$ recovery) and the
+Section~5 rank-one $2$-by-$2$ matrix bijection;
+\item brute-force tests of Lemma~\ref{lem:one}, sixteen narrow
+four-vertex instances ($P$ up to $10^{12}$), and fifteen pairwise
+coprime five-vertex instances ($P$ up to $10^8$) for
+Theorem~\ref{thm:close};
+\item brute-force verification of Lemma~\ref{lem:rows}, exhaustive
+checks of Section~\ref{sec:graphs}.2 over all $2{,}290$ labelled
+connected nonstar incomplete bipartite graphs with $p+q\le7$
+($31$ full end-to-end encodings), all sixteen complete bipartite
+graphs $K_{s+1,t+1}$ ($1\le s,t\le4$), and five brute-force
+$K_{2,2}$ shear checks;
+\item seven end-to-end instances of Theorem~\ref{thm:primepath}
+using real primes ($3{,}872$ divisors tested, confirming
+\eqref{eq:primeexpansion}, the arithmetic progression
+$c_1+c_2=2c_3$, pairwise coprimality and trial-division recovery);
+\item Theorem~\ref{thm:pathdivisor}: $325$ prefix counts and
+$2{,}925$ subinterval differences ($n\le25$), $650$ factoring
+queries ($3\le n\le51$ odd) with $83$ complete binary-search
+factorizations (up to $1001$), and $6{,}924$ arbitrary-interval
+disjoint-union instances across fourteen edge cases (targets up
+to $40{,}429$ bits).
+\end{enumerate}
+All computational checks are finite and are not used in any proof.
+
+\subsection{Formal result}
+The Lean~4 formalization lives in \path{lean/PathSum/} (eleven
+modules targeting the toolchain recorded in
+\path{lean/lean-toolchain}). Its central assertion is
+\path{PathSum.encoding}, whose type is given separately as
+\path{PathSum.encodingLaw}. It proves a bijection between labelled
+subsets of sum $T$ and positive quadruples for the row with weights
+$(lA,1,rA)$ and target $AC+b$. Its hypotheses are $b,C^2<A$
+and a record of arithmetic data (\path{PathSum.Record}). This record
+checks the prime powers, divisibility, pairwise coprimality, signed
+entries, absolute size, orientation and bounds on the individual
+rounding errors. In particular the error on each entry in
+\eqref{eq:bound} is bounded by a common integer $e$ with $me<b$.
+The construction supplies this by taking the maximum of the
+individual errors. It also supplies $2\sum_i|h_i|<b$ by the
+triangle inequality and the same estimate on $\sum|a_i|$. No test
+over subsets or quadruples occurs in the record.
+
+The intermediate Lean statements \path{PathSum.subsets}
+(\path{PathSum.subsetLaw}) and \path{PathSum.residues}
+(\path{PathSum.residueLaw}) establish the two-marker test and the
+bijection with \eqref{eq:oriented}. Theorems \path{PathSum.split}
+(\path{PathSum.splitLaw}) and \path{PathSum.path_exact}
+(\path{PathSum.pathLaw}) give the factorization and the single row.
+The separate \path{PathSum.cycle_exact} (\path{PathSum.cycleLaw})
+covers the two equations for $K_{2,2}$ with $s=t=1$, before
+combining them. Seven supporting lemmas
+(\path{PathSum.forced_factors}, \path{PathSum.row_iff},
+\path{PathSum.exact_mod}, \path{PathSum.retrieve},
+\path{PathSum.accumulated}, \path{PathSum.exactly_one}, and
+\path{PathSum.direction}) were additionally audited. The sanitized
+cold-replay verification extract in
+\path{evidence/research06_paths_evidence.json} records the
+Lean~4.36.0 replay, independent kernel and export checks
+(\path{leanchecker --fresh}, \path{leanchecker},
+\path{leanchecker-paranoid}, \path{nanoda} and \path{lean4lean}),
+isolated-versus-comparison literal statement matches, standard-axiom
+dependencies (\path{Classical.choice}, \path{Quot.sound},
+\path{propext}), and exact SHA-256 digests of all eleven modules.
+
+All other results in the paper are written mathematical arguments
+not formalized in Lean: the base-ten circuit-to-subset-sum
+reduction, generation of the arithmetic record and bit-length
+bounds in Lemma~\ref{lem:orient}, the narrow four-vertex and
+pairwise-coprime five-vertex constructions of
+Theorem~\ref{thm:close}, the rank-one matrix corollary of
+Section~5, the general bipartite support constructions and
+Lenstra star case of Section~\ref{sec:graphs} (including combining
+the two $K_{2,2}$ rows via Lemma~\ref{lem:rows}), the counting,
+approximation and fixed-$F$ obstruction arguments of Section~7,
+the prime-interval reduction of Section~\ref{sec:primepath}, the
+interval-divisor and factoring reductions of
+Section~\ref{sec:pathdivisor}, and all complexity-class
+classifications. Two structural distinctions bear repeating across
+the manuscript (and are tabulated in \path{VERIFICATION_SCOPE.md}):
+first, the reductions in Sections~1--7 and~\ref{sec:pathdivisor}
+are deterministic polynomial-time reductions (with binary $P$,
+except for the disjoint-union list in Theorem~\ref{thm:pathdivisor},
+which is polynomial in unary $P$), whereas
+Theorem~\ref{thm:primepath} in Section~\ref{sec:primepath} is a
+zero-error randomized (Las Vegas) reduction of expected polynomial
+bit cost; second, all hardness claims address solving and counting
+solutions of homogeneous squarefree quadratic \emph{equations} at a
+prescribed target $N$ with no auxiliary box bounds, whereas
+minimizing $\sum c_i x_i x_{i+1}$ over $\N^d$ is trivial at
+$x=(1,\ldots,1)$.
+
+\paragraph{Contributions and review.}
+The project maintainer initiated and directed this research.
+OpenAI Codex, Gemini Neon and specialized AI agents contributed
+to the mathematics, formalization, computation, review and writing.
+This preprint has not undergone independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{AKS}
+M.~Agrawal, N.~Kayal and N.~Saxena.
+\href{https://doi.org/10.4007/annals.2004.160.781}{PRIMES is in P}.
+\emph{Annals of Mathematics} 160(2) (2004), 781--793.
+
+\bibitem{Ganz}
+D.~Ganz.
+\href{https://hexagonmath.org/pdf/2612.01309v1}{NP $=$ D with
+polynomial witnesses: parsimony, counting, bounded arithmetic
+and the complexity of Diophantine problems}.
+Preprint, Hexagon 2612.01309v1, December 2026.
+
+\bibitem{Huxley}
+M.~N.~Huxley.
+\href{https://doi.org/10.1007/BF01418933}{On the difference between
+consecutive primes}.
+\emph{Inventiones mathematicae} 15 (1972), 164--170.
+
+\bibitem{Lenstra}
+H.~W.~Lenstra, Jr.
+\href{https://doi.org/10.1287/moor.8.4.538}{Integer programming
+with a fixed number of variables}.
+\emph{Mathematics of Operations Research} 8 (1983), 538--548.
+
+\bibitem{MA}
+K.~L.~Manders and L.~Adleman.
+\href{https://doi.org/10.1016/0022-0000(78)90044-2}{NP-complete
+decision problems for binary quadratics}.
+\emph{Journal of Computer and System Sciences} 16 (1978), 168--184.
+
+\bibitem{MT}
+K.~Matom\"aki and J.~Ter\"av\"ainen.
+\href{https://doi.org/10.4171/JEMS/1205}{On the M\"obius function
+in all short intervals}.
+\emph{Journal of the European Mathematical Society} 25(4) (2023),
+1207--1225.
+
+\bibitem{Nevo}
+E.~Nevo.
+\href{https://arxiv.org/abs/2612.21494}{Hardness of deciding flag
+$f$-vectors of balanced polytopes}.
+Preprint, arXiv:2612.21494, December 2026.
+
+\bibitem{ST}
+A.~S.~Schulz and C.~Telha.
+\href{https://arxiv.org/abs/2007.09045}{Integer factorization and
+Riemann's hypothesis: Why two-item joint replenishment is hard}.
+Preprint, arXiv:2007.09045, July 2020.
+
+\bibitem{Shor}
+P.~Shor.
+\href{https://cstheory.stackexchange.com/a/4785}{Answer to ``An
+NP-complete variant of factoring''}.
+Theoretical Computer Science Stack Exchange, answer 4785,
+March 2011.
+\end{thebibliography}
+\end{document}

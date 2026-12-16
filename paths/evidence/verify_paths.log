@@ -1,0 +1,17 @@
+[Suite 1] Section 2: lem:markers and base-10 3SAT-to-SubsetSum
+  PASS: 13 lem:markers edge cases and 6 base-10 3SAT parsimony checks.
+[Suite 2] Section 2.1: lem:orient, CRT roots, and Lean Frame/Record invariants
+  PASS: 12 instances (436 subsets, max bits(b)=328).
+[Suite 3] Sections 3 & 5: lem:product, thm:four, worked examples, rank-1 matrices
+  PASS: 2 worked examples, 7 brute-force (b,C) pairs, 6 full thm:four + rank-1 encodings (max bits(N)=450).
+[Suite 4] Section 4: thm:close (lem:one, narrow d=4, pairwise-coprime d=5)
+  PASS: 4 lem:one brute-force checks, 16 narrow d=4 (max bits(N)=3766), 15 coprime d=5 (max bits(N)=2231).
+[Suite 5] Section 6: thm:graph (lem:rows, exhaustive §6.2, complete §6.3)
+  PASS: lem:rows brute force, all 2290 labelled connected non-star incomplete bipartite graphs (p+q<=7, 31 full encodings), 16 complete K_{s+1,t+1} graphs, 5 K_{2,2} brute-force checks.
+[Suite 6] Section 8: thm:primepath end-to-end with real primes (fixed seed)
+  PASS: 7 real-prime instances (3872 divisors tested, AP & pairwise coprimality verified, max bits(N)=11467).
+[Suite 7] Section 9: thm:pathdivisor (prefix counts, factoring, disjoint union)
+  7A PASS: 325 prefix counts and 2925 subinterval differences (n=1..25).
+  7B PASS: 650 factoring queries (odd n=3..51) and 83 full factorizations (up to 1001).
+  7C PASS: 6924 arbitrary-interval disjoint-union instances across 14 cases (max bits(N)=40429).
+ALL 7 VERIFICATION SUITES PASSED WITH ZERO FAILURES.
