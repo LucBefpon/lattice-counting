@@ -1,5 +1,17 @@
 # Lattice counting
 
+## When the largest gap exceeds the last unique representation
+
+**A classification for four generators and sharp extremal bounds** · Preprint for review · Version 1 · 15 December 2026
+
+[Read the paper](four/paper/four.pdf) · [Proofs and tests](four/) · [Lean verification scope](four/VERIFICATION_SCOPE.md) · [Versioned release](https://github.com/LucBefpon/lattice-counting/releases/tag/four-v1)
+
+With coins worth 24, 26, 36 and 39, the largest amount you cannot make is **181**. The largest amount you can make in exactly one way is only **175**. Shallit and Stankewicz gave this example. The paper classifies exactly when this reversal occurs for four positive denominations with greatest common divisor one, and gives a formula for the gap.
+
+The [20 Lean modules](four/lean/Four/) cover the classification and gap formula given the two maxima, a local obstruction and the pairwise coprime case. The [standalone kernel replay](four/evidence/standalone-lean.log) passed. The existence of the maxima, sharp extremal bounds, asymptotic count and extensions to more generators rely on written proofs. The [Python checks](four/checks/verify_four.py) include exhaustive tests on 112,469 quadruples with entries at most 40.
+
+The [checkpoint 16 commitment](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-16) covers the enclosing private archive `Publication-16.zip`. The [release ZIP](https://github.com/LucBefpon/lattice-counting/releases/download/four-v1/four-v1.zip) is byte-for-byte identical to the four-coin package inside that archive. The [release checksums](https://github.com/LucBefpon/lattice-counting/releases/download/four-v1/SHA256SUMS) cover the PDF and ZIP directly.
+
 ## Three coins and a triangle
 
 **The complexity of generalized Frobenius thresholds** · Preprint for review · Version 1 · 15 December 2026

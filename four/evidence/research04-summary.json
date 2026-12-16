@@ -1,0 +1,48 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "binaries": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+    "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+    "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481"
+  },
+  "export_sha256": "6d332800ef6c999c886b14b0a535ec3130b115fc32550e9f48062d929fbbe9b6",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": 226,
+  "local_theorems": 3735,
+  "source_record": "research04 integrated replay, selected metadata only",
+  "receipt_sha256": "761ffaf258c8b7098ad4e0c54ba16be4252aa8a1d28e7b358647a2845c195398",
+  "targets_for_this_paper": {
+    "Four.solution": "Four.statement",
+    "Four.complete": "Four.classification"
+  },
+  "checked_artifact_digests": 255,
+  "included_sources": {
+    "lean/Four/Active.lean": "3be85df26897bbd7d60d9f345fdc3cc3fd6d9a468ac7bf539173848d24033889",
+    "lean/Four/Balance.lean": "9642ced5b9886571c17210c56a4f9fb3a470ff6d3686c35256a83d8fa9e85be0",
+    "lean/Four/Basic.lean": "bba9616e984de9c74df94805a5f9306cec247a15e6c4720c90e5c037f8294792",
+    "lean/Four/Box.lean": "fcc6c87043c10c26738682d40e5093f8aeb71586fa0d888afe05237f9888bef3",
+    "lean/Four/Candidates.lean": "a446483e59cd64b4629d4a96bd4c7dc191791e28cffe4962707fc73624ec17be",
+    "lean/Four/Classification.lean": "c35b921f6ee307b463799da5c8ec765e4b0db215b1f9004da2535e8207b450b2",
+    "lean/Four/Columns.lean": "38c2b2a6ad5659e4f3851f83ef542eeb55a78542c8b7bcefe3e9a49e73aa8d5a",
+    "lean/Four/Complete.lean": "ac35f41b29d6e1f2ba57191b7919e1e79f2e4a95bbe34e045a4cd9f645549979",
+    "lean/Four/Crossing.lean": "ff848b208d9d36d46434c95a2128f78bf7144035238bac159edc939e7a90616d",
+    "lean/Four/Division.lean": "cb619171537dc86c6724be262f9d8eb0be56569c90ddaf9fdb378883c59aa648",
+    "lean/Four/Faces.lean": "f962a147ed846b0ae8eefbc5e8e304bfd87a311387eb14e4f47ab26f9d4f0e35",
+    "lean/Four/Frobenius.lean": "5e507c06ae1a261d4e2fe0df57eee8263720a527bbf3f297ff92b565c2e1dafd",
+    "lean/Four/Gluing.lean": "7323d309cfd0c1c400d4c70e6cded5f832ec8a5ec48a755d8b1e8b9afd340fb1",
+    "lean/Four/Link.lean": "b50ea5c6d85b4fc8512891ac4c909278a176365d0a362580a1b1c62d6b315e75",
+    "lean/Four/Rectangle.lean": "e1c6abbb06ecf2721695efb75e1fe84f883077dab1c4cf42fd4f6af30cfd992c",
+    "lean/Four/Result.lean": "987b17f0bd7590422a7d93afedef746594406e4089e30aa974a26bc334659378",
+    "lean/Four/Rows.lean": "170ba6811d88532d08bb4ed59a26b80a5d323ff3f12c2b4116e3c9b05963109a",
+    "lean/Four/Single.lean": "1c3dac7ba9c281efbf2cc4142ec06f52ae9c4c73f8f8991f774f590a612a168c",
+    "lean/Four/Statement.lean": "dd6af8b736355c0aa249e89ab10c104bef8e89205494574c59d899557d270e52",
+    "lean/Four/Unique.lean": "275783185869d228f7ce3bcc99a2a056f438b0a5aa9c0dea42c777c41b3ee1d0"
+  }
+}

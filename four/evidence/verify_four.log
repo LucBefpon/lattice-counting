@@ -1,0 +1,28 @@
+=== 1. Classification, boundary cases, and exhaustive brute force ===
+  [PASS] All 16 explicit boundary cases (6 with >=2 gluings) and literature examples.
+  [PASS] Exhaustive DP over all 112469 primitive weakly-increasing 4-tuples in [1,40]: irred=28106, rev=3709, multi-gluing=5231, irred_rev=1.
+  [PASS] Exhaustive DP over all 98656 primitive irredundant 4-tuples in [2,52]: pairwise=13782 (0 reversals), reversals=22, unique extremizer verified for M=39..52.
+=== 2. Exhaustive extremal & minimum-entry check via gluings up to M=150 ===
+  [PASS] Checked all 4142 irredundant reversal quadruples up to M=150: sharp bound N^2-13N+6 & unique extremizer for every M=39..150; min least entry=10 at (10, 15, 32, 48).
+=== 3. Theorem 2.1 on non-maximal pseudo-Frobenius numbers (f < F) ===
+  [PASS] Tested 686 non-maximal pseudo-Frobenius gaps; all 501 satisfying NoPair had g1 > f.
+=== 4. Proposition 6.2 & sharpness of P > 6J + 1 ===
+  [PASS] Proposition 6.2 verified for J=1..4 at P=6J+2; sharp failure confirmed at P=6J+1.
+=== 5. Theorem 7.1 analytic constant C & Remark 7.2 pre-asymptotic cutoffs ===
+  Analytic constant C = 0.645461113124
+  [PASS] Exact-importance 4D MC (N=400000): C = 0.645342 +/- 0.002136 (3-sigma).
+  8D truncated box [0.5,1]^2 vol(Omega_trunc) = 0.147463 +/- 0.002304
+    H=10 (M=1000): raw/H^8=0.087576, gcd/H^8=0.022191 (target vol/zeta(2)^3=0.033131)
+    H=14 (M=2744): raw/H^8=0.106031, gcd/H^8=0.028378 (target vol/zeta(2)^3=0.033131)
+    H=18 (M=5832): raw/H^8=0.116006 (target vol=0.147463)
+  Pre-asymptotic continuous survival fractions (Remark 7.2):
+    M=       480 (H=   7.83): survival=0.0098 -> est C_eff=0.00630
+    M=      5000 (H=  17.10): survival=0.0884 -> est C_eff=0.05705
+    M=   1000000 (H= 100.00): survival=0.4603 -> est C_eff=0.29712
+    M=1000000000 (H=1000.00): survival=0.8074 -> est C_eff=0.52116
+=== 6. Sections 8-9: Pairwise coprime reversals, tables, and h = 6..20 ===
+  [PASS] Small pairwise-coprime checks: unique h=4 <=14 is ((9, 11, 13, 14), 30, 43, 41); h=5 witness (9,10,11,13,17) verified.
+  [PASS] Both Section 8.2 tables (39 + 22 entries) verified entry-by-entry + toy DP checks.
+  [PASS] Section 9 verified for h=6..20 (28 prime choices, plus toy DP for h=6..9).
+
+ALL VERIFICATION CHECKS FOR four.tex PASSED.

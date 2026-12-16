@@ -1,0 +1,25 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Four.Statement
+Checking Four.Classification
+Checking Four.Basic
+Checking Four.Faces
+Checking Four.Rows
+Checking Four.Columns
+Checking Four.Balance
+Checking Four.Candidates
+Checking Four.Unique
+Checking Four.Active
+Checking Four.Division
+Checking Four.Link
+Checking Four.Rectangle
+Checking Four.Crossing
+Checking Four.Gluing
+Checking Four.Result
+Checking Four.Frobenius
+Checking Four.Box
+Checking Four.Single
+Checking Four.Complete
+Checking Audit
+'Four.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel replay passed.
