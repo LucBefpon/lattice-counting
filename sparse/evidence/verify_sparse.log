@@ -1,0 +1,14 @@
+=== 1. Lemma 6.2: Finite shifted Dedekind reciprocity (eq. 6.5) ===
+  [PASS] Lemma 6.2 verified across 195 exact rational cases (including bx + ay in Z ties).
+=== 2. Sections 2, 5-7: End-to-end 3-coin sparse periodic filter ===
+  [PASS] Independent O(N log b) 3-coin floor-sum counter cross-checked against brute force.
+  [PASS] Signed multi-table filter: q=5, W=8820001, b has 1459 bits; all 5 residues exact (eq. 7.3 & Lemma 2.1).
+  [PASS] Composite-period filter (subperiods 3, 9): q=9, W=287424289, b has 1509 bits; all 9 residues exact (eq. 7.3 & Lemma 2.1).
+=== 3. Section 3: CRT pair-constraint & signed binary list k-SUM encodings ===
+  [PASS] Section 3.1 CRT clique encoding (k=2,3) and Section 3.2 signed k-SUM (count=8) exact.
+=== 4. Section 4: Lemma 4.1 compression & Corollary 1.2 Aardal-Lenstra weights ===
+  [PASS] Lemma 4.1 compression (7 pairwise-coprime close weights, 1 verified k=2 solution; exhaustive k=1 reverse check: 1 exact) & Corollary 1.2 Aardal-Lenstra exact.
+=== 5. Section 8: Corollary 1.3 both right-simplex conversions ===
+  [PASS] Corollary 1.3 both right-simplex conversions verified across 3 instances.
+
+ALL VERIFICATION CHECKS FOR sparse.tex PASSED.

@@ -1,5 +1,17 @@
 # Lattice counting
 
+## Counting with one positive equation
+
+**From k-cliques to 3k + 1 almost equal, pairwise coprime weights** · Preprint for review · Version 1 · Manuscript dated 15 December 2026
+
+[Read the paper](sparse/paper/sparse.pdf) · [Proofs and tests](sparse/) · [Verification scope](sparse/VERIFICATION_SCOPE.md) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/sparse-v1)
+
+How much information can a single linear equation encode? This paper shows how to recover the number of $k$-cliques in a graph from the number of nonnegative integer solutions of one equation with $3k+1$ positive weights. The weights can be pairwise coprime and arbitrarily close in relative size.
+
+The seven Lean modules cover a reciprocity identity, modular arithmetic for continued fractions and the compression of two equations into one under the stated hypotheses. The full reduction and its running time rely on written proofs. The [standalone Lean replay](sparse/evidence/standalone-lean.log) passed.
+
+The [release ZIP](https://github.com/LucBefpon/lattice-counting/releases/download/sparse-v1/sparse-v1.zip) matches the one-equation package inside the private archive `Publication-17.zip` covered by [checkpoint 17](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-17). Use the [release checksums](https://github.com/LucBefpon/lattice-counting/releases/download/sparse-v1/SHA256SUMS) to verify the PDF and ZIP directly.
+
 ## When the largest gap exceeds the last unique representation
 
 **A classification for four generators and sharp extremal bounds** · Preprint for review · Version 1 · 15 December 2026

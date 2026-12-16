@@ -1,0 +1,46 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "binaries": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+    "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+    "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481"
+  },
+  "export_sha256": "6d332800ef6c999c886b14b0a535ec3130b115fc32550e9f48062d929fbbe9b6",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": 226,
+  "local_theorems": 3735,
+  "source_record": "research04 integrated replay, selected metadata only",
+  "receipt_sha256": "761ffaf258c8b7098ad4e0c54ba16be4252aa8a1d28e7b358647a2845c195398",
+  "targets_for_this_paper": [
+    "Lookup.solution",
+    "Upper.Sparse.rep_bounds",
+    "Upper.Sparse.terminal",
+    "Upper.Sparse.correction",
+    "Upper.Sparse.programmed_mod",
+    "Upper.Sparse.anchor",
+    "Upper.Sparse.filter",
+    "Upper.Compression.scalar_iff",
+    "Upper.Compression.pack",
+    "Upper.Compression.determinant",
+    "Upper.Compression.coprime",
+    "Upper.Compression.slack",
+    "Upper.Compression.fibres"
+  ],
+  "checked_artifact_digests": 255,
+  "included_sources": {
+    "lean/Lookup/Grid.lean": "43b7265ebe023584588bcac8dd849672b221f56a77f6a75918f6f4d81c8bc063",
+    "lean/Lookup/Periodic.lean": "1d532b9b895d0e8a228cb75be52fbd320aae8a165638779a1c0640e8293a5495",
+    "lean/Lookup/Reciprocity.lean": "731521f9f2e018779fb8284289d5569d48105ec3db6745e12344411848ef6f5e",
+    "lean/Lookup/Statement.lean": "7f7de00e3a491c99cb8df9b48dd6ade5f0adc1ef6974f7d651543dbad24086e1",
+    "lean/Lookup/Thresholds.lean": "59e3a07cfc8434c1301de46a9624ca76c8a775a0c41d7b9cb0b059481b734601",
+    "lean/Upper/Compression.lean": "f657c5afc1b9d6a30e5ac8e86aad17c3385f6b8310bba2c83ec7634c7e44dfb3",
+    "lean/Upper/Sparse.lean": "775a330b7afc172a22db3a622088ea7e2fdcea848ab86b78c7bdf88f4e5ec4dd"
+  }
+}
