@@ -1,0 +1,29 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Ridge.Statement
+Checking Extra.CliqueCount
+Checking Extra.CliqueFacet
+'LatticeClique.tangents_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.tangent_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.splitEquiv' depends on axioms: [propext, Quot.sound]
+'LatticeClique.compatible_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.fillEquiv' depends on axioms: [propext, Quot.sound]
+'LatticeClique.card_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.card_fill_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.fillModulus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.pow_lt_card_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.boxEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.inBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.blockEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.integerBlockFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeClique.pairConstraints_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ridge.Difference
+Checking Guards.Statement
+Checking Extra.CliqueLower
+Checking Guards.Geometry
+Checking Guards.Width
+Checking Guards.Fibres
+Checking Guards.Recovery
+Checking Audit
+'Guards.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel replay passed.

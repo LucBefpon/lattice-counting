@@ -1,0 +1,37 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "binaries": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+    "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+    "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481"
+  },
+  "export_sha256": "6d332800ef6c999c886b14b0a535ec3130b115fc32550e9f48062d929fbbe9b6",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": 226,
+  "local_theorems": 3735,
+  "source_record": "research04 integrated replay, selected metadata only",
+  "receipt_sha256": "761ffaf258c8b7098ad4e0c54ba16be4252aa8a1d28e7b358647a2845c195398",
+  "targets_for_this_paper": [
+    "Guards.solution"
+  ],
+  "checked_artifact_digests": 255,
+  "included_sources": {
+    "lean/Extra/CliqueCount.lean": "043261a5afb56a6a363259170e021b2de9b789cb6cd45d23ce0c5ed7c50df1d1",
+    "lean/Extra/CliqueFacet.lean": "351664211c8d9e8b4fe2487ec16ca147c0f4e4a38ad83695238742806b8734ce",
+    "lean/Extra/CliqueLower.lean": "9d750a87a5dd7578f3fa46dd30a799e6fd1eb97d2db742a9607d0a9bd1fd1ac1",
+    "lean/Guards/Fibres.lean": "c4214b38cf64452f98699044fd1afbea76a0eeebfaf296fb164290d9cdb236cc",
+    "lean/Guards/Geometry.lean": "4316a8ff2247172fdd19ec7286f0953375821f61d1c807e9af1c2270f042bea9",
+    "lean/Guards/Recovery.lean": "bb4c30b6b51292f91210a489813cbe53a1d59f77cdf6d686e27a492f76f5ead6",
+    "lean/Guards/Statement.lean": "f10fac0a17f548063bcfbaff464cdbed27feb967cca85869afa9fb00a8f45f0e",
+    "lean/Guards/Width.lean": "817ed63c7e42e6c66260dcdc39566dfdeecad2b2eeb045cc69c19d37fbce4d43",
+    "lean/Ridge/Difference.lean": "9ae7bedb2c510e20e20564e5eeb3cb845c7605548f46292107562a60332068a8",
+    "lean/Ridge/Statement.lean": "16bbef0988213f1612bd549bb9e2f5a26cc1b2899bf440d7261e4130d6c86d20"
+  }
+}

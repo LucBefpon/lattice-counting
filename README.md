@@ -1,5 +1,17 @@
 # Lattice counting
 
+## From k-cliques to lattice counts and volumes of integral polytopes in dimension 2k
+
+Preprint for review · Version 1 · Manuscript dated 15 December 2026
+
+[Read the paper](guards/paper/guards.pdf) · [Proofs and tests](guards/) · [Verification scope](guards/VERIFICATION_SCOPE.md) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/guards-v1)
+
+A $k$-clique is a set of $k$ vertices with an edge between every pair. The paper shows how to recover the number of these sets from one exact count of integer points in a polytope of dimension $2k$. The construction works even with unary input and at most four variables per inequality. The paper also gives reductions for exact volume.
+
+The ten Lean modules verify the finite-difference identity for lattice counts in Theorem 3.1, equation (3.3). The single-query construction, integrality, volume identities and complexity bounds rely on written proofs. The [standalone Lean replay](guards/evidence/standalone-lean.log) passed.
+
+The [release ZIP](https://github.com/LucBefpon/lattice-counting/releases/download/guards-v1/guards-v1.zip) matches the integral-polytope package inside the private archive `Publication-17.zip` covered by [checkpoint 17](https://github.com/LucBefpon/elliptic-logarithms-lean/releases/tag/checkpoint-17). Use the [release checksums](https://github.com/LucBefpon/lattice-counting/releases/download/guards-v1/SHA256SUMS) to verify the PDF and ZIP directly.
+
 ## Counting with one positive equation
 
 **From k-cliques to 3k + 1 almost equal, pairwise coprime weights** · Preprint for review · Version 1 · Manuscript dated 15 December 2026

@@ -1,0 +1,1228 @@
+\documentclass[11pt]{article}
+\input{common}
+
+\title{From $k$-cliques to lattice counts and volumes\\
+       of integral polytopes in dimension $2k$}
+\hypersetup{pdftitle={From k-cliques to lattice counts and volumes of integral polytopes in dimension 2k}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\hw}{\#\mathrm{W}[1]}
+\newcommand{\fpt}{\mathrm{FPT}}
+\newcommand{\eh}{\mathrm E}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce counting the $k$-cliques of a graph to exact problems on
+full-dimensional integral polytopes in dimension $2k$. A single lattice
+count suffices for a packing system with unary data and at most four
+variables per row. For volume, $k+1$ unary queries or one binary query
+suffice, both for such packing systems and for lists of integral vertices
+with at most four nonzero coordinates each. The two representations use
+different constructions. In the inequality description, moving the
+endpoints of isolated intervals changes their lattice widths and their
+areas by prescribed amounts. In the vertex description, we move points
+in $k$ coordinate planes so that the leading volume coefficient counts
+cliques up to a known factor. Both constructions transfer to every nonconstant coefficient
+of the Ehrhart numerator, and two additional dimensions suffice for every
+nonconstant coefficient of the Ehrhart polynomial. We identify the
+finite-difference identity for lattice counts proved in Lean and separate
+it from the geometric and computational arguments.
+\end{abstract}
+
+\section{Introduction and results}
+
+At the December 2009 Dagstuhl seminar on parameterized complexity and
+approximation, Michael Fellows presented a question attributed to Nadja
+Betzler (printed as Nadia Betzler in \cite[p.~5]{Dagstuhl}). Given a bounded system of linear inequalities,
+can one count its integer solutions, or approximate their number, in
+fixed-parameter time with the number of variables as parameter?
+The number of inequalities is unrestricted. Barvinok's polynomial-time
+theorem in every fixed dimension \cite{BarvinokCount} allows the degree
+of the polynomial to depend on the dimension. Betzler's question asks
+for an absolute degree.
+
+This paper concerns the exact problem. Its starting point is a geometric
+difficulty with transferring clique reductions from optimization to
+counting. Two real coordinates per position suffice to place many
+distinguishable labels on a convex boundary. Pair inequalities can then
+exclude incompatible choices. An objective can force all positions to
+select boundary labels. An ordinary count includes every feasible point
+away from these labels as well. Volume presents a further difficulty,
+since even the entirety of a proper face contributes zero ambient volume.
+
+We use two ways of isolating the desired contribution. In a system of
+inequalities, a controlled perturbation changes the length of an interval
+above each label. Its rate of change is independent of the label.
+The highest difference of the counts sees only configurations in which
+all positions contribute a changing interval. In a convex hull we move
+the labels themselves. The incidence structure stays fixed, and the
+only simplices contributing to the top degree are indexed by cliques
+and their neighboring boundary points. A separate arithmetic construction
+combines all the information needed for a lattice count into one small
+inequality system.
+
+\subsection{Models and reductions}
+
+For a simple undirected graph $G$ on $[n]=\{1,\ldots,n\}$ given explicitly,
+write $c_k(G)$, or $c_k$, for the number of its $k$-element cliques.
+We work with $2\le k\le n$. The cases $k=0,1$ and $k>n$ can be
+resolved before generating any query, even when $k$ is encoded in binary.
+At positions $a<a'$ a pair of labels $(i,i')$ is \emph{allowed} if
+$i<i'$ and $\{i,i'\}\in E(G)$. All other pairs are forbidden.
+A tuple with only allowed pairs is the unique increasing ordering of
+a clique. In particular no division by $k!$ is needed to remove
+permutations.
+
+A polytope is \emph{integral} if every vertex belongs to the ambient
+integer lattice. An H-description in this paper is a packing system
+\[
+                         x\ge 0,\qquad Ax\le b,\qquad A,b\ge 0 .
+\]
+A V-description is the list of vertices of a convex hull. Support
+means the number of nonzero variable coefficients of a row, or nonzero
+coordinates of a vertex, respectively. All entries of the submitted
+descriptions are integers. In a unary query their magnitudes are
+polynomial in $n,k$. In a binary query their bit lengths are polynomial
+in $n,k$. Every exponent in these resource bounds is absolute.
+We may include explicit coordinate bounds in every H-description.
+
+For an integral $d$-polytope $P$ of full dimension write
+\begin{equation}\label{eq:ehrhart}
+ \eh_P(m)=|mP\cap\Z^d|=\sum_{i=0}^d e_i(P)m^i,\qquad
+ \sum_{m\ge0}\eh_P(m)x^m=\frac{\sum_{j=0}^d h_j^*(P)x^j}{(1-x)^{d+1}} .
+\end{equation}
+Here $e_0(P)=h_0^*(P)=1$ and $e_d(P)=\vol_d(P)$ by Ehrhart theory
+\cite[Ch.~3]{BeckRobins}. We allow exact rational outputs, with signs
+for the ordinary coefficients. Ordinary and normalized volume are
+interchangeable by multiplication or division by $d!$.
+
+\begin{theorem}\label{thm:main}
+The number $c_k(G)$ can be recovered in deterministic polynomial time
+from the queries in Table~\ref{tab:main}. Each query specifies a bounded,
+full-dimensional integral polytope. Where an index is indicated the
+reduction works for any chosen index in that range.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Problem & Description & Dimension & Support & Unary calls\\
+\midrule
+Lattice count & Packing H & $2k$ & $4$ & $1$\\
+Lattice count & V & $2k$ & $4$ & $2k(k+1)$\\
+Volume & Packing H or V & $2k$ & $4$ & $k+1$\\
+$h_j^*$, $1\le j\le d$ & Packing H or V & $2k$ & $4$ & $2k(k+1)$\\
+$e_j$, $1\le j\le d$ & Packing H or V & $2k+2$ & $5$ & $2k(k+1)$\\
+\bottomrule
+\end{tabular}
+\caption{Sufficient resources. The index range uses the dimension $d$
+of the queried polytope. One binary call suffices in every row. The
+V-description of a query need not accompany its H-description, or
+conversely.}\label{tab:main}
+\end{table}
+
+All transformations here are nonadaptive. In the single-call cases we
+obtain \emph{metric reductions}, since the original input and the returned
+value determine the answer by polynomial-time postprocessing. Multiple calls
+give parameterized counting Turing reductions. The parameter of a query
+is its ambient dimension. Thus Theorem~\ref{thm:main} gives
+$\hw$-hardness under the counting convention of
+\cite[\S3.2]{CDFGL}, based on \cite{FlumGrohe}. For a rational-valued
+target this means hardness of computing the specified exact value.
+Membership of such values in a class of natural-valued functions is
+a separate matter.
+
+The reductions are unconditional. An exact algorithm of time
+$f(d)L^{O(1)}$ in total input length $L$ for any row of the table would
+give such an algorithm for counting cliques and in particular imply
+$\fpt=\mathrm W[1]$. Similarly $f(d)L^{o(d)}$ would give
+$g(k)n^{o(k)}$ for counting cliques. These implications distinguish the
+reduction from any hypothesis excluding the resulting clique algorithm.
+All our count queries have positive answers even on graphs with no
+$k$-clique. They use exact arithmetic and give no hardness statement for
+ordinary relative approximation. In particular the exact and approximate
+alternatives in the Dagstuhl question have to be considered separately.
+
+\begin{proposition}\label{prop:membership}
+For unary H-systems with an explicit unary box and support at most four,
+lattice counting belongs to $\hw$ under the parsimonious membership
+convention of \cite{CDFGL}. Together with the first row of
+Table~\ref{tab:main}, this gives completeness even on the integral
+packing subclass.
+\end{proposition}
+\begin{proof}
+Use one color for each distinct row support and add every singleton
+support. Include the empty support if a constant row occurs. A color
+contains the assignments on that support satisfying all rows with exactly
+that support, within the box. Distinct colors are joined when the
+assignments agree on their overlap. The number of colors is at most
+$1+\sum_{i=1}^4\binom di$. Each color can be enumerated in polynomial
+time. A clique of size the number of colors selects one vertex in each
+color, so it gives exactly one global solution, and every solution gives
+one such clique. The zero-dimensional case is immediate.
+\end{proof}
+
+\subsection{Prior work}
+
+The hardness direction for Betzler's problem was conjectured informally
+in 2014 \cite{CST}. Two geometric precedents deserve particular mention.
+Knauer, K\"onig and Werner \cite[\S2]{KKW} encode Clique by planar
+choices and pair exclusions in $2k$ real coordinates for norm
+maximization. Herrmann \cite[\S2, Lemma~1]{Herrmann} encodes Independent
+Set in $2k$ integer coordinates with a quadratic objective. His tangent
+pair tests are particularly close to the starting inequalities here.
+The intervals, integrality arguments and extraction of the unrestricted
+counts and volumes below address different requirements from identifying
+an optimum.
+
+Dyer and Frieze \cite{DF} established classical hardness for volume.
+Dyer, Gritzmann and Hufnagel \cite[\S4.1, Theorem~12]{DGH} explicitly
+used interpolation of the count on integer dilates to recover volume,
+including for integral H- and V-polytopes. We use that observation for
+the second row of the table. The classical hardness classifications on
+their own do not control the dimension in terms of a source parameter.
+
+Barvinok \cite{BarvinokEhrhart} reduced computation of a fixed number of
+highest Ehrhart coefficients to face volumes, with a polynomial bound
+for integral simplices. Baldoni et al.\ \cite[Theorem~37]{Baldoni}
+developed algorithms for highest weighted coefficients of simple
+polytopes with vertex data. Our V-inputs have no simplicity promise.
+The Eulerian factors in the behavior of $h^*$ under dilation are
+classical \cite[\S3]{BS}. We give the reductions explicitly to record
+their dimension, sparsity, and bit costs. We make no assertion that a
+search of the literature exhausts all earlier formulations.
+
+\section{Integral blocks with isolated labels}\label{sec:blocks}
+
+Let $r=2n+1$. Choose integers $L\ge3$, $M\ge2rL$, and $U\ge rM+3$.
+A shift $b$ may vary in the real interval $[0,L-2]$. In a block with
+coordinates $(X,Y)$ put
+\begin{equation}\label{eq:block}
+ 0\le X\le M,\quad 0\le Y\le U,\qquad
+ s_j=Y-jX+Lj^2,\qquad
+ s_j\ge
+ \begin{cases}
+     0 & j\text{ even},\\
+     b & j\text{ odd},
+ \end{cases}
+ \qquad 1\le j\le r .
+\end{equation}
+The even index $2i$ represents label $i$. The odd rows on its two
+sides will control its available interval. For $k$ blocks impose
+\begin{equation}\label{eq:pair}
+           s_{a,2i}+s_{a',2i'}\ge2
+ \qquad (a<a',\ (i,i')\text{ forbidden}).
+\end{equation}
+The first subscript specifies the block. We allow distinct block
+parameters and, later, multiple even indices with the same label.
+In that case impose \eqref{eq:pair} on every forbidden pair of indices
+according to their labels.
+
+In a description to be submitted to the oracle, replace $Y$ by $U-Y$
+in each block. The resulting rows are packing rows. For example the pair
+coefficients are $2i,1,2i',1$. Reflection in a fixed integral upper bound
+preserves volume and, after scaling the translation as well, the lattice
+counts at every integer dilation. We work in the original coordinates
+for the proofs.
+
+\begin{lemma}[Local coordinates]\label{lem:interval}
+Fix an even index $j$. In the part of \eqref{eq:block} where
+$0\le h=s_j\le2$, write $v=X-2Lj$. At a given $h$ the entire interval
+is
+\begin{equation}\label{eq:width}
+                         |v|\le L+h-b.
+\end{equation}
+Every other even slack exceeds two. The coordinate change to $(v,h)$
+has determinant one and preserves the integer lattice.
+\end{lemma}
+\begin{proof}
+The identity
+\begin{equation}\label{eq:shift}
+                      s_{j+u}=h-uv+Lu^2
+\end{equation}
+gives \eqref{eq:width} for $u=\pm1$. If $|u|\ge2$, the same bound
+implies
+\[
+ s_{j+u}\ge (|u|-1)(L|u|-h)+|u|b
+             \ge 2L-h+2b>2.
+\]
+This also exceeds $b$. The leftmost possible $X$ is at least $3L-2$,
+and the rightmost is at most $(2r-1)L+2\le M$. Further,
+\[
+ Y=Lj^2+jv+h\ge j\big(L(j-1)-2\big)\ge0,\qquad Y\le rM+2 .
+\]
+Thus all remaining bounds hold. The inverse map has integer linear
+part of determinant one and integral translation.
+\end{proof}
+
+Call the closed region with every even slack at least two \emph{high}.
+A high block passes every pair test against a feasible block. Set
+$\delta_0=0$, $\delta_j=b$ for odd $j$ and $\delta_j=2$ for positive
+even $j$. Its lower boundary is
+\begin{equation}\label{eq:floor}
+ f_b(X)=\max_{0\le j\le r}(jX-Lj^2+\delta_j)
+       =\sum_{j=1}^r (X-w_j)_+,\qquad
+ w_j=(2j-1)L+\delta_{j-1}-\delta_j ,
+\end{equation}
+where $u_+=\max(u,0)$. Indeed, the consecutive line differences are
+$X-w_j$. The $w_j$ increase strictly from $w_1=L-b>0$ to a number
+less than $M$, since all $\delta_j$ lie in $[0,L)$. Summing the positive
+differences gives the maximum. For integral $b$, summing over the integer
+abscissae yields the number of high points
+\begin{equation}\label{eq:high}
+             F(b)=(M+1)(U+1)-\sum_{j=1}^r\binom{M-w_j+1}{2}.
+\end{equation}
+The high polygon is generated by its upper corners, the lower endpoints
+and the consecutive intersections in \eqref{eq:floor}. All these points
+are affine functions of $b$ with integral coefficients.
+
+\begin{lemma}[Integral heights]\label{lem:height}
+Let a set of coordinates $h_a$ have integer lower and upper bounds in
+$[0,2]$ and constraints $h_a+h_{a'}\ge2$ for some pairs. Every vertex
+has integral coordinates.
+\end{lemma}
+\begin{proof}
+Draw the graph of tight pair equalities at a vertex. In a component
+meeting a tight coordinate bound the values propagate integrally by
+$h_{a'}=2-h_a$. An odd cycle forces every value in its component to be
+one. In a bipartite component without a tight bound, perturb by opposite
+signs on the two shores. Both small directions are feasible, since
+the remaining inequalities have positive slack. This contradicts
+extremality and also excludes an isolated unpinned vertex.
+\end{proof}
+
+\begin{lemma}[Generation by endpoints]\label{lem:pieces}
+With the shifts fixed, the system \eqref{eq:block}--\eqref{eq:pair} is
+generated by a finite list of points whose coordinates are affine in
+the shifts with integral coefficients. The list can be chosen uniformly
+over the allowed shifts. In particular integral shifts give an integral
+polytope.
+\end{lemma}
+\begin{proof}
+Use closed pieces, taking each block to be high or to have a specified
+even slack in $[0,2]$. Overlaps at height two do not affect generation
+by convex hull. In the latter blocks, called active, the only surviving
+pair tests are $h_a+h_{a'}\ge2$ at the specified indices for forbidden
+pairs. All other tests follow from Lemma~\ref{lem:interval}.
+High blocks are independent. The set of active heights is independent
+of the shifts, and Lemma~\ref{lem:height} applies.
+
+At fixed heights each $v_a$ ranges independently in \eqref{eq:width}.
+Every point in the product of intervals is a convex combination of its
+corners. Each corner is affine in the heights and shifts. Consequently
+each such point above a convex combination of height vertices is a convex
+combination of the corresponding endpoint choices above those vertices.
+Use \eqref{eq:floor} for the high blocks and transform back by the
+integral affine maps of Lemma~\ref{lem:interval}. The list for the whole
+system is the union over pieces. The system itself is convex, so its
+convex hull is unchanged.
+\end{proof}
+
+We will also use the endpoint argument with an extra split of each
+active height interval at one. All bounds in Lemma~\ref{lem:height}
+are still integral. None of the generating lists in this section has
+to be computed by a reduction.
+
+\section{A perturbation for counts and volume}\label{sec:perturb}
+
+Take $L=k+3$, $M=2rL$, $U=rM+3$ and $b=0$ in every block. For a
+parameter $0\le z\le k$ add, at each even index $j$, the two inequalities
+\begin{equation}\label{eq:tilt}
+                 |X-2Lj|\le L+s_j+z(s_j-1).
+\end{equation}
+Here $z$ is part of the description, not a coordinate. Write $P_z$ for
+the resulting polytope. The two odd neighbors always give
+$|X-2Lj|\le L+s_j$, so \eqref{eq:tilt} acts only when $s_j<1$.
+At $0\le h\le1$ its radius is $L+h+z(h-1)\ge L-k>0$.
+
+After reflection the coefficients on $(X,U-Y)$ in \eqref{eq:tilt} are
+$j(1+z)\pm1$ and $1+z$, which are positive. All right sides are
+nonnegative since the reflected origin is feasible. Taking $0<X<M$
+and $Y$ sufficiently close to but below $U$ gives a strict interior
+point in each block, including all pair inequalities. Splitting the
+active heights at one in Lemma~\ref{lem:pieces} gives a generating list
+affine in $z$ with integral coefficients. Indeed, the relevant endpoint
+at each height vertex is either the old endpoint or the one in
+\eqref{eq:tilt}, and the heights at those vertices are integers.
+Thus $P_z$ is integral for integer $z$, and $B P_{1/B}$ is integral
+for each positive integer $B$.
+
+\begin{theorem}\label{thm:widths}
+The function $V(z)=\vol_{2k}(P_z)$ is a polynomial of degree at most $k$
+on $[0,k]$ and
+\begin{equation}\label{eq:voltop}
+                           [z^k]V(z)=(-1)^k c_k.
+\end{equation}
+For every positive integer $m$, the lattice counts at $z=0,\ldots,k$
+satisfy
+\begin{equation}\label{eq:counttop}
+          \sum_{z=0}^k(-1)^{k-z}\binom{k}{z}\eh_{P_z}(m)
+                      = k!\big(-m(m+1)\big)^k c_k .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For volume call a block low if it has an even slack in $[0,1)$.
+Partition by the low positions and their unique labels. In these
+positions retain the height $h$ and integrate out $v$. Every pair test
+involving a low block is either automatic or depends on that block
+only through its label and height, by Lemma~\ref{lem:interval}.
+For the remaining blocks every even slack is at least one, so their
+domain is independent of $z$. The low heights range in $[0,1)$
+subject to tests independent of $z$. This leaves precisely one factor
+\[
+                         2\big(L+h+z(h-1)\big)
+\]
+per low position. Boundedness and the determinant-one change of coordinates
+justify integration over these half-open pieces. A piece has degree at
+most its number of low positions.
+
+When every position is low, any forbidden pair violates
+\eqref{eq:pair}. Conversely every increasing clique permits the full
+product of low intervals. Only these pieces can reach degree $k$.
+Taking the coefficient gives
+\[
+           c_k\left(\int_0^1 2(h-1)\,dh\right)^k=(-1)^k c_k.
+\]
+
+For the lattice calculation at dilation $m$ use the scaled slack
+$h=Y-jX+mLj^2$ and offset $v=X-2mLj$. The low heights are
+$0,\ldots,m-1$. At such a height the integer interval has size
+\[
+                     2\big(mL+h+z(h-m)\big)+1 .
+\]
+All endpoints are integral at the sampled $z$. Once again the remaining
+choices are independent of $z$. Thus the samples agree with a polynomial
+of degree at most $k$, with coefficient of $z^k$ equal to
+\[
+              c_k\left(\sum_{h=0}^{m-1}2(h-m)\right)^k
+                      =c_k\big(-m(m+1)\big)^k.
+\]
+A forward difference reduces polynomial degree by one and multiplies
+the leading term by its old degree. The $k$-th forward difference at
+zero gives \eqref{eq:counttop}.
+\end{proof}
+
+At $m=1$ this already uses just $k+1$ unary lattice queries. Since both
+sides of \eqref{eq:counttop} are polynomials in $m$ agreeing at all
+positive integers, taking a coefficient of $m^j$ for $k\le j\le2k$
+gives the same reduction using the ordinary Ehrhart coefficient $e_j$
+in dimension $2k$, with multiplier $k!(-1)^k\binom{k}{j-k}$.
+The volume reduction from \eqref{eq:voltop} also uses $k+1$ unary
+queries. There are $O(kn+k^2 n^2)$ rows and all entries at these
+samples have polynomial magnitude.
+
+\begin{corollary}\label{cor:hbinary}
+One binary volume query on an integral packing polytope in dimension
+$d=2k$ with support at most four suffices.
+\end{corollary}
+\begin{proof}
+Let $D=k!d!$. For $j=0,\ldots,k$ the number $d!V(j)$ is an integer,
+as follows by triangulating with lattice vertices. The denominator at
+node $j$ in Lagrange interpolation at these integers is
+$(-1)^{k-j}j!(k-j)!$. Thus $DV(z)$ has integer coefficients. Set
+$B=Dn^k+1$ and query the dilation by $B$ of the reflected $P_{1/B}$.
+If its ordinary volume is $V_*$, then
+\[
+             D V_*/B^k=D B^k V(1/B)
+                     \equiv D(-1)^k c_k \pmod B .
+\]
+The left side is an integer. Apply the sign before taking the least
+nonnegative residue, then divide by $D$. There is no modular division
+by $D$. The dilation and clearing of the remaining row denominators use
+polynomially many bits, since $\log B=O(k\log n)$.
+\end{proof}
+
+\section{A single unary lattice count}\label{sec:unary}
+
+We now avoid both multiple queries and large binary data in the H-count
+reduction. The last block will supply integer slices encoding a prime
+and a graph label. Each of the other $k-1$ blocks will make unwanted
+slices vanish modulo one of the primes. There are no additional
+coordinates.
+
+\begin{theorem}\label{thm:unary}
+A single ordinary lattice count on a full-dimensional integral packing
+polytope in $2k$ coordinates with unary data and at most four variables
+per row recovers $c_k$ by a polynomial-time metric reduction.
+\end{theorem}
+
+\subsection{Two slices for the last label}
+
+Index $k-1$ distinct odd primes $q_a>n^2$ by the positions $1\le a<k$.
+Put $Q=\max_a q_a$. Polynomial-size primes suffice. Indeed, if $\pi(x)$
+counts primes at most $x$, then
+\[
+         2^N\le\binom{2N}{N}\le (2N)^{\pi(2N)} .
+\]
+The left inequality follows by taking the product of $(N+j)/j$ for
+$j=1,\ldots,N$. For the right inequality, each power of a prime contributes
+at most one to the valuation in the binomial coefficient, by the factorial
+valuation formula. Each prime therefore contributes a factor at most
+$2N$. Taking $N=(n^2+k+1)^3$ gives more than $n^2+k-1$ primes up to
+$2N$, so a scan with trial division suffices.
+
+The final block has coordinates $(z,Y')$ and parameters
+\[
+   L'=Q,\qquad r'=2n(k-1)+1,\qquad M'=2r'L',\qquad U'=r'M'+3,
+   \qquad b'=0 .
+\]
+Use \eqref{eq:block} with these parameters. Its even indices correspond
+bijectively to $(t,i)\in[n]\times[k-1]$. In \eqref{eq:pair} use graph
+label $t$ for this index, irrespective of $i$. If the index is $j$,
+let $C=2L'j$ and designate slices
+\begin{equation}\label{eq:slices}
+                    z_-=C+L'+1,\qquad z_+=z_--q_i .
+\end{equation}
+Assign both slices to prime $q_i$ with signs $-1,+1$ respectively.
+Since $C<z_+\le C+L'<z_-<M'$ and consecutive centers are $4L'$ apart,
+all designated slices are distinct.
+
+At $z_+$ the last block has a single point at each of heights zero
+and one for this label. At $z_-$ it has one point at height one and
+none at zero. This follows from Lemma~\ref{lem:interval}. Any index
+of integer height below two requires its abscissa to be within $L'+1$
+of its own center. These bands are disjoint. At both slices the
+high ordinates run from
+$jz-L'j^2+2$ through $U'$. Their numbers differ by $j q_i$ and hence
+agree modulo $q_i$.
+
+\subsection{Independent control of three multiplicities}
+
+For the other blocks keep $r=2n+1$ and put
+\begin{align*}
+ R&=Q^2, & L&=R(M'+2)^2, &
+ M&=(2r+6)L, & U&=(r+2)M+3,\\
+ D_1&=(2r+2)L, & D_2&=(2r+4)L, &
+ d_1&=Lr^2+D_1, & d_2&=d_1+D_2 .
+\end{align*}
+For block $a<k$ use three functions $b_a,c_{a,1},c_{a,2}$ of $z$.
+Choose each function independently at every integer $s\in[0,M']$
+in the band
+\begin{equation}\label{eq:band}
+                  R(s+1)^2+\{0,\ldots,R-1\}
+\end{equation}
+and interpolate linearly. The functions are strictly increasing and
+convex. The consecutive slopes increase by at least $2R-2(R-1)>0$.
+All values are in $[0,L-2]$, and two functions at the same $z$ differ
+by less than $R$.
+
+Use \eqref{eq:block} with shift $b_a(z)$, and add
+\begin{equation}\label{eq:tail}
+       Y_a\ge (r+1)X_a-d_1+c_{a,1}(z),\qquad
+       Y_a\ge (r+2)X_a-d_2+c_{a,2}(z).
+\end{equation}
+For every even index $j$ add also the two inclined rows
+\begin{equation}\label{eq:inclined}
+ |X_a-2Lj|\le L+h-b_a(z)+(q_a-1)(h-1),\qquad h=s_{a,j}.
+\end{equation}
+The pair constraints \eqref{eq:pair} still use the original even slacks.
+
+We record the three relevant multiplicities on an integer slice $s$.
+Suppress the block and argument in $b,c_1,c_2$. The new lines in
+\eqref{eq:tail} extend the high boundary in \eqref{eq:floor} by two
+successive slopes, with new breakpoints
+\begin{equation}\label{eq:T}
+                  T_1=D_1+b-c_1,\qquad T_2=D_2+c_1-c_2 .
+\end{equation}
+Indeed $|T_i-D_i|<R$, so
+$w_r<T_1<T_2<M$. All the active intervals from
+Lemma~\ref{lem:interval} have $X_a\le(2r-1)L+2<T_1$, where both
+lines lie below the final odd line. The cap $U$ is strictly above the
+entire lower boundary. The inclined rows are redundant for $h\ge1$
+by the two neighboring odd lines. Their radius at $h=0$ is positive
+since $L-b\ge R((M'+2)^2-(M'+1)^2)-(R-1)>Q$.
+
+Write $W_a=2L+3-2b$. The numbers of points at a specified label of
+height zero and one are respectively
+\begin{equation}\label{eq:two}
+                        W_a-2q_a,\qquad W_a.
+\end{equation}
+By \eqref{eq:high} and the two extra slopes, the number at which
+\emph{all} even slacks are at least two is
+\begin{equation}\label{eq:tailhigh}
+             F_a=F(b)-\binom{M-T_1+1}{2}-\binom{M-T_2+1}{2}.
+\end{equation}
+
+\begin{lemma}\label{lem:tune}
+At one integer slice and in one block, let $m$ be a prime $q_i$ or
+a product of two distinct primes on the list. The choices in
+\eqref{eq:band} can give any prescribed $W_a\bmod m$ and simultaneously
+$F_a\equiv0\bmod m$.
+\end{lemma}
+\begin{proof}
+Every residue modulo $m$ occurs in the band because $m\le R$.
+First prescribe $b$ by \eqref{eq:two} and oddness. In a field of odd
+prime order $q$, the set $S$ of values $x(x+1)/2$ has cardinality
+$(q+1)/2$ by completing the square. Thus $S$ intersects $v-S$ for
+every $v$, so the sum of two such values attains every residue.
+Apply this to $F(b)$ separately at each prime dividing $m$ and combine
+the two arguments by the Chinese remainder theorem. This gives residues
+for $M-T_1,M-T_2$ making \eqref{eq:tailhigh} vanish. Determine $c_1$
+and then $c_2$ in the band from \eqref{eq:T}. All residue searches
+can be exhaustive, since the moduli are polynomially bounded.
+\end{proof}
+
+\subsection{Cancellation and recovery}
+
+At each integer slice make the following choices using
+Lemma~\ref{lem:tune}. The equalities in the table are congruences
+in the indicated modulus.
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Slice & Block & Modulus & $W_a$ & $F_a$\\
+\midrule
+Unassigned & any $a<k$ & $q_a$ & $0$ & $0$\\
+Assigned to $i$ with sign $\epsilon$ & $a=i$ & $q_i$ & $\epsilon$ & $0$\\
+Assigned to $i$ with sign $\epsilon$ & $a\ne i$ & $q_aq_i$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $A$ denote the total count of the resulting system. We claim
+\begin{equation}\label{eq:crt}
+                A\equiv 2c_k\prod_{\substack{a<k\\a\ne i}}(-2q_a)
+                          \pmod{q_i}\qquad (1\le i<k).
+\end{equation}
+
+Fix $i$. On any one slice, classify each block as high or by a label
+and a height in $\{0,1\}$. For the last block use the full even index.
+Every pair comparison depends only on these classifications. All other
+coordinates can be counted by multiplying the corresponding
+multiplicities. At a slice unassigned to $i$ every multiplicity of
+block $i$ is zero modulo $q_i$, by \eqref{eq:two} and the table.
+At a slice assigned to $i$, each block $a<k$ other than $i$ can
+contribute only at height zero with weight $-2q_a$. Block $i$ can
+contribute at either height zero or height one, with weight $\epsilon$
+in each case.
+
+Now match the slices in \eqref{eq:slices} for each $(t,i)$. For any
+fixed tuple of first-block classifications, the contribution of the
+last height one cancels between the two slices. This cancellation
+includes the case of a pair of height-one labels that would pass a
+forbidden test. The high contributions cancel as well, because their
+multiplicities agree modulo $q_i$. Only the last height zero at $z_+$
+remains. With at most one of all $k$ heights equal to one and all others
+zero, every forbidden pair would fail. We are left with increasing
+cliques, each counted at exactly one last label for prime $q_i$, with
+two choices of the height at position $i$. This proves \eqref{eq:crt}.
+
+All multipliers in \eqref{eq:crt} are units modulo their respective
+primes. Since $\prod_{i<k}q_i>n^{2(k-1)}\ge n^k$, Chinese remaindering
+recovers $c_k$ exactly. For $k=2$ the product in \eqref{eq:crt} is empty
+and the same calculation gives $2c_k$ modulo $q_1$.
+
+\subsection{The real polytope and the cost of the query}
+
+Each convex function used in the system is the maximum of its extended
+segment lines. Replace every lower bound involving such a function
+by one row per segment. After reflecting each ordinate, the segment
+slope on $z$ is nonnegative. In particular the other two coefficients
+of an inclined row are $q_a j\pm1$ and $q_a$. The last abscissa $z$
+is an existing variable, and no first-block even slack in a pair row
+contains it. Thus the new rows have support at most three and the pair
+rows have support at most four. The reflected origin is feasible,
+so every right side is nonnegative. An interior value of $z$, interior
+abscissae in the first blocks and ordinates just below their upper
+bounds satisfy every inequality strictly. The system is full dimensional.
+
+Integral horizontal slices alone would not prove integrality. To verify
+it, restrict to a closed interval $s\le z\le s+1$ between consecutive
+integers. Use the pieces of Lemma~\ref{lem:pieces}, splitting all
+active heights at one. If the last block is high, its lower boundary
+is affine on this interval, since the breakpoints in \eqref{eq:floor}
+for that block are integers. In this case $z$ is independent of the
+active heights and $Y'$ has integral-affine endpoints on the interval.
+
+If the last block is active at index $j$, put $C=2L'j$ and write $h'$
+for its active height. Its allowed abscissae are exactly
+\[
+          [s,s+1]\cap[C-L'-h',C+L'+h'] .
+\]
+This interval is nonempty precisely when
+$h'\ge\max(s-C-L',C-L'-s-1)$. The extra bound is integral. Each
+clipped endpoint is affine on either unit interval of $h'$, since
+crossings with the integer endpoints in $z$ occur only at integer
+heights. Lemma~\ref{lem:height} applies to the resulting height system,
+and the endpoint argument gives integral generators for $(h,z)$.
+The last ordinate is $Y'=jz-L'j^2+h'$.
+
+In both cases the remaining high polygons have generators affine in
+$z$ with integral coefficients, including the two new breakpoints
+\eqref{eq:T}. The active endpoints in the first blocks are affine
+in their own height and $z$ by \eqref{eq:width} and
+\eqref{eq:inclined}. Taking convex combinations as in
+Lemma~\ref{lem:pieces} proves that every piece is generated by integral
+points. Their union is the given convex polytope. This proves its
+integrality.
+
+Every band, slope and intercept is integral and polynomially bounded
+in $n,k$. In particular an intercept arises from a knot value minus
+the product of a slope and a knot abscissa, each of polynomial magnitude.
+The number of segments per function is $M'$, also polynomial. Generating
+the pair rows with duplicated last labels and even writing every
+coefficient in unary costs polynomial time. The logarithm of the
+product of the closed box populations bounds the bit length of the
+answer up to one bit. These observations and \eqref{eq:crt} finish
+the proof of Theorem~\ref{thm:unary}.
+
+\section{A short list of lattice vertices}\label{sec:vertex}
+
+Taking the polar of an H-instance gives a short list of points, but
+the operation does not preserve volume. We instead design a motion
+of the points and use the polar to determine which points occur together
+on a facet. The relevant invariant is the highest coefficient of the
+volume during the motion.
+
+Put
+\[
+      r=2n+1,\quad C=r^2+1,\quad \rho=\frac1{20C},\quad
+      0<t\le\frac1{100},\quad d=2k .
+\]
+In a plane let
+\[
+  p_j=(j,j^2-C)\quad(j=-1,1,2,\ldots,r),\qquad p_*=(0,C).
+\]
+Use $k$ coordinate planes in $\R^{2k}$, with superscript $(a)$ denoting
+the embedding into plane $a$ with zeros elsewhere. In each plane include
+$p_*$, all the odd points (including $p_{-1}$), and the moving points
+\begin{equation}\label{eq:motion}
+                    p_i(t)=p_i-(0,t),\qquad i=2,4,\ldots,2n.
+\end{equation}
+The even indices $i$ stand for graph labels $i/2$. For each forbidden
+pair at $a<a'$ with even indices $i,j$, add the fixed point
+\begin{equation}\label{eq:vertexpair}
+                 \frac{p_i^{(a)}+p_j^{(a')}}{2-\rho}.
+\end{equation}
+Its numerator uses the unmoved points. Let $K_t$ be the convex hull of
+the displayed list. Each point has support at most four. The origin is
+interior because the triangles spanned by $p_{-1},p_1,p_*$ each contain
+an open neighborhood of zero in their plane, and the hull contains
+the product of these triangles scaled by $1/k$.
+
+\begin{theorem}\label{thm:v}
+Every listed point is a vertex of $K_t$. The normalized volume
+$V_{\rm v}(t)=d!\vol_d(K_t)$ is a polynomial of degree at most $k$
+on the indicated interval, with
+\begin{equation}\label{eq:vtop}
+                         [t^k] V_{\rm v}(t)=2^k c_k.
+\end{equation}
+\end{theorem}
+
+\subsection{The active intervals in the polar}
+
+Consider $K_t^\circ=\{w:\langle p,w\rangle\le1\text{ for every listed }p\}$.
+In one plane with dual coordinates $(x,y)$ write
+\[
+                       h_j=1-jx-(j^2-C)y .
+\]
+The top and odd rows give $Cy\le1$ and $h_j\ge0$ for odd $j$. The moving
+and forbidden-pair rows give
+\begin{equation}\label{eq:polarrows}
+                   h_i+ty\ge0,\qquad h_{a,i}+h_{a',j}\ge\rho.
+\end{equation}
+The rows at $-1,1$ imply $y\ge-1/(C-1)$. Every even slack is
+nonnegative. For $y\le0$ use the moving row. For $y>0$ the two
+neighbors imply $h_i\ge y$.
+
+Call a block active if an even slack satisfies $h_i\le\rho$.
+At a fixed such height $h=h_i$ the neighboring odd inequalities read
+\begin{equation}\label{eq:vguard}
+ \ell_i(h)=-\frac{1+(i-1)h}{C+i^2-i}\le y\le
+ u_i(h)=\frac{(i+1)h-1}{C+i^2+i}.
+\end{equation}
+Indeed $ix=1-h+(C-i^2)y$. These inequalities imply $y<0$ and
+$-y\ge19/(40C)>\rho$, since $(i+1)\rho\le1/20$ and $i^2+i<C$.
+Equivalently the neighbors give $|x+2iy|\le h-y$. For $|v|\ge2$
+we get
+\begin{equation}\label{eq:vfar}
+ h_{i+v}=h-v(x+2iy)-v^2y
+         \ge (|v|-1)(|v|(-y)-h)>\rho .
+\end{equation}
+This proves uniqueness of the active index and strictness of all
+remaining odd rows. In particular the bounds at $-1,1$ both hold,
+so all other moving rows are strict by $t/(C-1)<\rho$. The top row
+is also strict.
+
+The moving row at $i$ requires $y\ge-h/t$. Define
+\begin{equation}\label{eq:ab}
+   \alpha_i=\frac{t}{C+i^2+i+t(i+1)},\qquad
+   \beta_i=\frac{t}{C+i^2-i-t(i-1)} .
+\end{equation}
+The interval in \eqref{eq:vguard} has positive width before this last
+clipping, since already $\ell_i(0)<u_i(0)$ and the width increases.
+Comparing $-h/t$ with its two ends gives exactly
+\begin{equation}\label{eq:vinterval}
+   \alpha_i\le h\le\rho,\qquad
+               \max\{\ell_i(h),-h/t\}\le y\le u_i(h)
+\end{equation}
+for local feasibility in the active block. The interval is a singleton
+at $\alpha_i$. The lower endpoint is $-h/t$ up to $\beta_i$, and
+$\ell_i(h)$ thereafter. In particular all feasible even slacks are
+strictly positive. The following order holds throughout the motion.
+\begin{equation}\label{eq:order}
+          0<\alpha_i<\beta_i<\rho/2,\qquad
+          \beta_{i+2}<\alpha_i\quad(i+2\le2n).
+\end{equation}
+The denominator of $\beta_i$ exceeds $C$, and the denominator of
+$\beta_{i+2}$ exceeds that of $\alpha_i$ by $2(i+1)(1-t)$.
+
+A block whose even slacks all exceed $\rho$ satisfies every moving
+inequality strictly. A tight pair row must involve the active index
+on both sides, by positivity.
+
+\begin{lemma}\label{lem:expose}
+Each listed point of $K_t$ is exposed individually.
+\end{lemma}
+\begin{proof}
+It suffices to make exactly its polar row tight. Take all uninvolved
+blocks at zero. For $p_*$ use $(x,y)=(0,1/C)$. For an odd $p_j$
+use $(x,y)=(2j,-1)/(C+j^2)$. At every other index $i$ the slack is
+$(i-j)^2/(C+j^2)\ge1/(2C)$, large enough even for the moving rows.
+For $p_i(t)$ choose $\alpha_i<h<\beta_i$ and $y=-h/t$. Both
+neighboring rows are strict. For a forbidden-pair point choose
+$h=h'=\rho/2$ at its two indices, with both ordinates in the interiors
+of the intervals \eqref{eq:vguard}. The moving rows are strict by
+\eqref{eq:order}. Every other pair row is strict by
+\eqref{eq:vfar} and the choice of uninvolved coordinates.
+\end{proof}
+
+\subsection{Incidence throughout the motion}
+
+\begin{lemma}\label{lem:motion}
+The labeled face lattice of $K_t$ is independent of $t$ for
+$0<t\le1/100$.
+\end{lemma}
+\begin{proof}
+Take two parameter values. By \eqref{eq:order} there is an increasing
+piecewise affine bijection $\phi:[0,\rho]\to[0,\rho]$ carrying the old
+$\alpha_i,\beta_i$ to their new values, fixing $\rho/2$ and satisfying
+\[
+                         \phi(\rho-h)=\rho-\phi(h).
+\]
+Interpolate on the lower half and reflect. On the polar, keep every
+inactive block fixed. In an active block replace $h$ by $\phi(h)$,
+retain the fraction along the interval \eqref{eq:vinterval}, and
+reconstruct $x$. The singleton at the old $\alpha_i$ maps to the
+singleton at the new one.
+
+This procedure preserves exactly which moving and odd rows are tight.
+At $\beta_i$ the two lower bounds agree at both parameter values.
+The top row stays strict on active blocks. For a pair of active indices,
+$h+h'\ge\rho$ is a comparison of $h$ with $\rho-h'$, hence both its
+truth and its equality case are preserved. All other pair rows stay
+strict. The reverse procedure gives the inverse correspondence.
+Consequently the same sets of listed points occur as tight rows of the
+polar at the two parameters. Every nonempty proper face of $K_t$
+is obtained in this manner by normalizing a supporting functional
+to have maximum one, since the origin is interior. The sets and their
+inclusions determine the labeled face lattice.
+\end{proof}
+
+\subsection{The leading determinant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:v}]
+The vertex assertion is Lemma~\ref{lem:expose}. Triangulate the boundary
+facets by pulling in a fixed vertex order. Concretely, in each face take
+the first vertex and cone to the recursively triangulated facets missing
+that vertex. This construction uses only incidences and produces the
+same indexed simplices throughout the motion by Lemma~\ref{lem:motion}.
+Cone the boundary triangulation to the origin. The normalized volume
+is the sum of the absolute determinants of the resulting cones.
+For each full-dimensional cone the determinant is continuous and
+never zero, hence has constant sign on the parameter interval.
+
+A tight moving row implies $h_i\le t/(C-1)<\rho/2$. Thus each facet
+contains at most one moving point per block. Each coned determinant has
+degree at most $k$, since every moving point is affine in $t$.
+A term of degree $k$ requires a facet containing one moving point in
+every block. Their labels must form an increasing clique, since
+two such slacks cannot satisfy a forbidden-pair bound.
+
+Fix an increasing clique and require all its moving rows to be tight.
+The other even slacks exceed $\rho$, so all pair comparisons are strict.
+The local choices in each block form the segment
+$\alpha_i\le h\le\beta_i$, $y=-h/t$. They are independent across
+blocks. The vertices of this face of the polar are precisely the
+endpoint choices in every block. In particular they are vertices of
+the polar itself. Each has exactly two tight rows per block, the moving
+row and one neighboring guard. The corresponding determinants are
+\begin{align*}
+ \det\big(p_i(t),p_{i+1}\big)&= C+i^2+i+(i+1)t,\\
+ \det\big(p_{i-1},p_i(t)\big)&= C+i^2-i-(i-1)t .
+\end{align*}
+They are positive. Thus the $2k$ tight points are linearly independent,
+and the associated primal facet is a simplex. Conversely every facet
+with a moving point in all blocks arises this way, since a facet
+determines a unique polar vertex.
+
+For one endpoint choice the absolute determinant of the cone factors
+over the coordinate planes. Sum over the two choices in each plane
+before multiplying. The sum in plane $i$ is $2(C+i^2)+2t$, with
+linear coefficient independent of $i$. The contribution of this clique
+to degree $k$ is therefore $2^k$. All remaining cones have smaller
+degree. This proves \eqref{eq:vtop}.
+\end{proof}
+
+\begin{corollary}\label{cor:vquery}
+Exact volume on integral V-polytopes of dimension $2k$ and support at
+most four recovers $c_k$ with $k+1$ unary calls or one binary call.
+\end{corollary}
+\begin{proof}
+Put $H=40C-1$. The factor $1/(2-\rho)$ in \eqref{eq:vertexpair}
+is $20C/H$. At the $k+1$ parameters $t=j/(100(k+1))$,
+$1\le j\le k+1$, scale all points by $100(k+1)H$.
+All coordinates become integral. Divide each normalized volume by
+the $d$-th power of the scale and interpolate \eqref{eq:vtop}.
+
+For the binary case, every coefficient of $H^d V_{\rm v}(t)$ is
+integral by the determinant proof. If these coefficients are $v_j$,
+put $B=H^d2^k n^k+101$ and query $HB K_{1/B}$. The normalized answer
+is
+\[
+                    \sum_{j=0}^k v_j B^{d-j}.
+\]
+Divide by $B^{d-k}$, take the least nonnegative residue modulo $B$
+and divide by $H^d2^k$. There is no wraparound because $v_k<B$.
+
+There are at most $k(r+2)+\binom{k}{2}n^2$ vertices. At either scale
+$s$ each integer coordinate has magnitude at most $s(C+1)$. Hence
+the normalized volume is at most $d!(2s(C+1))^d$. In the binary case
+$\log B=O(k\log n)$. This bounds all descriptions and responses by
+polynomial bit lengths, and the unary scale gives polynomial
+magnitudes. The determinant and face calculations serve only to prove
+the identities. The reduction never performs a triangulation.
+\end{proof}
+
+\section{Individual coefficients and single-call transfers}\label{sec:coeff}
+
+We give the transfer from volume separately, since it works for any
+family of integral polytopes with a sufficiently short description.
+Let $P\subseteq[-N,N]^d$ be integral and full dimensional, with $N\ge1$
+an integer and $d\ge1$. Write $e_j=e_j(P)$ as in \eqref{eq:ehrhart}.
+The volume is recoverable from $\eh_P(1),\ldots,\eh_P(d)$, since
+$\eh_P(0)=1$ is known \cite[\S4.1]{DGH}. Applying this to the $k+1$
+unary V-instances of Corollary~\ref{cor:vquery} gives the stated
+$2k(k+1)$ lattice queries. Only positive dilates are submitted, so all
+queries have full dimension.
+
+\subsection{Recovering volume from a top power of a dilation}
+
+\begin{lemma}\label{lem:digit}
+Suppose the exact response to a query depending on an integer $D\ge1$
+is
+\begin{equation}\label{eq:digit}
+                   T(D)=\sum_{j=0}^d e_j c_j D^j
+\end{equation}
+for known rational $c_j$ of polynomial bit length with $c_d\ne0$.
+Then $d$ responses at $D=1,\ldots,d$ determine $\vol_d(P)$.
+Alternatively one response suffices at a positive integer $D$ of
+bit length polynomial in $d$, $\log(2N)$ and the bit lengths of the
+$c_j$.
+\end{lemma}
+\begin{proof}
+The polynomial at $D=0$ has the known value $c_0$, since $e_0=1$.
+Interpolating with this extra value gives $e_dc_d$ in the first case.
+For the second,
+interpolate $\eh_P$ at the integers $0,\ldots,d$ to bound
+\[
+                  |e_j|\le A=(d+1)(d+1)!(2dN+1)^d .
+\]
+Indeed, the sum of the absolute coefficients of each Lagrange
+numerator is at most $\prod_{i=0}^d(1+i)$, the denominator has
+absolute value at least one, and the values are at most $(2dN+1)^d$.
+The denominators of the $e_j$ divide $d!$ by the same interpolation.
+Choose an integer
+\[
+                  D>1+2d!\,d A\,\frac{\max_{j\le d}|c_j|}{|c_d|}.
+\]
+The error in recovering the integer $d!e_d$ is bounded by
+\[
+       \left|\frac{d!T(D)}{c_dD^d}-d!e_d\right|
+              \le \frac{d!\,d A\max_j|c_j|}{D|c_d|}<\frac12 .
+\]
+Thus rational arithmetic and nearest-integer rounding give the answer.
+For example the floor of the displayed threshold plus one has the
+claimed bit length. These coefficient and denominator bounds also
+give polynomial bit cost for forming and decoding the values in
+\eqref{eq:digit}.
+\end{proof}
+
+For counting points of $DP$ all $c_j=1$. In particular this gives
+one binary V-count query by composition with Corollary~\ref{cor:vquery}.
+Dilation of an integral packing description multiplies the right sides
+by $D$, and dilation of a vertex list multiplies all points by $D$.
+Both operations preserve support.
+
+\subsection{Every nonconstant coefficient of the numerator}
+
+Fix $1\le q\le d$. The coefficient formula from \eqref{eq:ehrhart}
+gives
+\begin{equation}\label{eq:hstar}
+ h_q^*(DP)=\sum_{u=0}^q(-1)^{q-u}\binom{d+1}{q-u}\eh_P(Du).
+\end{equation}
+It has the form \eqref{eq:digit}, with
+$c_j=\sum_{u=0}^q(-1)^{q-u}\binom{d+1}{q-u}u^j$ and $0^0=1$.
+The leading multiplier $c_d$ is the coefficient of $x^q$ in
+\[
+                    A_d(x)=(1-x)^{d+1}\sum_{u\ge0}u^d x^u .
+\]
+The Eulerian polynomial here has positive coefficients at every
+position from one through $d$. Indeed $A_1=x$, and differentiation
+gives
+\[
+               A_{d+1}=x\big((1-x)A_d'+(d+1)A_d\big).
+\]
+The coefficient of $x^i$ on the right is $i[x^i]A_d+
+(d+2-i)[x^{i-1}]A_d$, proving the assertion by induction. This is
+the leading Eulerian term in the dilation formulas of \cite{BS}.
+Thus Lemma~\ref{lem:digit} applies for every $q$. This includes
+the count of interior lattice points at $q=d$ by Ehrhart--Macdonald
+reciprocity \cite[Ch.~4]{BeckRobins}.
+
+\subsection{Every nonconstant ordinary coefficient}
+
+To reach low degrees we use a prism and one lattice pyramid. For
+$a\in\{1,2\}$ let
+\[
+    R_{D,a}=\conv\left((DP\times[0,a]\times\{0\})
+                              \ \cup\ \{e_{d+2}^{\rm unit}\}\right),
+\]
+where $e_{d+2}^{\rm unit}$ is the last coordinate unit vector.
+The polytope has dimension $d+2$ and is integral. For a packing
+description $P=\{x\ge0:Ax\le b\}$ it has inequalities
+\[
+ x,w,y\ge0,\qquad y\le1,\qquad
+             Ax+Db\,y\le Db,\qquad w+ay\le a .
+\]
+At $y=1$ the only possible $x$ is zero by boundedness of $P$.
+For a V-description use both prism endpoints at each old vertex,
+with a final zero, and add the apex. All listed points are vertices,
+as the prism is the base face of the pyramid. In either presentation
+the maximum support increases by at most one.
+
+At height $m-u$ of $mR_{D,a}$ the slice is $u(DP\times[0,a])$,
+including the apex for $u=0$. Consequently
+\begin{equation}\label{eq:pyramid}
+                 \eh_{R_{D,a}}(m)=\sum_{u=0}^m(1+au)\eh_P(Du).
+\end{equation}
+For $1\le q\le d+2$ the coefficient of $m^q$ has the form
+\eqref{eq:digit}, with
+\begin{equation}\label{eq:lambda}
+            c_j(a)=[m^q]\sum_{u=0}^m (u^j+a u^{j+1}).
+\end{equation}
+
+\begin{lemma}\label{lem:powers}
+At least one of $c_d(1)$ and $c_d(2)$ is nonzero for each
+$1\le q\le d+2$.
+\end{lemma}
+\begin{proof}
+We include the relevant nonvanishing argument for sums of powers.
+With the formal series $B(t)=te^t/(e^t-1)$, summing $e^{ut}$ from
+$u=0$ to $m$ gives $1+B(t)(e^{mt}-1)/t$. Hence for $q\ge1$
+\[
+             [m^q]\sum_{u=0}^m u^j
+                    =\frac{j!}{q!}[t^{j+1-q}]B(t),
+\]
+interpreting a negative exponent coefficient as zero. All even
+coefficients of $B$ are nonzero. To verify this directly, write
+$Y(t)=B(t)-t/2=(t/2)(e^t+1)/(e^t-1)$.
+This even series has constant term one and satisfies
+$tY'=Y-Y^2+t^2/4$ by differentiation. If $b_i=[t^{2i}]Y$, then
+$b_1=1/12$ and, for $i\ge2$,
+\[
+                 (2i+1)b_i=-\sum_{j=1}^{i-1} b_j b_{i-j}.
+\]
+Induction gives sign $(-1)^{i-1}$ for every $i\ge1$.
+Choose $j=d$ or $d+1$ so that $j+1-q$ is nonnegative and even.
+The corresponding power sum has a nonzero coefficient. Thus
+$c_d(a)$ is a nonzero affine function of $a$ and cannot vanish at
+both values.
+\end{proof}
+
+The constants in \eqref{eq:lambda} can be computed by interpolation
+of integer sums at $m=0,\ldots,d+2$. Their bit lengths are polynomial
+in $d$ by the same Lagrange estimates as in Lemma~\ref{lem:digit}.
+Use a value of $a$ supplied by Lemma~\ref{lem:powers}, then apply
+Lemma~\ref{lem:digit}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:unary} gives the first row, with binary representation
+also possible. Theorem~\ref{thm:widths} and Corollaries~\ref{cor:hbinary}
+and~\ref{cor:vquery} give the volume row. The transfers in this section
+give the other three rows. On unary inputs the additional dilations used
+for the coefficients are bounded by $2k$, with the prism length at
+most two. On binary inputs Lemma~\ref{lem:digit} applies to the single
+volume instance itself, with the explicit coordinate bound from its
+construction. It therefore needs one call in total. All new queries
+retain polynomial bit length. Interpolating at polynomially many
+rational nodes of polynomial bit length takes polynomial time, for
+example by summing the explicit Lagrange terms. This includes the
+rescales needed before applying \eqref{eq:voltop} or \eqref{eq:vtop}.
+\end{proof}
+
+\section{Verification and limitations}\label{sec:formal}
+
+The companion Lean sources state the lattice identity in
+\texttt{Guards.Statement} and prove
+\[
+              \texttt{Guards.solution : Guards.statement}
+\]
+in \texttt{Guards.Recovery}. The formal statement uses the box and
+inequalities \eqref{eq:block}, \eqref{eq:pair} and \eqref{eq:tilt}
+before reflection, with $b=0$ and $L=k+3$. It identifies the iterated
+forward difference in \eqref{eq:counttop} with the factorial times the
+specified power and the count of unordered clique subsets. The explicit
+graph assumption in the reduction supplies a decidable symmetric
+relation as required in the formal theorem.
+
+The proof uses isolation of the low label in \texttt{Guards.Geometry},
+a bijection giving the full integer width in \texttt{Guards.Width},
+and a point partition in \texttt{Guards.Fibres}. The latter keeps the
+entire point in every block without a low label. Its factors are constant
+in $z$, so these blocks disappear in the highest difference.
+The final calculation uses the product-difference identity of
+\texttt{Ridge.Difference} and the ordered enumeration of cliques in
+\texttt{Extra.CliqueLower}. In the archived \texttt{research02}
+verification receipt (export SHA-256 \texttt{5ee50295...}) and the
+subsequent \texttt{research03} replay and continuation,
+\texttt{Guards.solution : Guards.statement} passed cold Lean~4.36.0
+fresh kernel replay, isolated literal statement audit, \texttt{nanoda},
+\texttt{lean4lean}, \texttt{leanchecker-paranoid}, and
+\texttt{leanchecker}, using only the three standard Lean axioms
+(\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+
+The Lean theorem is strictly about finite lattice counts in unreflected
+coordinates. Coordinate reflection into packing form, real vertex
+integrality (Lemma~\ref{lem:pieces} and Section~\ref{sec:perturb}),
+Proposition~\ref{prop:membership}, the single unary query of
+Section~\ref{sec:unary}, all statements about H- and V-polytope volumes
+(Theorem~\ref{thm:widths} \eqref{eq:voltop}, Corollary~\ref{cor:hbinary},
+Theorem~\ref{thm:v}, and Corollary~\ref{cor:vquery}), the Ehrhart
+coefficient transfers of Section~\ref{sec:coeff}, and all polynomial
+resource bounds are paper proofs. See \texttt{VERIFICATION\_SCOPE.md}
+for the complete verification boundary.
+
+A standalone exact-arithmetic Python script using only the standard
+library independently checks the geometric and arithmetic constructions.
+From the package root run
+\begin{verbatim}
+python3 -I -B checks/verify_guards.py
+\end{verbatim}
+It verifies single-block real vertex integrality at $z=0,1,2$ for
+$k=2,n=3$; checks the lattice-count forward-difference identity
+\eqref{eq:counttop} at dilations $m=1,2$ across graphs with
+$c_2\in\{0,1,2,3\}$; executes the full single-query unary slice
+construction of Theorem~\ref{thm:unary} for both $k=2,n=3$ ($q_1=11$)
+and $k=3,n=3$ (two primes $q_1=11,q_2=13$, exercising product-modulus
+CRT tuning), together with a negative control removing the inclined rows
+\eqref{eq:inclined}; computes 100\% exact rational 4D convex hulls of
+$K_t$ (Theorem~\ref{thm:v}) for $k=2$, $n\in\{2,3\}$ across all edge
+counts, confirming that every listed point is a vertex, that the labeled
+facet lattice is invariant across $t\in\{1,2,3\}/1000$
+(Lemma~\ref{lem:motion}), and that $[t^2](4!\vol_4(K_t))=4c_2$; and
+verifies the Eulerian $h_q^*$ multipliers and prism-pyramid nonvanishing
+coefficients (Lemma~\ref{lem:powers}). These finite checks are
+independent diagnostics and are not used in any proof.
+
+The dimension and support bounds in Table~\ref{tab:main} are sufficient
+bounds. The arguments leave open, for example, whether the same unary
+one-call conclusion as for H-counting holds for exact V-volume in
+dimension $2k$. They also leave separate the question of deterministic
+relative approximation for arbitrary dense descriptions with an
+absolute polynomial degree in inverse accuracy.
+
+\paragraph{Provenance and disclosure.}
+This preprint and its accompanying calculations were prepared with AI
+research assistance and have not undergone independent human peer review.
+Independent human refereeing and a specialist priority check in
+MathSciNet and zbMATH are recommended prior to journal submission.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Baldoni}
+V.~Baldoni, N.~Berline, J.~A.~De Loera, M.~K\"oppe and M.~Vergne.
+\href{https://doi.org/10.1007/s10208-011-9106-4}{Computation of the highest
+coefficients of weighted Ehrhart quasi-polynomials of rational
+polyhedra}. \emph{Foundations of Computational Mathematics}
+\textbf{12}(4) (2012), 435--469 (arXiv:1011.1602).
+
+\bibitem{BarvinokCount}
+A.~I.~Barvinok.
+\href{https://doi.org/10.1287/moor.19.4.769}{A polynomial time
+algorithm for counting integral points in polyhedra when the dimension
+is fixed}. \emph{Mathematics of Operations Research} \textbf{19}
+(1994), 769--779.
+
+\bibitem{BarvinokEhrhart}
+A.~I.~Barvinok.
+\href{https://doi.org/10.1007/BF02574364}{Computing the Ehrhart
+polynomial of a convex lattice polytope}.
+\emph{Discrete \& Computational Geometry} \textbf{12} (1994), 35--48.
+
+\bibitem{BeckRobins}
+M.~Beck and S.~Robins.
+\href{https://doi.org/10.1007/978-1-4939-2969-6}{\emph{Computing
+the Continuous Discretely}}. Second edition, Springer, 2015.
+
+\bibitem{BS}
+M.~Beck and A.~Stapledon.
+\href{https://arxiv.org/abs/0804.3639}{On the log-concavity of Hilbert
+series of Veronese subrings and Ehrhart series}.
+\emph{Mathematische Zeitschrift} \textbf{264} (2010), 195--207.
+
+\bibitem{CDFGL}
+R.~Curticapean, H.~Dell, F.~Fomin, L.~A.~Goldberg and J.~Lapinskas.
+\href{https://doi.org/10.1007/s00453-019-00606-4}{A fixed-parameter
+perspective on \#BIS}. \emph{Algorithmica} \textbf{81} (2019), 3844--3864.
+
+\bibitem{Dagstuhl}
+E.~D.~Demaine, M.~Hajiaghayi and D.~Marx.
+\href{https://doi.org/10.4230/DagSemProc.09511.3}{09511 Open problems
+-- parameterized complexity and approximation algorithms}.
+\emph{Dagstuhl Seminar Proceedings} \textbf{09511} (2010), 1--10.
+See the \href{https://erikdemaine.org/papers/DagstuhlFPT2009Open/paper.pdf\#page=5}{problem on p.~5}.
+
+\bibitem{DF}
+M.~E.~Dyer and A.~M.~Frieze.
+\href{https://doi.org/10.1137/0217060}{On the complexity of computing
+the volume of a polyhedron}. \emph{SIAM Journal on Computing}
+\textbf{17} (1988), 967--974.
+
+\bibitem{DGH}
+M.~Dyer, P.~Gritzmann and A.~Hufnagel.
+\href{https://doi.org/10.1137/S0097539794278384}{On the complexity
+of computing mixed volumes}. \emph{SIAM Journal on Computing}
+\textbf{27} (1998), 356--400.
+See \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Dyer/Dyer4.pdf\#page=37}{p.~392}.
+
+\bibitem{FlumGrohe}
+J.~Flum and M.~Grohe.
+\href{https://doi.org/10.1137/S0097539703427203}{The parameterized
+complexity of counting problems}. \emph{SIAM Journal on Computing}
+\textbf{33} (2004), 892--922.
+
+\bibitem{Herrmann}
+A.~Herrmann.
+\href{https://arxiv.org/abs/2608.17818}{Integer quadratic programming
+is W[1]-hard parameterized by the number of variables}.
+Preprint, arXiv:2608.17818, 2026.
+
+\bibitem{KKW}
+C.~Knauer, S.~K\"onig and D.~Werner.
+\href{https://arxiv.org/abs/1307.6414}{Fixed parameter complexity
+and approximability of norm maximization}.
+Preprint, arXiv:1307.6414, 2013.
+
+\bibitem{CST}
+NisaiVloot.
+Answer to
+\href{https://cstheory.stackexchange.com/questions/22280/the-number-of-integral-points-in-a-polytope}{The number of integral points in a polytope}.
+\emph{Theoretical Computer Science Stack Exchange}, 26 April 2014.
+\end{thebibliography}
+\end{document}

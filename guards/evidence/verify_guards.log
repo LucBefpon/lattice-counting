@@ -1,0 +1,13 @@
+=== 1. Sections 2-3: Real vertex integrality, Theorem 3.1 & Corollary 3.2 ===
+  [PASS] Single-block 2D real vertex integrality verified at z=0,1,2.
+  [PASS] Theorem 3.1 eq. (3.3) lattice forward differences verified at m=1 and m=2 for c_2=0,1,2,3.
+  [PASS] Theorem 3.1 eq. (3.2) exact 4D volume & Corollary 3.2 binary decoding verified for c_2=0,1,2,3.
+=== 2. Section 4: Theorem 4.1 single unary query (k=2 & k=3 two-prime CRT) ===
+  [PASS] Theorem 4.1 (k=2, n=3, q_1=11): exact across c_2=0,1,2,3 + negative control verified.
+  [PASS] Theorem 4.1 (k=3, n=3, two primes q_1=11, q_2=13): exact CRT recovery for P_3 & K_3 + negative control.
+=== 3. Section 5: Theorem 5.1 & Lemma 5.2 exact rational 4D V-polytope convex hull ===
+  [PASS] Computed 18 exact rational 4D convex hulls (n=2,3): all points vertices, invariant facet lattice, [t^2] V_v == 4 c_2.
+=== 4. Section 6: Eulerian h_q^* multipliers & Lemma 6.2 prism-pyramid nonvanishing ===
+  [PASS] Section 6: Eulerian h_q^* positivity (d=2..8) & Lemma 6.2 prism-pyramid nonvanishing (d=2..10) verified.
+
+ALL VERIFICATION CHECKS FOR guards.tex PASSED.
