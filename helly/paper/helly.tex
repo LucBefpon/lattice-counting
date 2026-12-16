@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \input{common}
-\date{16 December 2026}
+\date{Version 2 \enspace$\cdot$\enspace 16 December 2026}
 \title{Relative Helly bounds and shallow caps\\for the integer lattice}
 \hypersetup{pdftitle={Relative Helly bounds and shallow caps for the integer lattice}}
 \newcommand{\Z}{\mathbb Z}
@@ -25,11 +25,11 @@ integer points, $O_d(\eps^{-(d-1)/2})$ members suffice to leave at
 most $(1+\eps)N$ common integer points. Dually, from a set of
 generators of a polytope one can keep that many generators and
 retain a fraction $1-\eps$ of its lattice points. Both exponents
-are sharp, even for integral packing polytopes. Our proof samples a
-single affine congruence and applies the sharp discrete quantitative
-Helly theorem on its solution lattice. We obtain sharp bounds for
-the number of points in shallow caps, for the number of expensive
-deletions, and for the expected missing fraction of a random hull.
+are sharp, even for integral packing polytopes. Pafis established
+the shallow-point estimate and the independent sampling bounds.
+The latter also imply the inner existence bound. For the outer
+bound we apply the discrete quantitative Helly theorem on a
+random congruence lattice to control expensive deletions.
 For a fixed convex window,
 $\exp(O_d(\eps^{-(d-1)/2}))$ inner hulls suffice to approximate
 every convex trace to additive error $\eps$ times the window
@@ -90,6 +90,14 @@ with a closed halfspace. The halfspace depth of $x\in X$ is the
 least size of a cap containing $x$. The \emph{wet part} $W_X(t)$
 consists of the points of depth at most $t$.
 
+Pafis \cite[Lemma~5.3, equation~(5.2)]{pafisdepth} proved the
+following shallow-point estimate. For the uniform measure on $X$,
+his normalized depth is our depth divided by $N$. Taking his
+threshold to be $t/N$ gives the first assertion directly.
+The proof in Section~\ref{sec:sampling} uses essentially the same
+modular isolation argument. We include it to explain how the
+argument extends to witnesses outside the retained intersection.
+
 \begin{theorem}[Shallow lattice points]\label{th:wet}
 For $1\le t\le N$ one has
 \[
@@ -143,6 +151,19 @@ arbitrarily many continuous auxiliary variables with absolute
 polynomial degree in $L$; an approximation to the body of the
 indicated size need not give an efficient exact counter on that
 body.
+
+\paragraph{Inner approximation from random hulls.}
+Pafis \cite[Theorem~1.4]{pafisdepth} also implies the inner
+existence assertion of Theorem~\ref{th:main}. For $N>0$ take
+$s=\lceil C_d\eps^{-1/b}\rceil$ independent uniform lattice points
+in the polytope. With $C_d$ large enough the expected missing
+fraction is at most $\eps/4$, and the expected vertex count is
+$O_d(s^a)$. By Markov's inequality some hull misses at most an
+$\eps$ fraction and has $O_d(s^a)$ vertices. Each vertex uses at
+most $d+1$ original generators by Carath\'eodory's theorem.
+This yields the exponent $a/b=(d-1)/2$. The deletion argument below
+also gives a deterministic selection rule and a single ordering
+for all budgets.
 
 \section{One affine congruence}\label{sec:sampling}
 
@@ -450,9 +471,10 @@ For arbitrary probability measures, the relation between the
 wet part and the expected missing mass can involve a logarithmic
 loss \cite{bfghr}. Point containment estimates and regularity
 of the depth distribution permit sharper statements
-\cite{hlo,pafis}. Here is a direct finite proof of an absolute
-rate for the uniform measure on $X$. We do not assume that its
-wet part doubles.
+\cite{hlo,pafis}. The independent sampling bounds below are the
+uniform lattice case of Pafis \cite[Theorem~1.4]{pafisdepth},
+which treats discrete log-concave measures. We give a direct
+finite proof and also treat sampling without replacement.
 
 \begin{theorem}\label{th:random}
 Take $s\ge1$ uniform independent draws from $X$ and let $P_s$
@@ -1226,6 +1248,10 @@ with a fixed number of variables}. Math.\ Oper.\ Res.\ 8 (1983),
 \bibitem{pafis} M.~Pafis.
 \href{https://arxiv.org/abs/2612.01179}{Random polytopes under
 wet-part doubling}. Preprint, 2026.
+\bibitem{pafisdepth} M.~Pafis.
+\href{https://arxiv.org/abs/2612.09896v1}{Discrete log-concavity:
+Integrability, half-space depth, and random polytopes}.
+arXiv:2612.09896v1, 6 December 2026.
 \bibitem{rsw} S.~Reisner, C.~Sch\"utt and E.~Werner.
 \href{https://doi.org/10.1515/form.2001.012}{Dropping a vertex or
 a facet from a convex polytope}. Forum Math.\ 13 (2001), 359--378.

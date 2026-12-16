@@ -36,7 +36,7 @@
 \makeatletter
 \renewcommand{\@maketitle}{%
   \newpage\null\vskip -.7em
-  \noindent{\small\sffamily\color{muted}Preprint for review \enspace$\cdot$\enspace Version 1\hfill\@date\par}%
+  \noindent{\small\sffamily\color{muted}Preprint for review \enspace$\cdot$\enspace Version 2\hfill\@date\par}%
   \vskip .3em\hrule height .45pt\vskip 1.75em
   \begingroup\centering\LARGE\bfseries\@title\par\endgroup
   \vskip .75em
@@ -57,13 +57,15 @@
 \begin{abstract}
 How hard is it to count the integer points in a single filled ellipse?
 We consider $ax^2+by^2\le c$ with positive integers $a,b,c$ given in
-binary. The center is the origin and the axes are fixed. We prove
-$\cp$-hardness for exact counting under zero-error randomized Turing
-reductions of expected polynomial bit cost. A trial asks a polynomial
+binary. The center is the origin and the axes are fixed.
+A boundary count of Ganz already implies $\cp$-hardness of exact
+counting by two nonadaptive queries under a zero-error randomized
+reduction of expected polynomial bit cost. We give an elementary
+proof using a test that certifies the answer. A trial asks a polynomial
 number of nonadaptive queries and either returns the exact answer or
 requests a retry. Its acceptance probability is at least $3/4$.
-Two queries alone give an upper bound that is exact with probability
-at least $3/4$.
+Omitting the test leaves two queries giving an upper bound that is
+exact with probability at least $3/4$.
 
 We encode a square congruence near the ends of the long axis.
 A random change in one coefficient makes unwanted points rare.
@@ -90,7 +92,10 @@ In fixed dimension, Barvinok's algorithm counts the lattice points of a
 rational polytope in polynomial time~\cite{Ba}. For the ellipses
 considered here the origin always supplies a feasible point, and
 Proposition~\ref{prop:fptas} gives a deterministic fully polynomial
-approximation scheme. The following theorem concerns the exact count.
+approximation scheme. Ganz's earlier boundary formula
+already yields randomized hardness for the exact count, as detailed
+below. The following theorem specifies the guarantees of our
+certification procedure.
 
 \begin{theorem}\label{thm:main}
 Every function in $\cp$ can be computed with an oracle for $\Ell$ by a
@@ -163,6 +168,33 @@ Ganz~\cite[Theorem~3.7]{Ganz} gives a parsimonious counting reduction
 for $x^2+\beta z=\nu$. We need both signs of a square root in a bounded
 interval and a way to read the resulting count from filled ellipses.
 Section~\ref{sec:congruence} gives the requisite multiplicity calculation.
+
+\paragraph{Two filled counts from Ganz's boundary formula.}
+Theorem~6.14 of Ganz~\cite[pp.~68--69]{Ganz} concerns a decision
+problem. The end of its proof, just before Theorem~6.15, also
+gives an exact counting identity. For a list of $m$ positive integer weights
+$u_i$, the zero-error randomized construction produces $k$ and a
+squarefree $N>1$ in expected polynomial time, with
+\[
+ \#\{(x,y)\in\Z^2:x^2+9^k y^2=N\}
+ =2\,\#\{\sigma\in\{-1,1\}^{m}:\textstyle\sum_i\sigma_i u_i=0\}.
+\]
+Here is the consequence for filled ellipses. For indexed positive
+subset sum let $W$ be the total weight, $0\le t\le W$ the target
+and $S$ the number of solutions. Append the two indexed weights
+$W+1$ and $2t+1$. Their signs must be opposite in any zero sum,
+since their sum exceeds $W$. The two orientations require the
+original positive signs to select weights of total $t$ and $W-t$,
+respectively. Complementation gives $S$ choices in each orientation,
+even if the appended weights coincide. Thus Ganz's formula yields
+\[
+ \Ell(1,9^k,N)-\Ell(1,9^k,N-1)=4S.
+\]
+Both queries can be fixed before seeing either answer. The same
+difference works for primitive points because a common divisor of
+$x$ and $y$ has square dividing $N$. This deduction uses Ganz's
+prime sampling. Our proofs instead use elementary arithmetic to
+construct shells and additional queries to certify acceptance.
 
 The next proposition explains why the use of exact counts matters.
 

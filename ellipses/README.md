@@ -1,5 +1,9 @@
 # Counting Lattice Points in a Single Centered Planar Ellipse
 
+**Attribution update · Version 2 · 16 December 2026**
+
+The paper now credits [David Ganz, Theorem 6.14 and the count on page 69](https://hexagonmath.org/pdf/2612.01309v1#page=69). His boundary formula already implies randomized counting hardness using two filled ellipses. Section 1 explains the counting reduction and the factor of four. The paper develops an elementary alternative using thin shells to certify an answer. The Lean sources, tests and verification records are unchanged. [Original release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v1).
+
 [Preprint](paper/ellipses.pdf) · [LaTeX source](paper/ellipses.tex) · [Verification scope](VERIFICATION_SCOPE.md) · [File hashes](SHA256SUMS)
 
 How many integer pairs satisfy ax² + by² ≤ c for three positive integers written in binary? The paper gives a zero-error randomized reduction from #P counting problems with expected polynomial bit cost. Each query concerns a single centered ellipse. A trial uses several queries to test whether it can certify its answer. The simpler two-query procedure gives an upper bound and can overcount.
