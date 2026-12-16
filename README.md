@@ -2,24 +2,24 @@
 
 ## Counting lattice points in a single centered planar ellipse
 
-Preprint for review · Version 2 · 16 December 2026
+Preprint for review · Version 2.1 · 16 December 2026
 
 [The paper](ellipses/paper/ellipses.pdf) gives an elementary proof of #P-hardness under zero-error randomized reductions of expected polynomial bit cost. The revision explains how [Ganz’s earlier boundary formula](https://hexagonmath.org/pdf/2612.01309v1#page=69) already implies hardness with two filled counts. Each query concerns one ellipse. The reduction uses additional queries to certify its answer. Lean verifies the central counting argument given an arithmetic record.
 
-[Sources and reproduction instructions](ellipses/) · [Verification scope](ellipses/VERIFICATION_SCOPE.md) · [Kernel replay](ellipses/evidence/standalone-lean.log) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v2)
+[Sources and reproduction instructions](ellipses/) · [Verification scope](ellipses/VERIFICATION_SCOPE.md) · [Kernel replay](ellipses/evidence/standalone-lean.log) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v2.1)
 
 ## Two quantitative Helly theorems
 
-Companion preprints for review · Relative Helly version 2 · 16 December 2026
+Companion preprints for review · Version 2.1 · 16 December 2026
 
 - [Relative Helly bounds and shallow caps for the integer lattice](helly/paper/helly.pdf) bounds how few convex constraints suffice to preserve a lattice count up to a prescribed relative error.
 - [Near-full mass in the fractional Helly theorem](helly/paper/fractional.pdf) gives conditions under which a large subfamily of convex sets shares almost the mass guaranteed for many small groups.
 
-The revised relative Helly paper credits [Pafis](https://arxiv.org/abs/2612.09896v1) for the shallow-point bound, modular proof and independent sampling estimates. The fractional paper is unchanged.
+The revised relative Helly paper credits [Pafis](https://arxiv.org/abs/2612.09896v1) for the shallow-point bound, modular proof and independent sampling estimates. Both papers have updated reference links.
 
 The main geometric results have written proofs. Ten Lean modules verify five supporting results. The [verification guide](helly/VERIFICATION_SCOPE.md) explains the scope of the formal proofs, the four export checks and the finite tests.
 
-[Sources and reproduction instructions](helly/) · [Standalone kernel replay](helly/evidence/standalone-lean.log) · [Joint release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v2)
+[Sources and reproduction instructions](helly/) · [Standalone kernel replay](helly/evidence/standalone-lean.log) · [Joint release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v2.1)
 
 ## Integer quadratic programming with few constraints
 

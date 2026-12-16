@@ -1,6 +1,8 @@
 # Counting Lattice Points in a Single Centered Planar Ellipse
 
-**Attribution update · Version 2 · 16 December 2026**
+**Corrections · Version 2.1 · 16 December 2026**
+
+In the approximation proof on page 3, the area can equal πY² when the two semiaxes are equal integers. The proof now uses ≥ at that step. The next strict bound follows from Y > 16/ε. [Previous release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v2).
 
 The paper now credits [David Ganz, Theorem 6.14 and the count on page 69](https://hexagonmath.org/pdf/2612.01309v1#page=69). His boundary formula already implies randomized counting hardness using two filled ellipses. Section 1 explains the counting reduction and the factor of four. The paper develops an elementary alternative using thin shells to certify an answer. The Lean sources, tests and verification records are unchanged. [Original release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v1).
 

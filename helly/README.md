@@ -1,8 +1,10 @@
 # Two quantitative Helly theorems
 
-**Attribution update · Version 2 · 16 December 2026**
+**Corrections · Version 2.1 · 16 December 2026**
 
-The relative Helly paper now credits [Minas Pafis, Lemma 5.3 and equation (5.2)](https://arxiv.org/pdf/2612.09896v1#page=17) for the shallow-point bound and modular argument. His [Theorem 1.4](https://arxiv.org/pdf/2612.09896v1#page=4) gives the independent sampling estimates and implies existence of the inner approximation. The revision explains that implication and distinguishes the outer deletion argument, deterministic selection and simultaneous covering. The fractional Helly companion is unchanged. The Lean sources, tests and verification records are unchanged. [Original release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v1).
+Both Helly papers now link to the correct [Rolnick and Soberón article](https://doi.org/10.1016/j.disc.2017.06.017). The relative Helly paper also corrects the link to [De Loera, La Haye, Rolnick and Soberón](https://doi.org/10.1007/s00454-016-9857-4). [Previous release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v2).
+
+The relative Helly paper now credits [Minas Pafis, Lemma 5.3 and equation (5.2)](https://arxiv.org/pdf/2612.09896v1#page=17) for the shallow-point bound and modular argument. His [Theorem 1.4](https://arxiv.org/pdf/2612.09896v1#page=4) gives the independent sampling estimates and implies existence of the inner approximation. The revision explains that implication and distinguishes the outer deletion argument, deterministic selection and simultaneous covering. The Lean sources, tests and verification records are unchanged. [Original release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v1).
 
 | Paper | Main question | Files |
 | --- | --- | --- |
@@ -11,7 +13,7 @@ The relative Helly paper now credits [Minas Pafis, Lemma 5.3 and equation (5.2)]
 
 The first paper gives matching bounds on the number of constraints and a colorful volumetric consequence in Section 4. The second uses the first paper's approximation results to prove a fractional theorem for volume, lattice counts and mixed measures. Its Theorem 1.1 allows the subfamily fraction to depend on the permitted loss. These results address the two questions in [Rolnick and Soberón, Section 5](https://arxiv.org/pdf/1504.01642#page=20).
 
-[Download the joint release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v2) · [Verification scope](VERIFICATION_SCOPE.md) · [Five Lean statements](lean/Audit.lean)
+[Download the joint release](https://github.com/LucBefpon/lattice-counting/releases/tag/helly-v2.1) · [Verification scope](VERIFICATION_SCOPE.md) · [Five Lean statements](lean/Audit.lean)
 
 ## Reproduce the checks
 
