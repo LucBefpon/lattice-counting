@@ -1,0 +1,99 @@
+==============================================================================
+SUITE A1: Independent Exact Ellipse Oracle Cross-Verification
+==============================================================================
+  PASS: 168 oracle triples cross-checked (by_x == by_y == fast),
+        168 also verified against naive 2D grid brute force,
+        all shell enumerations verified exact and duplicate-free.
+
+==============================================================================
+SUITE A2: Lemma 2.1 (lem:marker) & SAT->SubsetSum Exact Verification
+==============================================================================
+  PASS: 4 SAT->SubsetSum digit-encoding instances match brute-force SAT exactly.
+  Instance                              S   2S  bits(b)      max err  CRT==2S
+  --------------------------------------------------------------------------
+  n=1, T0=0 (S=1)                       1    2       66     4.60e-04       OK
+  n=1, T0=W (S=1)                       1    2       66     7.16e-04       OK
+  n=1, impossible (S=0)                 0    0       66     8.19e-04       OK
+  n=1, w=[1], T0=0                      1    2       62     5.10e-04       OK
+  n=1, w=[1], T0=1                      1    2       62     3.52e-04       OK
+  T0=0, multi (S=1)                     1    2      120     5.38e-04       OK
+  T0=W, multi (S=1)                     1    2      120     5.91e-04       OK
+  S=0 (impossible)                      0    0      123     6.86e-04       OK
+  S=1 (unique)                          1    2      147     1.30e-03       OK
+  powers of 2, T0=0                     1    2      147     1.24e-03       OK
+  powers of 2, T0=15                    1    2      147     1.22e-03       OK
+  equal weights [1]*4, T0=2 (S=6)       6   12      139     6.17e-04       OK
+  equal weights [3]*5, T0=9 (S=10)     10   20      175     3.73e-04       OK
+  large S: [1]*8, T0=4 (S=70)          70  140      249     6.60e-04       OK
+  asymmetric, multi-sol                 2    4      226     4.07e-04       OK
+  asymmetric, S=0                       0    0      226     4.58e-04       OK
+  PASS: All Lemma 2.1 instances verified exhaustively over all 2^m subsets & CRT roots.
+
+==============================================================================
+SUITE A3: Small/Medium-Scale Certification & Lemma 3.1/3.2 Pointwise Audit
+==============================================================================
+  Regime                             T  S      H sqrt(bA)  tr acc exR cgt FALSE
+  ------------------------------------------------------------------------------
+  T=1, (5,1)                         1  0      1      572  12  12   0   0     0
+  T=1, (7,2) [h^2<b, 4h>b]           1  0      4     1058  12  11   1   0     0
+  T=1, (9,2) tight 4h=b-1            1  0      4     1200  12  10   2   0     0
+  T=1, (11,3) [h^2<b, 4h>b]          1  0      9     2789  12  11   1   0     0
+  T=1, (13,3) tight 4h=b-1           1  0      9     3032  12   8   3   1     0
+  T=1, (17,4) tight 4h=b-1           1  0     16     5953  12  12   0   0     0
+  T=2, S=0, (23,5)                   2  0     48    19643  12  11   1   0     0
+  T=2, S=0, (29,7) tight 4h=b-1      2  0     78    35332   5   5   0   0     0
+  T=2, S=0, (33,8) tight 4h=b-1      2  0     97    46530   5   5   0   0     0
+  T=2, S=1, (21,5) tight 4h=b-1      2  1     46    17615  12  12   0   0     0
+  T=2, S=1, (33,7)                   2  1     82    39574   5   4   1   0     0
+  T=4, S=1, (65,14)                  4  1    781     6099  12   1  11   0     0
+  T=7, S=2, (105,26) tight 4h=b-1    7  2   4456    48626   5   1   4   0     0
+  T=11, S=2?, (165,41) tight        11  2  18181   194434   2   0   2   0     0
+  T=29, S=3, (455,113) tight 4h<b   29  3 369489  3110602   1   0   1   0     0
+  PASS: 131 small/medium-scale trials audited point-by-point; 0 false acceptances.
+
+==============================================================================
+SUITE A4: Adversarial Falsification Attempts & Weakened-Control Tests
+==============================================================================
+  Base adversarial instance: b=21, h=5, S=1, T=2, H=46, R=62, A=14776336
+  Adversarial Case                  x          y         w k_hit      E_chk  Caught?
+  --------------------------------------------------------------------------------
+  y=0 extraneous                12437          0 154678986    27   -60.0252   CAUGHT
+  w=1 extraneous                  240   50298769         1    15  -288.2812   CAUGHT
+  min-x extraneous               1525   14665173      8781    21  -102.0229   CAUGHT
+  max-x extraneous              12455     185610 151278204    27   -60.3323   CAUGHT
+  boundary E_theta=0             1525   14665173      8781    21  -102.0229   CAUGHT
+  boundary E_theta=H             1525   14665173      8781    21   -56.0229   CAUGHT
+  GRID x=2^10, E=H -> chk=-H     1024   12985913      2016    20   -46.0000   CAUGHT
+  near -4H check boundary       11584    5431375  62055108    26  -183.9607   CAUGHT
+
+  Weakened-Control (Negative) Tests (intentional proof violations):
+  [Note] Adjacent-check overlap at x=2^10, E=H: caught by BOTH k=20 (-H) AND k-1=19 (-3H).
+  [Control A-Neg1] Omit check k=21 on x=1710 (x^2/2^k=1.39, E=H): ACTUAL FALSE ACCEPTANCE! accepted=True, returned S=2 (main=8 > 4).
+  [Control A-Neg2] Narrow check interval to [-2H, -H-1] on x=2^10, E=H: boundary point (1024,12985913) MISSED; ACTUAL FALSE ACCEPTANCE triggered=True (main_count=8 > 4).
+  [Control A-Neg3] Violate A bound (A=35, 2A=70 <= 5H=230, theta=0): ACTUAL FALSE ACCEPTANCE! Extraneous (9,30) with w=7, x^2=81 < 2H=92 gives accepted=True, returned S=2 (main_count=8 > 4).
+  PASS: All 8 adversarial attacks CAUGHT; all 3 weakened controls confirmed to fail!
+
+==============================================================================
+SUITE A5: Full-Scale Theorem 1.1 Exact Arithmetic Verification
+==============================================================================
+  w=[1], T0=0 (S=1)          S=1 | bits(b)= 62, bits(A)= 4298, checks= 4205, max_query_bits=17253 | ALL 8412 queries > 0, ALL bounds OK
+  w=[1,2,3], T0=3 (S=2)      S=2 | bits(b)=115, bits(A)= 7699, checks= 7506, max_query_bits=30908 | ALL 15014 queries > 0, ALL bounds OK
+  w=[2,2,4,4], T0=6 (S=4)    S=4 | bits(b)=147, bits(A)= 9786, checks= 9532, max_query_bits=39291 | ALL 19066 queries > 0, ALL bounds OK
+  w=[1,3,5,7], T0=10 (S=1)   S=1 | bits(b)=150, bits(A)= 9935, checks= 9678, max_query_bits=39888 | ALL 19358 queries > 0, ALL bounds OK
+  w=[2,4,6], T0=5 (S=0)      S=0 | bits(b)=123, bits(A)= 8217, checks= 8012, max_query_bits=32988 | ALL 16026 queries > 0, ALL bounds OK
+  PASS: Full-scale Theorem 1.1 arithmetic, positivity, and union bounds verified.
+
+==============================================================================
+SUITE A6: Monte Carlo Empirical Rejection-Rate Check (Intermediate Scales)
+==============================================================================
+  Instance: b=21, h=5, S=1, H=46. Varying R (with A = R^4):
+      R          A trials  accept  ex_ret  caught  FALSE  acc_rate  rej_rate
+  --------------------------------------------------------------------------
+     46    4477456    200     178      21       1      0    89.0%    11.0%
+     62   14776336    120     115       5       0      0    95.8%     4.2%
+     80   40960000     60      60       0       0      0   100.0%     0.0%
+  PASS: Zero false acceptances and zero undercounts across all Monte Carlo trials.
+
+==============================================================================
+CANDIDATE A (ellipses.tex): ALL SUITES PASSED in 253.60s
+==============================================================================

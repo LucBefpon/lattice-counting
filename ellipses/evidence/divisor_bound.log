@@ -1,0 +1,23 @@
+==============================================================================
+DIVISOR BOUND VERIFICATION: tau(n) <= 2^1024 * n^(1/8)
+==============================================================================
+  [1] Exact pi(255) = 54 (< 256). Smallest=2, largest=251.
+  [2] For all p >= 256 (first prime 257): verified (a+1)^8 <= 2^(8a) <= p^a for 0 <= a < 2000 (and inductively for all a >= 0).
+  [3] For all p < 256: verified a+1 <= 8(q+1) <= 8*2^q <= 8*2^(a/8) < 16*2^(a/8) for 0 <= a < 10000.
+      True max of (a+1)/2^(a/8) is 4.626632 at a=11 (< 8 < 16).
+      Tighter constant from pi(255)=54: 16^54 = 2^216 (even 8^54 = 2^162) << 2^1024.
+
+  [4] EXACT GLOBAL SUPREMUM over ALL n in Z_>0:
+      Maximizer n* uses all 54 primes p <= 251 (with exponents [(2, 11), (3, 6), (5, 4), (7, 3), (11, 2), (13, 2), (17, 2), (19, 2)] ... [(233, 1), (239, 1), (241, 1), (251, 1)])
+      n* has 386 bits (~10^116.02), tau(n*) = 1.4364e+19
+      EXACT global max tau(n*)/(n*)^(1/8) = 2^15.463933 (~4.5197e+04)
+      Exact integer check: 2^15 < sup < 2^16 << 2^216 << 2^1024!
+
+  [5] Exhaustive check over 1 <= n <= 100,000: ALL satisfy tau(n) <= 2^16 * n^(1/8) << 2^1024 * n^(1/8).
+      Max on [1, 100,000]: n=83160 (tau=128), tau(n)/n^(1/8) = 31.0614 (2^4.9570).
+  [6] Smooth/primorial-power (35 cases, up to 8757 bits ~10^2636) and 37 superior highly composite numbers:
+      Max observed log2(tau(n)/n^(1/8)) = 12.1404 <= global sup 15.4639 << 1024.
+==============================================================================
+DIVISOR BOUND VERIFICATION: ALL CHECKS PASSED
+==============================================================================
+Elapsed: 0.26s

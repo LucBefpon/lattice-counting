@@ -1,0 +1,41 @@
+import Ellipse.Axes
+import Ellipse.Bands
+import Ellipse.Build
+import Ellipse.Columns
+import Ellipse.Construction
+import Ellipse.Disks
+import Ellipse.Distance
+import Ellipse.Fibers
+import Ellipse.Grid
+import Ellipse.GridFacts
+import Ellipse.GridRule
+import Ellipse.Guard
+import Ellipse.Lengths
+import Ellipse.Marker
+import Ellipse.Oracle
+import Ellipse.OracleRule
+import Ellipse.Pair
+import Ellipse.Reduction
+import Ellipse.Root
+import Ellipse.Scale
+import Ellipse.Shell
+import Ellipse.Solve
+import Ellipse.Spacings
+import Ellipse.Statement
+import Ellipse.Totals
+import Ellipse.Trial
+import Ellipse.Verified
+import PathSum.Approx
+import PathSum.Choice
+import PathSum.Core
+import PathSum.Cycle
+import PathSum.Divisor
+import PathSum.Marks
+import PathSum.Pack
+import PathSum.Residues
+import PathSum.Source
+import PathSum.Split
+import PathSum.Statement
+
+example : Ellipse.oracleLaw := Ellipse.oracle_reduction
+#print axioms Ellipse.oracle_reduction

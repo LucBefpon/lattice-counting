@@ -1,0 +1,81 @@
+==============================================================================
+SUITE B1: paths.tex Lemma 2.2 (lem:orient, l=1, r=3) Exact Verification
+==============================================================================
+  PASS: Worked examples in paths.tex Sec. 3.1 (C=32,b=35 and C=22,b=35) verified.
+  Instance                             S unor  or t_cnt  bits(b)    max_err
+  --------------------------------------------------------------------------
+  n=1, T0=0 (S=1)                      1    2   1     4       76   1.60e-04
+  n=1, T0=W (S=1)                      1    2   1     4       76   1.23e-04
+  n=1, impossible (S=0)                0    0   0     2       76   1.19e-04
+  n=1, w=[1], T0=0                     1    2   1     4       70   3.37e-04
+  n=1, w=[1], T0=1                     1    2   1     4       70   1.15e-04
+  T0=0, multi (S=1)                    1    2   1     4      133   2.87e-04
+  T0=W, multi (S=1)                    1    2   1     4      133   3.95e-04
+  S=0 (impossible)                     0    0   0     2      133   3.45e-04
+  S=1 (unique)                         1    2   1     4      168   1.30e-04
+  powers of 2, T0=0                    1    2   1     4      168   1.23e-04
+  equal weights [1]*4, T0=2 (S=6)      6   12   6    14      151   2.85e-04
+  equal weights [3]*5, T0=9 (S=10)    10   20  10    22      199   1.95e-04
+  large S: [1]*8, T0=4 (S=70)         70  140  70   142      280   1.94e-04
+  asymmetric, multi-sol                2    4   2     6      246   1.57e-04
+  PASS: All Lemma 2.2 instances verified exhaustively (unoriented 2S, oriented S, shifted 2S+2).
+
+==============================================================================
+SUITE B2: Candidate B Small/Medium-Scale Trials & Full Pointwise Audit
+==============================================================================
+  Instance                        S    D          M  #d trials  acc ex_rt cght  g_pts FALSE
+  --------------------------------------------------------------------------------------
+  S=0, (b=9, C=4)                 0   22      16910   6     30    0     5   25   6276     0
+  S=0, (b=15, C=4) tight b<C^2    0   28      16652   7     30    0     5   25   7400     0
+  S=0, (b=17, C=6)                0   42      72372   7     10    0     0   10   5796     0
+  S=1, (b=21, C=10) tight 2C<b    1   78     582180   8     10    0     0   10  19332     0
+  S=1, (b=35, C=12)               1  120    1201226   9      4    0     0    4  13260     0
+  S=1, (b=33, C=14)               1  136    2232046   9      4    0     0    4  17164     0
+  S=1, (b=55, C=16)               1  200    3802510  10      4    0     0    4  23592     0
+  S=2, (b=105, C=44) [X=5]        2   46       1610   7     10    0     2    8    840     0
+  S=3, (b=1155, C=326) [X=24]     3  328      35354  10      4    0     0    4   2208     0
+  PASS: 106 trials & 95868 guard lattice points audited; ALL had N>0, h!=0, exact N=h(h+2bz+b^2 m); 0 false acceptances.
+
+  Suite B2b: Accepted-Regime Monte Carlo & Exact Decoding (acc / ex_rt / caught):
+  Regime                              S   X    E            M trials  acc ex_rt cght FALSE
+  --------------------------------------------------------------------------------------
+  Literal X=C^2: S=0 (9,4)            0  16  256    500000000     10    5     5    0     0
+  Literal X=C^2: S=0 (15,4)           0  16  256    500000000      8    4     4    0     0
+  Tight X=2: S=1 (21,10)              1   2    4       400000     80   57    15    8     0
+  Tight X=2: S=1 (35,12)              1   2    4       400000     60   42    14    4     0
+  Tight X=5: S=2 (105,44)             2   5   25      2000000     20    6    13    1     0
+  PASS: Accepted, extra-retry, and caught-excess regimes verified with 0 false acceptances.
+
+==============================================================================
+SUITE B3: Candidate B Adversarial Boundary & Weakened-Control Tests
+==============================================================================
+  Base S=0 instance: b=9, C=4, X=16, E=256, D=22, M=16910, d_list=[22, 44, 88, 176, 352, 704]
+  Adjusted/selected M=16910, d_list=[22, 44, 88, 176, 352, 704]
+  [Adv B1] |t|=d=88, e=E=256: m=21504, shifted=-256 (EXACT -E) -> CAUGHT by d=88
+  [Adv B2] |t|=2d-1=87 (d=44), e=1: m=33540, shifted=-2000.719 (vs -8E=-2048) -> CAUGHT by d=44
+  [Adv B3] Next dyadic |t|=d=352, e=E=256: m=22350, shifted=-E -> CAUGHT by d=352
+  [Adv B4] Case 1 bdy |t|=D/2 (t=11): ALL 1793 guard integers e in [-1920, -128] satisfy N >= 78489 > 0!
+  [Adv B4] Case 2 bdy |t|=D/2+1 (t=12): ALL 1792 guard integers e in [-1895, -104] satisfy N >= 89080 > 0!
+  [Adv B6] Literal X=C^2 S=0 (9,4): accepted at m=500000006, main=4=4*0+4, 4 endpoints at e=E=256 verified.
+  [Adv B6] Tight X=2 S=1 (21,10): accepted at m=400004, main=8=4*1+4, 4 endpoints at e=E=4 verified.
+  [Adv B6] Tight X=5 S=2 (105,44): accepted at m=2000002, main=12=4*2+4, 4 endpoints at e=E=25 verified.
+
+  Weakened-Control (Negative) Tests (intentional proof violations):
+  [Note] Adjacent-guard overlap at |t|=d=88, e=E: caught by BOTH d=88 (-E) AND d/2=44 (-7E).
+  [Control B-Neg1] Omit guard d=192 at t=249 (~1.30d), m=545382 (S=1, true main=8): ACTUAL FALSE ACCEPTANCE! accepted=True, returned S=2 (main=12).
+  [Control B-Neg2] Narrow guard interval to [-6E, -E-1] at D=18, |t|=d=2304, e=E, m=517892 (S=1, true main=8): ACTUAL FALSE ACCEPTANCE! accepted=True, returned S=2 (main=12).
+  [Control B-Neg3] Shrink D to D_bad=6 (D^4=1296 < 8b^2E=165888): EXACT N=0 ZERO EXCEPTION at t=11, x=-13, h=0, e=841, shifted=-879.89 -> 50/50 (100%) scales REJECTED!
+  PASS: All Candidate B adversarial attacks CAUGHT; all 3 weakened controls confirmed to fail!
+
+==============================================================================
+SUITE B4: Full-Scale reconstruction.md Exact Arithmetic Verification
+==============================================================================
+  w=[1], T0=0 (S=1)        S=1 | bits(b)= 70, log2(B)= 70, bits(M)= 71681, guards= 35836, max_q_bits=215459 | ALL OK
+  w=[1,2,3], T0=3 (S=2)    S=2 | bits(b)=129, log2(B)=129, bits(M)=132097, guards= 66044, max_q_bits=397062 | ALL OK
+  w=[2,4,6], T0=5 (S=0)    S=0 | bits(b)=133, log2(B)=133, bits(M)=136193, guards= 68092, max_q_bits=409374 | ALL OK
+  w=[1,3,5,7], T0=10 (S=1) S=1 | bits(b)=168, log2(B)=168, bits(M)=172033, guards= 86012, max_q_bits=517104 | ALL OK
+  PASS: Full-scale reconstruction.md arithmetic, positivity, and bounds verified.
+
+==============================================================================
+CANDIDATE B (reconstruction.md + paths.tex L2.2): ALL SUITES PASSED in 109.96s
+==============================================================================

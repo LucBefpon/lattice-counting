@@ -1,0 +1,16 @@
+name = "ellipsePreprint"
+version = "1.0.0"
+defaultTargets = ["Ellipse", "PathSum"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Ellipse"
+roots = ["Ellipse.Axes", "Ellipse.Bands", "Ellipse.Build", "Ellipse.Columns", "Ellipse.Construction", "Ellipse.Disks", "Ellipse.Distance", "Ellipse.Fibers", "Ellipse.Grid", "Ellipse.GridFacts", "Ellipse.GridRule", "Ellipse.Guard", "Ellipse.Lengths", "Ellipse.Marker", "Ellipse.Oracle", "Ellipse.OracleRule", "Ellipse.Pair", "Ellipse.Reduction", "Ellipse.Root", "Ellipse.Scale", "Ellipse.Shell", "Ellipse.Solve", "Ellipse.Spacings", "Ellipse.Statement", "Ellipse.Totals", "Ellipse.Trial", "Ellipse.Verified"]
+
+[[lean_lib]]
+name = "PathSum"
+roots = ["PathSum.Approx", "PathSum.Choice", "PathSum.Core", "PathSum.Cycle", "PathSum.Divisor", "PathSum.Marks", "PathSum.Pack", "PathSum.Residues", "PathSum.Source", "PathSum.Split", "PathSum.Statement"]

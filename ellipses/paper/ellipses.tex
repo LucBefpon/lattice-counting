@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=158mm,textheight=237mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage[hyphens]{url}
+\definecolor{inklink}{HTML}{155568}
+\definecolor{muted}{HTML}{4E5F66}
+\usepackage[unicode,pdfencoding=auto,colorlinks=true,linkcolor=inklink,
+ citecolor=inklink,urlcolor=inklink,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\cp}{\mathsf{\#P}}
+\newcommand{\np}{\mathsf{NP}}
+\newcommand{\rp}{\mathsf{RP}}
+\newcommand{\zpp}{\mathsf{ZPP}}
+\newcommand{\fp}{\mathsf{FP}}
+\newcommand{\pclass}{\mathsf{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ell}{\mathcal{E}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip -.7em
+  \noindent{\small\sffamily\color{muted}Preprint for review \enspace$\cdot$\enspace Version 1\hfill\@date\par}%
+  \vskip .3em\hrule height .45pt\vskip 1.75em
+  \begingroup\centering\LARGE\bfseries\@title\par\endgroup
+  \vskip .75em
+  \ifx\@author\@empty\else\begingroup\centering\@author\par\endgroup\vskip .65em\fi
+}
+\makeatother
+
+\title{Counting Lattice Points in a Single Centered Planar Ellipse}
+\author{\small\sffamily\href{https://github.com/LucBefpon/lattice-counting}{LucBefpon / lattice-counting}}
+\hypersetup{pdftitle={Counting Lattice Points in a Single Centered Planar Ellipse}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How hard is it to count the integer points in a single filled ellipse?
+We consider $ax^2+by^2\le c$ with positive integers $a,b,c$ given in
+binary. The center is the origin and the axes are fixed. We prove
+$\cp$-hardness for exact counting under zero-error randomized Turing
+reductions of expected polynomial bit cost. A trial asks a polynomial
+number of nonadaptive queries and either returns the exact answer or
+requests a retry. Its acceptance probability is at least $3/4$.
+Two queries alone give an upper bound that is exact with probability
+at least $3/4$.
+
+We encode a square congruence near the ends of the long axis.
+A random change in one coefficient makes unwanted points rare.
+A sequence of thin shells detects every such point that would affect
+the answer. We also give a second proof using a divisor bound and
+a deterministic approximation scheme for relative error.
+
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For positive integers $a,b,c$ encoded in binary, let
+\[
+  \Ell(a,b,c) = \#\{(x,y)\in\Z^2 : ax^2 + by^2 \le c\}
+\]
+denote the number of integer lattice points in the closed,
+origin-centered, axis-aligned planar ellipse $ax^2 + by^2 \le c$.
+Every feasible pair satisfies $\abs{x}, \abs{y} \le \sqrt{c}$. Using
+canonical binary signed encodings (with a unique representation of
+zero), each lattice point has a unique polynomial-length witness
+verifiable in polynomial bit time, so $\Ell \in \cp$.
+
+In fixed dimension, Barvinok's algorithm counts the lattice points of a
+rational polytope in polynomial time~\cite{Ba}. For the ellipses
+considered here the origin always supplies a feasible point, and
+Proposition~\ref{prop:fptas} gives a deterministic fully polynomial
+approximation scheme. The following theorem concerns the exact count.
+
+\begin{theorem}\label{thm:main}
+Every function in $\cp$ can be computed with an oracle for $\Ell$ by a
+zero-error randomized algorithm that repeats independent trials of
+deterministic worst-case polynomial bit cost until acceptance. Each trial uses polynomially many random bits, makes a worst-case
+polynomial number of nonadaptive queries to $\Ell$ (specifically
+$O(\log b)$ queries for the modulus $b$ of Lemma~\ref{lem:marker})
+with every query integer and oracle response of worst-case polynomial
+bit length, accepts with probability at least $3/4$ (hence uses at
+most $4/3$ trials in expectation), and outputs the exact function
+value whenever it accepts.
+
+In addition, there is a two-query nonadaptive randomized algorithm of
+worst-case polynomial bit cost which always returns an upper bound on
+the target count and returns the exact value with probability at least
+$3/4$.
+\end{theorem}
+
+\begin{corollary}\label{cor:consequences}
+\begin{enumerate}
+\item If $\Ell \in \fp$, then every function in $\cp$ is computable in
+zero-error expected polynomial time, and in particular $\np = \zpp$
+(indeed $\pclass^{\cp} = \zpp$).
+\item For every fixed dimension $d \ge 2$, the conclusions of
+Theorem~\ref{thm:main} hold for counting lattice points in a single
+closed, origin-centered, axis-aligned ellipsoid
+\[
+  \Ell_d(a_1,\dots,a_d,c) =
+  \#\Bigl\{x \in \Z^d : \sum_{j=1}^d a_j x_j^2 \le c\Bigr\}
+\]
+with positive binary integers $a_1,\dots,a_d,c$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(1), because each trial of Theorem~\ref{thm:main} makes a
+worst-case polynomial number of queries of worst-case polynomial bit
+length, replacing each oracle call by a deterministic polynomial-time
+algorithm for $\Ell$ yields a trial of deterministic worst-case
+polynomial bit cost $T(n)$. Since the number of independent trials is
+geometric with mean at most $4/3$, the total expected bit cost is at
+most $\frac{4}{3} T(n)$, putting every $f\in\cp$ in zero-error
+expected polynomial time. Deciding $L\in\np$ via $f_L(x) > 0$ gives
+$\np \subseteq \zpp$; combined with the unconditional inclusion
+$\zpp = \rp \cap \mathsf{coRP} \subseteq \rp \subseteq \np$, we obtain
+$\np = \zpp$. For an adaptive polynomial-time computation with a $\cp$ oracle,
+the number and lengths of queries have uniform polynomial bounds.
+Answer each query by the zero-error simulation with fresh randomness.
+Summing the conditional expected costs gives a polynomial bound for
+the entire computation. Conversely $\zpp\subseteq\np\subseteq\pclass^{\cp}$.
+
+For~(2), given a planar query $(a_1,a_2,c)$ with $a_1,a_2,c\ge 1$, set
+$a_3 = \dots = a_d = c+1$. Any $x \in \Z^d$ satisfying
+$\sum_{j=1}^d a_j x_j^2 \le c$ must have $x_3 = \dots = x_d = 0$, so
+$\Ell_d(a_1,a_2,c+1,\dots,c+1,c) = \Ell(a_1,a_2,c)$ with identical
+query structure and polynomial bit length.
+\end{proof}
+
+\subsection{Related work and relative approximation}
+
+The four-dimensional ball already connects exact lattice counting to
+arithmetic. Taking differences of ball counts gives the number of
+representations as four squares and hence, for odd arguments, eight
+times the sum of divisors by Jacobi's identity~\cite{Ba07}.
+Here the dimension is two, and we vary the coefficients of the ellipse.
+
+Manders and Adleman~\cite{MA} proved $\np$-completeness for solvability
+of $\alpha x^2+\beta y=\gamma$ in nonnegative integers.
+Ganz~\cite[Theorem~3.7]{Ganz} gives a parsimonious counting reduction
+for $x^2+\beta z=\nu$. We need both signs of a square root in a bounded
+interval and a way to read the resulting count from filled ellipses.
+Section~\ref{sec:congruence} gives the requisite multiplicity calculation.
+
+The next proposition explains why the use of exact counts matters.
+
+\begin{proposition}[Deterministic FPTAS for $\Ell$]\label{prop:fptas}
+Given positive integers $a,b,c$ in binary and a rational $\varepsilon
+\in (0,1]$, a deterministic algorithm running in time
+$\operatorname{poly}(\log(2abc),\operatorname{bits}(\varepsilon),1/\varepsilon)$ computes an integer
+$\widehat{N}$ satisfying
+$\abs{\widehat{N} - \Ell(a,b,c)} \le \varepsilon\,\Ell(a,b,c)$.
+\end{proposition}
+
+\begin{proof}
+By symmetry assume $a \le b$, and set $X = \lfloor\sqrt{c/a}\rfloor
+\ge Y = \lfloor\sqrt{c/b}\rfloor$. If $Y \le \lceil 16/\varepsilon
+\rceil$, evaluate the exact count
+\[
+  \Ell(a,b,c) = \sum_{y=-Y}^{Y}
+    \Bigl(2\Bigl\lfloor\sqrt{\frac{c - by^2}{a}}\Bigr\rfloor + 1\Bigr)
+\]
+using integer square roots in $O(\varepsilon^{-1}\operatorname{polylog}(abc))$
+bit operations. Otherwise $Y > 16/\varepsilon \ge 16$ (hence $X \ge Y \ge 17$).
+For $t\ge0$ let $f(t)=2\sqrt{\max(0,c-bt^2)/a}$ be the
+horizontal slice length, extended by zero beyond the ellipse.
+Monotonicity gives
+\[
+  \sum_{j=1}^{Y}f(j)\le \int_0^\infty f(t)\,dt
+   \le f(0)+\sum_{j=1}^{Y}f(j).
+\]
+Thus the sum $f(0)+2\sum_{j=1}^{Y}f(j)$ differs from the area by
+at most $f(0)$. On each of the $2Y+1$ integer rows the number
+of lattice points differs from the slice length by at most one.
+Consequently
+\[
+  \Bigl\lvert \Ell(a,b,c)-\frac{\pi c}{\sqrt{ab}}\Bigr\rvert
+  \le 2Y+1+f(0)\le 2Y+1+2(X+1)\le 12X.
+\]
+
+Writing $\mathcal{A} = \pi c/\sqrt{ab}$, we have
+$\mathcal{A} \ge \pi X Y > \frac{16\pi}{\varepsilon} X$, so
+$12 X < \frac{12}{16\pi}\varepsilon \mathcal{A} < \frac{\varepsilon}{4}\mathcal{A}$,
+and consequently $\Ell(a,b,c) > (1 - \frac{\varepsilon}{4})\mathcal{A}
+\ge \frac{3}{4}\mathcal{A}$. Moreover, $\varepsilon \mathcal{A} >
+\varepsilon \cdot \pi Y^2 > 256\pi/\varepsilon > 2$. Computing an
+approximation $\widetilde{\mathcal{A}}$ with
+$\abs{\widetilde{\mathcal{A}} - \mathcal{A}} \le \frac{\varepsilon}{4}\mathcal{A}$
+(using $O(\log(abc) + \log(1/\varepsilon))$ bits of precision) and
+rounding $\widetilde{\mathcal{A}}$ to the nearest integer $\widehat{N}$
+gives
+\[
+  \abs{\widehat{N} - \Ell(a,b,c)}
+  \le \frac{1}{2} + \frac{\varepsilon}{4}\mathcal{A} + \frac{\varepsilon}{4}\mathcal{A}
+  < \frac{3}{4}\varepsilon \mathcal{A}
+  \le \varepsilon\,\Ell(a,b,c). \qedhere
+\]
+\end{proof}
+
+Proposition~\ref{prop:fptas} confirms that Theorem~\ref{thm:main} is
+purely an exact-counting phenomenon: subtracting two oracle counts of
+comparable magnitude destroys relative accuracy.
+
+\section{Bounded Square Congruence}\label{sec:congruence}
+
+We begin with a self-contained counting version of the square-congruence
+reduction of Manders and Adleman~\cite{MA} (compare also
+Ganz~\cite[Theorem~3.7]{Ganz}, which treats $x^2+\beta z=\nu$ over
+nonnegative integers; here we need both signs of $x$ and a cutoff
+matching the residue $h$).
+
+\begin{lemma}\label{lem:marker}
+Given a counting instance with answer $S$ for a function in $\cp$, one can construct in
+deterministic polynomial bit time an odd integer $b \ge 5$ and a
+positive integer $h$ satisfying $4h < b$ and $\gcd(h,b) = 1$, such that
+\[
+  \#\{x \in \Z : \abs{x} < h,\ x^2 \equiv h^2 \bmod b\} = 2S.
+\]
+\end{lemma}
+
+\begin{proof}
+First reduce $S$ parsimoniously to positive subset sum with indexed
+weights $w_1,\dots,w_n > 0$ ($n \ge 2$), total $W = \sum_{i=1}^n w_i$,
+and target $0 \le T_0 \le W$. Specifically, represent the deterministic
+polynomial-size witness verifier of the $\cp$ predicate by a fan-in-two
+Boolean circuit with one variable per wire. Enforcing each gate's truth
+table and the required accepting output produces clauses of length at
+most three such that every accepting witness has a unique extension to
+the wire variables and every rejecting witness has none. By inserting a
+dummy variable forced true by a unit clause if needed, ensure there is
+at least one variable and every clause is nonempty. Assign one base-$10$
+column to each variable and each clause. For each variable include two
+positive weights, each placing digit $1$ in its own variable column and
+contributing to each clause column the number of literal occurrences
+that its truth value satisfies. For each clause add two private slack
+weights with digits $1$ and $2$ in that clause column. Set target digit
+$1$ in every variable column and $4$ in every clause column. Across all
+subsets of items, the column sum is at most $2$ in any variable column
+and at most $3 + 1 + 2 = 6 < 10$ in any clause column (even if a clause
+repeats literals), so no carry ever occurs. Each variable column forces
+exactly one truth value, and for each clause the slack sums
+$\{0,1,2,3\}$ provide $0$ completions for $0$ true literals and exactly
+$1$ completion for $1, 2$, or $3$ true literals. Because every clause is
+nonempty, each clause column of $W$ has digit at least $4$, ensuring
+$0 \le T_0 \le W$.
+
+Append two marker weights to form the $m = n + 2$ signed integers
+\[
+  (a_i)_{i=1}^m = \bigl(4w_1,\dots,4w_n,\, 1 - 4T_0,\, 1 - 4(W - T_0)\bigr).
+\]
+Their total sum is $\sum_{i=1}^m a_i = 2$, and since $0 \le T_0 \le W$,
+\[
+  \sum_{i=1}^m \abs{a_i} \le 4W + (4T_0 + 1) + (4(W-T_0) + 1) = 8W + 2.
+\]
+Modulo $4$, the sum of any sublist $I \subseteq [m]$ equals the number
+of markers in $I$ (in $\{0,1,2\}$). A sublist of sum $0$ therefore uses
+neither marker and must be $\emptyset$ by positivity of $w_i$. By
+complementation, only $[m]$ has sum $2$. A sublist of sum $1$ uses
+precisely one marker: those using marker $n+1$ biject with the $S$
+subset-sum solutions, and their complements (using marker $n+2$) yield
+another $S$ disjoint sublists, for $2S$ sublists of sum $1$ in total.
+
+Set $D = 100(W + 1)$ and let $q_i$ be the least power exceeding
+$1000 m D$ of the $i$th odd prime $p_i$ ($p_1 = 3, p_2 = 5, \dots$).
+Put $b = \prod_{i=1}^m q_i$, which is odd and exceeds $5$. For each
+$i \in [m]$, the half-open interval $[q_i a_i / D,\, q_i a_i / D + 4)$
+has length $4$ and therefore contains two consecutive even integers
+$e_1, e_1 + 2$. Because $p_i$ is odd, it cannot divide both, so we may
+choose an even integer $s_i \in [q_i a_i / D,\, q_i a_i / D + 4)$ with
+$\gcd(s_i, q_i) = 1$. For every subset $I \subseteq [m]$ define
+\[
+  u(I) = \sum_{i \in I} s_i \frac{b}{q_i}, \qquad 2h = u([m]).
+\]
+Since $0 \le s_i - q_i a_i/D < 4$ and $q_i > 1000 m D$, each term has
+$0 \le D s_i / q_i - a_i < 4D / q_i < 1/(250 m)$, whence for every $I$,
+\begin{equation}\label{eq:crt-err}
+  0 \le \frac{D u(I)}{b} - \sum_{i \in I} a_i < \frac{1}{250}.
+\end{equation}
+From $\sum_i \abs{a_i} \le 8W + 2$ and $D = 100(W + 1)$ we obtain
+$\abs{u(I)} < \frac{8W + 3}{100(W+1)} b < b/2$ for all $I$. Applying
+\eqref{eq:crt-err} to $I = [m]$ gives $2b/D \le 2h < (2 + 1/250)b/D$,
+so $h = u([m])/2$ is a positive integer (as every $s_i$ is even) and
+$4h < b$. Moreover, $2h \equiv s_i (b/q_i) \pmod{q_i}$ is a unit modulo
+every $q_i$, so $\gcd(2h, b) = 1$, and hence $\gcd(h, b) = 1$ because
+$b$ is odd.
+
+By the Chinese remainder theorem, any solution $Y \in \Z$ to
+$Y(2h - Y) \equiv 0 \pmod b$ must satisfy either $q_i \mid Y$ or
+$q_i \mid (2h - Y)$ for each $i$, since $p_i \nmid 2h$ forbids $p_i$
+from dividing both factors. Letting $I = \{i : Y \equiv 2h \pmod{q_i}\}$,
+we get $Y \equiv u(I) \pmod b$, and the $2^m$ subsets $I$ yield $2^m$
+distinct residue classes. When $0 < Y < 2h$, both $Y$ and $u(I)$ lie in
+$(-b/2, b/2)$, forcing $Y = u(I)$ as integers. By \eqref{eq:crt-err}
+and the uniqueness of the sum-$0$ and sum-$2$ sublists, we have
+$0 < u(I) < 2h$ if and only if $\sum_{i \in I} a_i = 1$. Substituting
+$x = Y - h$ gives a bijection with $\{x \in \Z : \abs{x} < h,\ x^2
+\equiv h^2 \bmod b\}$ of size $2S$.
+
+By the prime number theorem, $p_m = O(m \log m)$, so trial division
+lists $p_1,\dots,p_m$ in polynomial time. Minimality of the exponents
+yields $q_i \le p_i \cdot 1000 m D$ and $\log b = O(m \log(m D))$,
+which is polynomial in the input length of the $\cp$ instance, and all
+arithmetic runs in deterministic polynomial bit time.
+\end{proof}
+
+\begin{remark}
+An oriented version of this construction appears in~\cite{Path}.
+Use primes greater than three and replace $1000mD$ by $6000mD$.
+In the interval $[q_i a_i/D,q_i a_i/D+12)$ choose $s_i$ congruent
+to zero modulo six, except at the last marker where the residue is two.
+There are two choices six apart, so at least one is a unit modulo $q_i$.
+The error in \eqref{eq:crt-err} is then less than $1/500$. The remaining
+argument works with either convention.
+\end{remark}
+
+\section{A Thin Shell Near Two Vertices}\label{sec:shell}
+
+Given $b, h$ from Lemma~\ref{lem:marker} ($b \ge 5$ odd, $h \ge 1$,
+$4h < b$, $\gcd(h,b) = 1$), define
+\[
+  T = \lceil h^2 / b \rceil, \qquad
+  s = bT - h^2, \qquad
+  H = b(T-1)^2 + h^2, \qquad
+  R = (64b)^{16}, \qquad
+  A = R^4 = (64b)^{64}.
+\]
+Because $\gcd(h,b) = 1$ and $b \ge 5$, we have $b \nmid h^2$, hence
+$1 \le s < b$. From $h^2 < b^2/16$ we get $1 \le T \le \lceil b/16
+\rceil \le b$, and $bT^2 - H = b(T-1) + s \ge 1$ gives
+\begin{equation}\label{eq:Hbounds}
+  1 \le s < b, \qquad 1 \le T \le b, \qquad 0 < H < bT^2 \le b^3.
+\end{equation}
+For rational $t \in [-1, 1]$, introduce the shifted quadratic form
+\[
+  E_t(x,y) = (2A + t)x^2 + b y^2 + 2As - bA^2.
+\]
+To count integer pairs $(x,y)$ satisfying $\alpha \le E_t(x,y) \le
+\beta$ for any rational endpoints $-5H \le \alpha \le \beta \le 5H$,
+multiply by a common positive integer denominator $d$ of $t,\alpha,\beta$:
+\[
+  d(bA^2 - 2As + \alpha) \le (2Ad + dt)x^2 + (bd)y^2 \le d(bA^2 - 2As + \beta).
+\]
+Since $2Ad + dt \ge (2A-1)d > 0$, $bd > 0$, and $bA^2 - 2As + \alpha
+\ge bA^2 - 2Ab - 5b^3 > 1$, subtracting the count at one integer below
+the lower threshold from the count at the upper threshold computes
+$\#\{(x,y)\in\Z^2 : \alpha \le E_t(x,y) \le \beta\}$ using exactly
+\textbf{two nonadaptive calls} to $\Ell$ with strictly positive
+integer arguments.
+
+For $(x,y) \in \Z^2$, set
+\[
+  z = A - \abs{y}, \qquad w = bz - x^2 - s.
+\]
+Direct expansion using $y^2 = (A - z)^2$ yields the exact identity
+\begin{equation}\label{eq:local}
+  E_t(x,y) = bz^2 - 2Aw + tx^2.
+\end{equation}
+
+\begin{lemma}\label{lem:inside}
+For every $t \in [0, 1]$, the number of integer points $(x,y)$ with
+$w = 0$ and $0 \le E_t(x,y) \le H$ is exactly $4S$. Moreover, for
+every $t \in [-1, 1]$, every integer point with $w = 0$ satisfies
+$E_t(x,y) > 0$.
+\end{lemma}
+
+\begin{proof}
+When $w = 0$ we have $bz = x^2 + s \ge 1$, so $z \ge 1$. For
+$-1 \le t \le 1$, identity~\eqref{eq:local} gives
+\[
+  E_t(x,y) = bz^2 + tx^2 \ge bz^2 - x^2 = bz^2 - (bz - s) = bz(z-1) + s \ge s \ge 1 > 0.
+\]
+Now assume $0 \le t \le 1$. If $z \ge T$, then $E_t \ge bT^2 > H$ by
+\eqref{eq:Hbounds}. Conversely, if $1 \le z \le T - 1$, then
+$x^2 = bz - s \le b(T-1) - (bT - h^2) = h^2 - b < h^2$, so $\abs{x} < h$
+and $x^2 \equiv -s \equiv h^2 \pmod b$, and moreover
+$E_t \le b(T-1)^2 + x^2 < b(T-1)^2 + h^2 = H$. Conversely, each of the
+$2S$ integers $x$ from Lemma~\ref{lem:marker} satisfies $0 \le x^2 < h^2$,
+giving $z = (x^2 + s)/b \in \{1,\dots,T-1\}$. Since $z < T \le b < A$,
+each such $x$ yields two distinct nonzero coordinates $y = \pm(A - z)$
+with $w = 0$ and $0 < E_t(x,y) < H$, for $4S$ points in total.
+\end{proof}
+
+Call an integer point $(x,y)$ \emph{extraneous} if $w \ne 0$.
+
+\begin{lemma}\label{lem:away}
+If $\abs{E_t(x,y)} \le 5H$, $-1 \le t \le 1$, and $w \ne 0$, then
+\[
+  w \ge 1, \qquad 1 \le z \le A, \qquad R^2/16 \le x^2 \le bA.
+\]
+If additionally $\abs{y} < R^3$, then $x^2 \ge bA/4$.
+\end{lemma}
+
+\begin{proof}
+Note first that $2A = 2(64b)^{64} > 5b^3 > 5H$, and since $s \ge 1$ we
+also have $2As \ge 2A > 5H$. Because $(2A+t)x^2 \ge 0$, the upper bound
+$E_t \le 5H$ implies $by^2 \le bA^2 - 2As + 5H < bA^2$, so $\abs{y} < A$
+and hence $1 \le z \le A$. Likewise, $by^2 \ge 0$ gives
+$(2A-1)x^2 \le (2A+t)x^2 \le bA^2 - 2As + 5H < bA^2$, so
+$x^2 < bA^2/(2A-1) < bA$.
+
+If $w \le -1$, then $x^2 = bz - s + \abs{w}$, and \eqref{eq:local} gives
+\[
+  E_t \ge bz^2 + 2A\abs{w} - x^2 = bz(z-1) + (2A - 1)\abs{w} + s \ge 2A > 5H,
+\]
+contradicting $\abs{E_t} \le 5H$. Thus $w \ge 1$, so
+$x^2 = bz - s - w < bz$. Using $E_t \ge -5H$ and $t \le 1$,
+\[
+  -5H \le bz^2 - 2A + x^2 < bz(z+1) - 2A,
+\]
+whence $2A \le bz(z+1) + 5H \le 2bz^2 + 5H$ (as $z \ge 1$). Since
+$5H < A$, we get $2bz^2 \ge 2A - 5H > A = (64b)^{64}$, which implies
+$z \ge 16$.
+
+Rewriting $E_t$ via $A^2 - y^2 = z(2A - z)$ gives the identity and
+bound
+\begin{equation}\label{eq:lower}
+  (2A + t)x^2 = bz(2A - z) - 2As + E_t \ge bAz - 2Ab - 5H,
+\end{equation}
+using $z \le A$, $s < b$, and $E_t \ge -5H$. Because $z \ge 16$ and
+$5H < bA$, we have $4(bAz - 2Ab - 5H) - (2A+1)bz = 2bAz - 8Ab - 20H -
+bz > 0$, so $x^2 \ge bz/4$. Combining this with $2bz^2 \ge R^4$ gives
+$bz \ge \sqrt{b/2}\,R^2$, hence $x^2 \ge bz/4 \ge R^2/16$.
+
+Finally, if $\abs{y} < R^3$, substituting $z(2A - z) = A^2 - y^2 > A^2
+- R^6$ into the equality in \eqref{eq:lower} yields
+\[
+  (2A + 1)x^2 \ge b(A^2 - R^6) - 2Ab - 5H.
+\]
+Since $A = R^4$, we have $4(bA^2 - bR^6 - 2Ab - 5H) - (2A+1)bA =
+2bR^8 - 4bR^6 - 9bR^4 - 20H > 0$, giving $x^2 \ge bA/4$.
+\end{proof}
+
+\section{Finite-Grid Perturbation Bound}\label{sec:prob}
+
+Set $M = 2^{\lceil 2 \log_2 A \rceil}$, so $A^2 \le M < 2A^2$, and
+sample $\theta$ uniformly from $\{0, 1/M, \dots, (M-1)/M\}$ using
+$\lceil 2 \log_2 A \rceil = O(\log b)$ unbiased random bits.
+
+\begin{lemma}\label{lem:prob}
+For every fixed $\delta \in [0, 1]$,
+\[
+  \Pr_{\theta}\bigl[\exists (x,y)\in\Z^2 : w \ne 0,\ \abs{E_{\theta-\delta}(x,y)} \le 5H\bigr]
+  \le \frac{1000 H}{R}.
+\]
+\end{lemma}
+
+\begin{proof}
+For any $(x,y)$ with $w \ne 0$ that can satisfy
+$\abs{E_{\theta-\delta}(x,y)} \le 5H$ for some $\theta \in [0,1)$,
+setting $t = \theta - \delta \in [-1,1)$ invokes Lemma~\ref{lem:away},
+giving $R^2/16 \le x^2 \le bA$ (in particular $x \ne 0$). Because
+$E_{\theta-\delta}(x,y) = E_{-\delta}(x,y) + \theta x^2$, the set of
+real $\theta$ with $\abs{E_{\theta-\delta}(x,y)} \le 5H$ is a closed
+interval of length $10H/x^2$. A closed interval of length $\ell$
+contains at most $\lfloor M\ell \rfloor + 1 \le M\ell + 1$ grid points
+$j/M$, so the probability for a fixed $(x,y)$ is at most
+\[
+  \frac{10H}{x^2} + \frac{1}{M} \le \frac{11H}{x^2},
+\]
+using $M \ge A^2 > bA \ge x^2$ and $H \ge 1$. Since $E_t$ and $w$
+depend only on $\abs{x}, \abs{y}$, summing over candidates with
+$x > 0, y \ge 0$ and multiplying by $4$ bounds the union probability
+(safely overcounting $y = 0$ by a factor of $2$).
+
+\emph{Case 1: $y \ge R^3$.} Fix an integer $x$ with
+$R/4 \le x \le \sqrt{bA}$ (note $R/4 \in \Z_{\ge 2}$). Across the
+entire range $t \in [-1,1]$, $\abs{E_t(x,y)} \le 5H$ restricts $y^2$
+to a closed interval of length $(2x^2 + 10H)/b$. Consecutive squares
+$y^2$ for $y \ge R^3$ are separated by at least $2R^3 + 1 > 2R^3$, so
+the number of candidate $y \ge R^3$ for this $x$ is at most
+\[
+  1 + \frac{2x^2 + 10H}{2bR^3} \le 1 + \frac{2x^2}{bR^3},
+\]
+where we used $x^2 \ge R^2/16 > 5H$. Summing $44H/x^2$ over all
+integers $x \in [R/4, \sqrt{bA}]$ (of which there are at most
+$\sqrt{bA}$) gives a contribution of at most
+\[
+  44H \left(\sum_{x \ge R/4} \frac{1}{x^2} + \frac{2\sqrt{bA}}{bR^3}\right)
+  \le 44H \left(\frac{1}{R/4 - 1} + \frac{2}{\sqrt{b}\,R}\right)
+  \le 44H \left(\frac{8}{R} + \frac{2}{R}\right) = \frac{440H}{R},
+\]
+using $A = R^4$, $R \ge 8$, and $b \ge 5$.
+
+\emph{Case 2: $0 \le y < R^3$.} Fix one of the $R^3$ integer values of
+$y$. For any $t \in [-1,1]$ with $\abs{E_t(x,y)} \le 5H$,
+\[
+  \abs{2Ax^2 - (bA^2 - by^2 - 2As)} = \abs{E_t - tx^2} \le x^2 + 5H < 2bA,
+\]
+placing $x^2$ inside an interval of length $2b$, which contains at most
+$2b + 1 \le 3b$ integers and hence at most $3b$ positive integers $x$.
+Each such candidate satisfies $x^2 \ge bA/4$ by Lemma~\ref{lem:away},
+so $44H/x^2 \le 4 \cdot 44H/(bA)$. Summing over all $R^3$ values of $y$
+gives a contribution of at most
+\[
+  R^3 \cdot (3b) \cdot 4 \cdot \frac{44H}{bA} = \frac{528H}{R}.
+\]
+Adding the two cases yields $(440 + 528)H/R = 968H/R \le 1000H/R$.
+\end{proof}
+
+\section{Dyadic Certification and Proof of Theorem~\ref{thm:main}}\label{sec:cert}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given an instance of $S \in \cp$, construct $(b,h)$ in deterministic
+polynomial bit time via Lemma~\ref{lem:marker}, and form $T,s,H,R,A,M$
+as in Sections~\ref{sec:shell}--\ref{sec:prob}.
+
+\emph{Two-query nonadaptive algorithm.} Sample $\theta \in \{0, 1/M,
+\dots, (M-1)/M\}$ uniformly, use two nonadaptive queries to $\Ell$ to
+count the main shell
+\[
+  N_{\mathrm{main}} = \#\{(x,y) \in \Z^2 : 0 \le E_\theta(x,y) \le H\},
+\]
+and output $\lfloor N_{\mathrm{main}}/4 \rfloor$. By
+Lemma~\ref{lem:inside}, the $w=0$ points contribute exactly $4S$, so
+$N_{\mathrm{main}} \ge 4S$ and $\lfloor N_{\mathrm{main}}/4 \rfloor
+\ge S$ always. By Lemma~\ref{lem:prob} with $\delta = 0$, the
+probability that any extraneous point falls in $[0,H] \subseteq
+[-5H,5H]$ is at most $1000H/R < 1/4$ (see \eqref{eq:union} below), so
+the output equals $S$ with probability at least $3/4$. Both queries
+have worst-case polynomial bit length $O(\log b)$.
+
+\emph{Zero-error certified algorithm.} Define the finite dyadic index
+set
+\[
+  K = \{k \in \Z : 2H \le 2^k \le bA\}, \qquad \delta_k = \frac{2H}{2^k} \in (0, 1].
+\]
+In a single trial, sample $\theta$ uniformly as above and make
+$2(1 + \abs{K})$ nonadaptive queries to $\Ell$ to compute
+$N_{\mathrm{main}}$ and, for every $k \in K$, the check count
+\begin{equation}\label{eq:check}
+  N_k = \#\{(x,y) \in \Z^2 : -4H \le E_{\theta-\delta_k}(x,y) \le -H\}.
+\end{equation}
+If any $N_k > 0$, reject the trial and repeat independently with fresh
+randomness $\theta$. Otherwise accept and output $N_{\mathrm{main}}/4$.
+
+\emph{Soundness (zero error).} Suppose the trial accepts ($N_k = 0$
+for all $k \in K$), and suppose for contradiction that some extraneous
+point $(x,y)$ ($w \ne 0$) satisfies $0 \le E_\theta(x,y) \le H$. By
+Lemma~\ref{lem:away}, $R^2/16 \le x^2 \le bA$. Let
+$k = \lfloor \log_2(x^2) \rfloor$. Then $2^k \le x^2 \le bA$, and
+$2^k > x^2/2 \ge R^2/32 = (64b)^{32}/32 > 2b^3 > 2H$, so $k \in K$.
+Moreover, $1 \le x^2/2^k < 2$ implies $2H \le \delta_k x^2 < 4H$, so
+\[
+  -4H < 0 - \delta_k x^2 \le E_\theta(x,y) - \delta_k x^2
+      = E_{\theta-\delta_k}(x,y) \le H - 2H = -H.
+\]
+Hence $(x,y)$ is counted in $N_k$, contradicting $N_k = 0$. Therefore
+every main-shell point has $w = 0$, and Lemma~\ref{lem:inside} gives
+$N_{\mathrm{main}} = 4S$ exactly.
+
+\emph{Acceptance probability and bit cost.} Because $\theta - \delta_k
+\in [-1,1)$, Lemma~\ref{lem:inside} ensures that no point with $w = 0$
+can ever satisfy \eqref{eq:check}. Thus rejection requires an
+extraneous point in $[-4H,-H] \subseteq [-5H,5H]$ for at least one
+$k \in K$. Since $2H \ge 2$, we have $\abs{K} \le \lfloor\log_2(bA)\rfloor$,
+and including the main shell ($\delta = 0$) gives at most
+$1 + \abs{K} < 2 + \log_2(bA)$ events. By Lemma~\ref{lem:prob}, the
+union bound, $bA < (64b)^{65}$, and $\log_2(64b) \ge \log_2(320) > 8.32$,
+\begin{equation}\label{eq:union}
+  \Pr[\text{any extraneous point}]
+  \le (2 + \log_2(bA)) \frac{1000H}{R}
+  \le \frac{70000 \log_2(64b)\, b^3}{(64b)^{16}} < \frac{1}{4}
+\end{equation}
+for all $b \ge 5$ (indeed the bound is at most $6.1 \times 10^{-33}$).
+Independent trials therefore accept with probability at least $3/4$,
+terminate with probability $1$, and require at most $4/3$ trials in
+expectation.
+
+Each trial uses $\lceil 2\log_2 A \rceil = O(\log b)$ random bits and
+$2(1 + \abs{K}) = O(\log b)$ nonadaptive queries. Crucially, for every
+$k \in K$, both $M$ and $2^k$ are powers of $2$ with
+$2^k \le bA < A^2 \le M$, so $2^k \mid M$ and the common denominator
+of $\theta - \delta_k$ divides $M < 2A^2$. Consequently every query
+triple $(a',b',c')$ has positive integers bounded by $O(bA^4)$, of
+worst-case bit length $O(\log b)$, and every oracle response is at
+most $(2\sqrt{c'} + 1)^2 = O(c')$, also of worst-case bit length
+$O(\log b)$. Since $\log b$ is polynomial in the $\cp$ input length,
+each trial has deterministic worst-case polynomial bit cost.
+\end{proof}
+
+\section{Scope, Verification Limits, and Contributions}\label{sec:scope}
+
+\subsection{Precise Scope and Non-Claims}
+Theorem~\ref{thm:main} establishes $\cp$-hardness under zero-error
+randomized Turing reductions where each oracle call queries a
+\emph{single} closed, origin-centered, axis-aligned ellipse. It
+immediately extends to rational semi-axes squared $x^2/\alpha +
+y^2/\beta \le 1$, strict inequalities $ax^2 + by^2 < c$, and
+centered ellipsoids in any fixed dimension $d \ge 2$
+(Corollary~\ref{cor:consequences}). The following cases are outside this reduction.
+\begin{itemize}
+\item a deterministic reduction (many-one, metric, or Turing);
+\item a one-query reduction in total (each shell takes a difference of
+two threshold counts);
+\item hardness for disks ($a = b = 1$) or fixed aspect ratios $a/b$;
+\item hardness for unary inputs (which are in $\pclass$), centered
+feasibility (trivial), multiplicative relative approximation
+(Proposition~\ref{prop:fptas}), or counting solely on a single
+boundary equality $ax^2 + by^2 = c$.
+\end{itemize}
+The two-query upper bound can be amplified to error at most $4^{-r}$
+in $2r$ nonadaptive queries by taking the minimum of $r$ independent
+trials.
+
+\subsection{Verification and contributions}
+
+The Lean theorem \path{Ellipse.oracle_reduction} takes a
+\path{PathSum.Record} for indexed subset sum as a hypothesis. This is the oriented version of the
+congruence construction described after Lemma~\ref{lem:marker}.
+The formal conclusion includes legality of the queries, bounds on the
+grid and test count, a rejection fraction at most $1/4$, and the
+factor of four relating an accepted shell count to the source count.
+The encoding of a general counting computation, the polynomial-time
+construction of the record, the full bit-cost analysis, the
+approximation scheme and the alternative proof in the appendix
+rely on the written arguments.
+
+The accompanying Python tests compare exact counts on finite examples,
+check the arithmetic of the full-scale parameters and test weakened
+certificates for false acceptance. At full scale the tests check bounds
+and query construction without enumerating all points.
+
+The project maintainer initiated and directed the research.
+OpenAI Codex and specialized agents developed the geometric proof,
+programs and formalization. The alternative proof was reconstructed
+from progress descriptions of the first approach and the
+oriented-residue argument in~\cite{Path}. Gemini Neon and specialized
+agents contributed mathematical review, computations, literature
+checks and drafting. Codex edited the preprint and checked the release
+package. The paper has not undergone independent human peer review.
+
+\appendix
+
+\section{An Independent Proof via Random Scales and a Divisor Bound}\label{app:divisor}
+
+For completeness and independent corroboration, we present a second
+zero-error reduction using a random even scale $m$, dyadic guard
+shells, an exact factorization eliminating all zero exceptions, and an
+elementary divisor bound.
+
+\begin{theorem}\label{thm:divisor-proof}
+Every function in $\cp$ admits a zero-error randomized reduction to
+$\Ell$ repeating independent worst-case polynomial-bit-cost trials,
+each using $O(\log B)$ nonadaptive queries of worst-case $O(\log B)$
+bits and accepting with probability greater than $1/2$ (expected
+trials $< 2$).
+\end{theorem}
+
+\begin{proof}
+Using Lemma~\ref{lem:marker} with $C=2h$ and $y=x+h$, construct in
+deterministic polynomial bit time integers $b, C$ with $C$ even,
+$\gcd(b,C) = 1$, and $0 < 2C < b < C^2$ (hence $C \ge 4$ and $b \ge 9$)
+such that $\#\{y \in \Z : 0 < y < C,\ b \mid y(C-y)\} = 2S$. Indeed $C\ge 2b/D$ with the $D$ of Section~\ref{sec:congruence}
+and $b>(1000mD)^m>D^2$ there, giving $b<C^2$. Set
+$R = C^2/4 \in \Z$ and substitute $t = y - C/2$, so $y(C-y) = R - t^2$.
+Including the two distinct endpoints $t = \pm C/2$ (where $R - t^2 = 0$),
+there are exactly $2S + 2$ integers $t$ with $\abs{t} \le C/2$ and
+$b \mid (R - t^2)$.
+
+Let $B$ be the least power of $2$ with $B \ge \max(256, b, C)$, and put
+\[
+  M = B^{1024}, \qquad X = C^2 \le B^2, \qquad E = X^2 \le B^4,
+  \qquad D = 32B^2, \qquad Y = B^2\sqrt{M} = B^{514}.
+\]
+Sample an even integer $m$ uniformly from $[M, 2M)$ (there are
+$M/2 = 2^{1024\log_2 B - 1}$ choices, requiring $O(\log B)$ unbiased
+bits). For integers $x, t$, set
+\[
+  A = R - t^2, \qquad z = x - X, \qquad w = z + \frac{mb}{2}, \qquad
+  H = \frac{m^2 b^2}{4} + m(R - bX),
+\]
+and define
+\[
+  e = z^2 - m(A - bx) = w^2 + mt^2 - H.
+\]
+All quantities are integers, and $(x,t) \mapsto (w,t)$ is a bijection
+on $\Z^2$. Since $bX - R = C^2(b - 1/4) > 0$ and $m(bX - R) > MC^2 > E$,
+we have $H + E < m^2 b^2/4$; also $H > M(M/4 - B^3) > B^{2048}/8 > 8E + 1$.
+Count the main shell $0 \le e \le E$ by two positive oracle calls
+$\Ell(1, m, H+E) - \Ell(1, m, H-1)$.
+
+Because $D = 32B^2$ and $Y = B^{514}$ are powers of $2$ with
+$Y/D = B^{512}/32 \ge 2^{4091}$, the dyadic list
+$\mathcal{D} = \{D, 2D, 4D, \dots, Y\}$ terminates at $Y$, has
+$\abs{\mathcal{D}} = 512\log_2 B - 4 < B^3$, and satisfies
+$\bigcup_{d\in\mathcal{D}}[d, 2d) = [D, 2Y) \supseteq [D, Y]$. For
+each $d \in \mathcal{D}$, test whether the guard shell
+\begin{equation}\label{eq:guard-b}
+  -8E \le e - \frac{2Et^2}{d^2} \le -E
+\end{equation}
+is nonempty by clearing $d^2$ first and evaluating
+$\Ell(d^2, d^2 m - 2E, d^2(H-E)) - \Ell(d^2, d^2 m - 2E, d^2(H-8E) - 1)$.
+Here $2E/d^2 \le 2B^4/(1024B^4) < m/2$, so $d^2 m - 2E > d^2 m/2 > 0$,
+and $d^2(H-8E) - 1 > 0$. Reject and resample $m$ if any guard shell is
+nonempty; otherwise accept and return $(\text{main count} - 4)/4$.
+
+\emph{Soundness on acceptance.} Every point in the main shell has
+$mt^2 \le H + E < m^2 b^2/4$, so $t^2 < mb^2/4 < B^2 M/2 < Y^2$, and
+every point in any guard shell has $(m - 2E/d^2)t^2 < H < m^2 b^2/4$,
+so $t^2 < 2H/m < B^2 M < Y^2$. Thus $\abs{t} \le Y$ for both shells.
+Any main-shell point with $\abs{t} \ge D$ falls in $[d, 2d)$ for a
+unique $d \in \mathcal{D}$, giving $2E \le 2Et^2/d^2 < 8E$ and hence
+$-8E < e - 2Et^2/d^2 \le -E$, forcing rejection.
+
+For a main-shell point with $\abs{t} < D$, by the reflection
+$w \mapsto -w$ assume $w \ge 0$. Then $z + mb \ge mb/2 > 0$, and the
+identity $z(z + mb) = m(A - bX) + e$ yields
+\[
+  \abs{z} \le \frac{2\abs{z(z+mb)}}{mb}
+          \le \frac{2(\abs{A - bX} + E/m)}{b}
+          < 2(1024 B^4 + B^3 + 1) < B^6,
+\]
+using $\abs{A - bX} = t^2 + bX - R < 1024 B^4 + B^3$ and $B \ge 256$.
+Consequently $\abs{z^2 - e} < B^{12} < M \le m$. Since
+$z^2 - e = m(A - bx)$ is divisible by $m$, we must have $z^2 = e$ and
+$A = bx$. From $z^2 = e \le X^2$ we get $\abs{z} \le X$, so
+$0 \le x \le 2X$, hence $A = bx \ge 0$, which means $\abs{t} \le C/2$
+and $b \mid (R - t^2)$, with $x = A/b$ unique. Conversely, every
+admissible $t$ ($\abs{t} \le C/2$, $b \mid R - t^2$) has
+$\abs{t} \le C/2 < D$, $x = A/b \in [0, X)$, $z \in [-X, 0)$,
+$e = z^2 \in (0, E]$ (attaining $E$ at $t = \pm C/2$), and
+$w = z + mb/2 \ge mb/2 - X > 0$ (which also rules out $w = 0$).
+Reflection $w \mapsto -w$ doubles the $2S + 2$ positive-$w$ points to
+$4S + 4$, so acceptance yields $(\text{main count} - 4)/4 = S$ exactly.
+
+\emph{Rejection probability and no zero exceptions.} For fixed
+$(t, d)$ with $\abs{t} \le Y$ and $d \in \mathcal{D}$, the guard
+interval \eqref{eq:guard-b} constrains the integer $e$ to a closed
+interval of length $7E$, containing at most $7E + 1 \le 8B^4$ integers.
+Define
+\[
+  N = (A - bX)^2 - b^2 e.
+\]
+We claim $N > 0$ for every $(t, d, e)$ in \eqref{eq:guard-b}:
+\begin{itemize}
+\item If $\abs{t} \le D/2$, then $t^2/d^2 \le 1/4$, so
+$e \le 2E(1/4) - E = -E/2 < 0$, giving $N \ge b^2 E/2 > 0$.
+\item If $\abs{t} > D/2$, then $bX - R > 0$ gives
+$(A - bX)^2 = (t^2 + bX - R)^2 > t^4$, while
+$b^2 e < 2b^2 E t^2 / D^2 < (D^2/4) t^2 < t^4$ since
+$8b^2 E \le 8B^6 < 32^4 B^8 = D^4$. Thus $N > 0$.
+\end{itemize}
+For any guard lattice point, let $h = A - bx$. Since $A - bX = h + bz$
+and $e = z^2 - mh$, direct expansion yields the exact factorization
+\begin{equation}\label{eq:Nfact}
+  N = (h + bz)^2 - b^2(z^2 - mh) = h(h + 2bz + b^2 m) = h(h + 2bw).
+\end{equation}
+Because $N > 0$, we must have $h \ne 0$ (no zero exceptions), and $h$
+is a signed divisor of $N$. For fixed $(t, d, e)$, each signed divisor
+$h \mid N$ uniquely determines $x = (A - h)/b$, $z = x - X$, and hence
+at most one scale $m = (z^2 - e)/h$, bounding the bad scales for
+$(t, d, e)$ by $2\tau(N)$. From $\abs{t} \le Y = B^2\sqrt{M}$ and
+$e \ge -8E$, we have
+$N \le (B^4 M + B^3)^2 + 8B^6 < B^{10} M^2$.
+
+To bound $\tau(n)$ elementarily, for every prime $p \ge 256$ and
+integer $a \ge 0$ we have $a + 1 \le 2^a \le p^{a/8}$. For $p < 256$,
+writing $a = 8q + r$ ($0 \le r \le 7$) gives
+$a + 1 \le 8(q + 1) \le 8 \cdot 2^q \le 8 \cdot 2^{a/8} < 16\, p^{a/8}$.
+Since fewer than $256$ primes are below $256$ (in fact $\pi(255) = 54$),
+multiplicativity yields $\tau(n) \le 16^{256} n^{1/8} = 2^{1024} n^{1/8}$.
+Hence $2\tau(N) \le 2^{1025} (B^{10} M^2)^{1/8} \le 2^{1025} B^2 M^{1/4}$.
+Multiplying by at most $2Y + 1 \le 3B^2\sqrt{M}$ choices of $t$,
+$8B^4$ choices of $e$, and $B^3$ choices of $d$, and dividing by the
+$M/2$ even scales gives
+\[
+  \begin{aligned}
+  \Pr[\text{reject}]
+  &\le \frac{(2^{1025} B^2 M^{1/4})(3B^2 M^{1/2})(8B^4)(B^3)}{M/2}\\
+  &< 2^{1031} B^{11} M^{-1/4}
+  = 2^{1031} B^{-245} \le 2^{-929} < \frac{1}{2}.
+  \end{aligned}
+\]
+Each trial uses $O(\log B)$ random bits, $O(\log B)$ nonadaptive
+queries of worst-case $O(\log B)$ bits (largest query integer
+$< B^{3078}$), and responses of $O(\log B)$ bits, completing the proof.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ba}
+A.~Barvinok,
+\href{https://doi.org/10.1287/moor.19.4.769}{A polynomial time algorithm for counting integral points in polyhedra when the dimension is fixed},
+\emph{Math. Oper. Res.} \textbf{19} (1994), 769--779.
+
+\bibitem{Ba07}
+A.~Barvinok,
+\href{https://sites.lsa.umich.edu/barvinok/wp-content/uploads/sites/1434/2025/05/lecture.pdf}{Lattice points, polyhedra, and complexity},
+in \emph{Geometric Combinatorics}, IAS/Park City Math. Ser., vol.~13, AMS, 2007, pp.~19--62.
+
+\bibitem{Ganz}
+D.~Ganz,
+\href{https://hexagonmath.org/pdf/2612.01309v1}{$\mathrm{NP} = \mathrm{D}$ with polynomial witnesses: parsimony, counting, bounded arithmetic and the complexity of Diophantine problems},
+Hexagon preprint 2612.01309v1, December 2026.
+
+\bibitem{MA}
+K.~L.~Manders and L.~Adleman,
+\href{https://doi.org/10.1016/0022-0000(78)90044-2}{NP-complete decision problems for binary quadratics},
+\emph{J. Comput. System Sci.} \textbf{16} (1978), 168--184.
+
+\bibitem{Path}
+LucBefpon / lattice-counting,
+\href{https://github.com/LucBefpon/lattice-counting/releases/tag/paths-v1}{A single positive quadratic equation on a path},
+preprint, version 1, 16 December 2026.
+
+\end{thebibliography}
+
+\end{document}

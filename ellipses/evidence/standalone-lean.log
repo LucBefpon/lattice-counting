@@ -1,0 +1,42 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking PathSum.Statement
+Checking PathSum.Split
+Checking PathSum.Source
+Checking PathSum.Core
+Checking PathSum.Marks
+Checking PathSum.Divisor
+Checking Ellipse.Statement
+Checking PathSum.Pack
+Checking PathSum.Approx
+Checking PathSum.Residues
+Checking Ellipse.Scale
+Checking Ellipse.GridRule
+Checking PathSum.Cycle
+Checking Ellipse.Axes
+Checking Ellipse.Fibers
+Checking Ellipse.Construction
+Checking PathSum.Choice
+Checking Ellipse.Distance
+Checking Ellipse.OracleRule
+Checking Ellipse.Pair
+Checking Ellipse.Guard
+Checking Ellipse.Disks
+Checking Ellipse.Marker
+Checking Ellipse.Root
+Checking Ellipse.GridFacts
+Checking Ellipse.Shell
+Checking Ellipse.Spacings
+Checking Ellipse.Solve
+Checking Ellipse.Totals
+Checking Ellipse.Columns
+Checking Ellipse.Bands
+Checking Ellipse.Grid
+Checking Ellipse.Verified
+Checking Ellipse.Trial
+Checking Ellipse.Lengths
+Checking Ellipse.Build
+Checking Ellipse.Reduction
+Checking Ellipse.Oracle
+Checking Audit
+'Ellipse.oracle_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh kernel replay passed.

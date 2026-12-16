@@ -1,5 +1,13 @@
 # Lattice counting
 
+## Counting lattice points in a single centered planar ellipse
+
+Preprint for review · Version 1 · 16 December 2026
+
+[The paper](ellipses/paper/ellipses.pdf) proves #P-hardness of exact counting using a zero-error randomized reduction of expected polynomial bit cost. Each query concerns one ellipse. The reduction uses additional queries to certify its answer. Lean verifies the central counting argument given an arithmetic record.
+
+[Sources and reproduction instructions](ellipses/) · [Verification scope](ellipses/VERIFICATION_SCOPE.md) · [Kernel replay](ellipses/evidence/standalone-lean.log) · [Release](https://github.com/LucBefpon/lattice-counting/releases/tag/ellipses-v1)
+
 ## Two quantitative Helly theorems
 
 Companion preprints for review · Version 1 · 16 December 2026
